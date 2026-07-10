@@ -1,0 +1,5 @@
+Available tools:
+  - get_weather: Get current weather for a city. Use for weather, temperature...
+
+Result:
+  London: ☀️  +30°C

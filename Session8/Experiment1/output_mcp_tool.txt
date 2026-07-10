@@ -1,0 +1,2 @@
+city=London
+response=London: ☀️  +30°C

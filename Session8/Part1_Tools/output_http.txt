@@ -1,0 +1,2 @@
+→ get_weather({'city': 'San Diego'})
+→ result: San Diego: 🌤️  +19°C

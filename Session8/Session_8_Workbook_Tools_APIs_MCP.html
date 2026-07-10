@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI.Accelerate – Session 8: Building Tools, APIs & MCP</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+
+  :root {
+    --bg-deep: #021c2b;
+    --bg-card: #032D42;
+    --bg-card2: #053d5c;
+    --accent-green: #63DF4E;
+    --accent-blue: #00B4D8;
+    --accent-yellow: #FFD166;
+    --accent-orange: #FF6B35;
+    --accent-purple: #9B5DE5;
+    --accent-teal: #00C9A7;
+    --text-primary: #F0F4F8;
+    --text-muted: #8BA8BE;
+    --border: rgba(99,223,78,0.25);
+    --border-blue: rgba(0,180,216,0.3);
+    --input-bg: rgba(255,255,255,0.06);
+    --input-border: rgba(99,223,78,0.35);
+    --radius: 12px;
+    --radius-sm: 8px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: var(--bg-deep); color: var(--text-primary); font-family: 'Space Grotesk', sans-serif; font-size: 15px; line-height: 1.6; min-height: 100vh; }
+  .cover { min-height: 300px; padding: 52px 48px 44px; position: relative; overflow: hidden; }
+  .cover::before { content:''; position:absolute; top:-60px; right:-60px; width:300px; height:300px; border-radius:50%; }
+  .cover-label { font-size:11px; font-weight:600; letter-spacing:3px; text-transform:uppercase; margin-bottom:14px; }
+  .cover-title { font-size:48px; font-weight:700; line-height:1.05; color:#fff; margin-bottom:8px; }
+  .cover-title span { color:var(--accent-green); }
+  .cover-subtitle { font-size:18px; font-weight:500; margin-bottom:24px; }
+  .cover-meta { display:flex; gap:20px; flex-wrap:wrap; }
+  .meta-pill { border-radius:100px; padding:5px 14px; font-size:12px; font-weight:600; letter-spacing:0.5px; }
+  .snw-logo { font-size:11px; font-weight:700; letter-spacing:1px; color:var(--text-muted); text-transform:uppercase; margin-top:20px; }
+  .content { max-width:860px; margin:0 auto; padding:44px 32px 80px; }
+  .section-label { font-size:10px; font-weight:700; letter-spacing:3px; text-transform:uppercase; margin-bottom:6px; }
+  .learning-box { border-radius:var(--radius); padding:26px 30px; margin-bottom:36px; }
+  .learning-box p { font-size:21px; font-weight:700; line-height:1.35; }
+  .step-card { background:var(--bg-card); border-radius:var(--radius); margin-bottom:18px; overflow:hidden; border:1px solid rgba(255,255,255,0.06); }
+  .step-header { display:flex; align-items:center; gap:14px; padding:16px 22px; }
+  .step-header.green { background:var(--accent-green); }
+  .step-header.blue { background:var(--accent-blue); }
+  .step-header.orange { background:var(--accent-orange); }
+  .step-header.yellow { background:var(--accent-yellow); }
+  .step-header.purple { background:var(--accent-purple); }
+  .step-header.teal { background:var(--accent-teal); }
+  .step-num { background:rgba(3,45,66,0.3); border-radius:6px; width:30px; height:30px; display:flex; align-items:center; justify-content:center; font-size:14px; font-weight:800; color:#fff; flex-shrink:0; }
+  .step-header.yellow .step-num, .step-header.yellow h3 { color:#032D42; }
+  .step-header h3 { font-size:15px; font-weight:700; color:#fff; margin:0; flex:1; }
+  .step-body { padding:22px; }
+  .step-body p { color:var(--text-primary); margin-bottom:12px; }
+  .step-body p:last-child { margin-bottom:0; }
+  .answer-box { width:100%; min-height:90px; background:var(--input-bg); border:1.5px solid var(--input-border); border-radius:var(--radius-sm); padding:12px 14px; color:var(--text-primary); font-family:'Space Grotesk',sans-serif; font-size:14px; line-height:1.6; resize:vertical; outline:none; transition:border-color 0.2s; margin-top:8px; }
+  .answer-box:focus { border-color:var(--accent-green); background:rgba(99,223,78,0.05); }
+  .answer-box::placeholder { color:var(--text-muted); font-style:italic; }
+  .checklist { list-style:none; display:flex; flex-direction:column; gap:9px; margin:12px 0; }
+  .checklist li { display:flex; align-items:flex-start; gap:10px; }
+  .checklist input[type=checkbox] { appearance:none; -webkit-appearance:none; width:19px; height:19px; border:2px solid var(--accent-green); border-radius:4px; background:var(--input-bg); cursor:pointer; flex-shrink:0; margin-top:2px; position:relative; transition:all 0.15s; }
+  .checklist input[type=checkbox]:checked { background:var(--accent-green); }
+  .checklist input[type=checkbox]:checked::after { content:'✓'; position:absolute; top:-2px; left:2px; font-size:12px; font-weight:800; color:#032D42; }
+  .checklist label { color:var(--text-primary); cursor:pointer; line-height:1.5; flex:1; }
+  .code-block { background:#010f18; border:1px solid rgba(99,223,78,0.2); border-radius:var(--radius-sm); padding:18px 22px; margin:12px 0; font-family:'DM Mono',monospace; font-size:13px; line-height:1.7; color:#a8d8b0; overflow-x:auto; white-space:pre; }
+  .prompt-box { background:#010f18; border:1px solid rgba(0,180,216,0.25); border-radius:var(--radius-sm); padding:18px 22px; margin:12px 0; font-family:'DM Mono',monospace; font-size:13px; line-height:1.7; color:#b8d4e8; font-style:italic; }
+  .tip { background:rgba(99,223,78,0.08); border-left:3px solid var(--accent-green); border-radius:0 var(--radius-sm) var(--radius-sm) 0; padding:11px 14px; margin:12px 0; font-size:13px; color:#a8e89c; }
+  .tip strong { color:var(--accent-green); display:block; margin-bottom:2px; font-size:10px; letter-spacing:2px; text-transform:uppercase; }
+  .important { background:rgba(255,107,53,0.1); border:1px solid rgba(255,107,53,0.35); border-radius:var(--radius-sm); padding:12px 16px; margin:12px 0; font-size:13px; color:#ffb39a; }
+  .important strong { color:var(--accent-orange); }
+  .insight { background:rgba(155,93,229,0.1); border:1px solid rgba(155,93,229,0.3); border-radius:var(--radius-sm); padding:14px 18px; margin:12px 0; font-size:14px; color:#d4b8f0; }
+  .insight strong { color:var(--accent-purple); }
+  .share-badge { display:inline-flex; align-items:center; gap:8px; background:rgba(99,223,78,0.1); border:1px solid var(--border); border-radius:100px; padding:5px 13px; font-size:12px; font-weight:600; color:var(--accent-green); margin-top:10px; }
+  .share-badge::before { content:'💬'; font-size:13px; }
+  .section-divider { display:flex; align-items:center; gap:14px; margin:44px 0 28px; }
+  .section-divider h2 { font-size:12px; font-weight:700; letter-spacing:3px; text-transform:uppercase; color:var(--accent-blue); white-space:nowrap; }
+  .section-divider::after { content:''; flex:1; height:1px; background:var(--border-blue); }
+  .debrief { background:rgba(0,180,216,0.07); border:1px solid var(--border-blue); border-radius:var(--radius); padding:22px; margin-top:28px; }
+  .debrief h3 { color:var(--accent-blue); font-size:13px; font-weight:700; letter-spacing:1px; text-transform:uppercase; margin-bottom:14px; }
+  .debrief ol { padding-left:20px; display:flex; flex-direction:column; gap:7px; }
+  .debrief li { color:var(--text-primary); }
+  .end-banner { text-align:center; padding:28px; border-top:1px solid rgba(255,255,255,0.08); margin-top:44px; color:var(--text-muted); font-style:italic; font-size:14px; }
+  .radio-option { background:rgba(255,255,255,0.04); border:1.5px solid rgba(255,255,255,0.1); border-radius:var(--radius-sm); padding:10px 12px; cursor:pointer; transition:all 0.15s; display:flex; align-items:center; gap:9px; }
+  .radio-option:hover { border-color:var(--accent-blue); }
+  .radio-option input[type=radio] { appearance:none; -webkit-appearance:none; width:17px; height:17px; border:2px solid rgba(255,255,255,0.3); border-radius:50%; background:transparent; cursor:pointer; flex-shrink:0; position:relative; transition:all 0.15s; }
+  .radio-option input[type=radio]:checked { border-color:var(--accent-blue); }
+  .radio-option input[type=radio]:checked::after { content:''; position:absolute; top:2px; left:2px; width:9px; height:9px; border-radius:50%; background:var(--accent-blue); }
+  .radio-option label { font-size:13px; font-weight:600; cursor:pointer; color:var(--text-primary); }
+  a { color:var(--accent-blue); } a:hover { color:var(--accent-green); }
+
+  /* CHECK-IN STYLES */
+  .checkin-card { background:var(--bg-card); border:2px solid rgba(99,223,78,0.3); border-radius:var(--radius); overflow:hidden; margin-bottom:32px; }
+  .checkin-header { display:flex; align-items:center; gap:16px; padding:20px 24px; background:linear-gradient(135deg,rgba(99,223,78,0.12),rgba(0,180,216,0.08)); border-bottom:1px solid rgba(255,255,255,0.07); }
+  .checkin-icon { font-size:28px; }
+  .checkin-title { font-size:16px; font-weight:700; color:var(--accent-green); }
+  .checkin-sub { font-size:12px; color:var(--text-muted); margin-top:2px; }
+  .checkin-body { padding:24px; }
+  .confidence-grid { display:flex; flex-direction:column; gap:14px; margin-bottom:8px; }
+  .confidence-row { display:grid; grid-template-columns:1fr auto; align-items:center; gap:16px; background:rgba(255,255,255,0.03); border-radius:var(--radius-sm); padding:12px 16px; }
+  .confidence-label { font-size:13px; font-weight:600; color:var(--text-primary); }
+  .confidence-label span { display:block; font-size:11px; font-weight:400; color:var(--text-muted); margin-top:2px; }
+  .star-rating { display:flex; gap:6px; }
+  .star-rating input[type=radio] { display:none; }
+  .star-rating label { font-size:22px; cursor:pointer; color:rgba(255,255,255,0.15); transition:color 0.15s; user-select:none; }
+  .star-rating input[type=radio]:checked ~ label, .star-rating label:hover, .star-rating label:hover ~ label { color:rgba(255,255,255,0.15); }
+  .star-rating label:has(~ input[type=radio]:checked), .star-rating input[type=radio]:checked + label { color:var(--accent-yellow); }
+  .star-group { display:flex; flex-direction:row-reverse; gap:4px; }
+  .star-group input[type=radio] { display:none; }
+  .star-group label { font-size:22px; cursor:pointer; color:rgba(255,255,255,0.15); transition:color 0.15s; }
+  .star-group label:hover, .star-group label:hover ~ label, .star-group input[type=radio]:checked ~ label { color:var(--accent-yellow) !important; }
+
+.cover { background:linear-gradient(135deg,#021c2b 0%,#1a0a2e 50%,#16213e 100%); border-bottom:2px solid #9B5DE5; }
+.cover::before { background:radial-gradient(circle, #9B5DE520 0%, transparent 70%); }
+.cover-label { color:#9B5DE5; }
+.cover-subtitle { color:#9B5DE5; }
+.meta-pill { background:rgba(155,93,229,0.12); border:1px solid rgba(155,93,229,0.3); color:#9B5DE5; }
+.section-label { color:#9B5DE5; }
+.learning-box { background:#9B5DE5; }
+.learning-box p { color:#032D42; }
+</style>
+</head>
+<body>
+<div class="cover">
+  <div class="cover-label">AI.Accelerate FY26 · Bootcamp Workbook</div>
+  <div class="cover-title"><span>Session 8:</span><br>Building Tools, APIs & MCP</div>
+  <div class="cover-subtitle">HTTP Endpoints, MCP & Tool Integration</div>
+  <div class="cover-meta">
+    <div class="meta-pill">📅 July 9, 2026</div>
+    <div class="meta-pill">⏱ 90 min</div>
+    <div class="meta-pill">🌐 Virtual · Zoom</div>
+    <div class="meta-pill">Agentic AI</div>
+  </div>
+  <div class="snw-logo">ServiceNow · UTG Engineering Strategy Operations</div>
+</div>
+<div class="content">
+
+<div class="section-label">Expected Learning</div>
+<div class="learning-box"><p>How do I build tools my agent can actually use — from simple functions to HTTP endpoints to MCP — and how do I decide which approach fits my use case?</p></div>
+
+<div class="important"><strong>Note on MCP:</strong> MCP is one approach to tool implementation — not the whole story. Today you'll build the same tool two ways (direct HTTP and MCP) and compare. MCP makes more sense once you understand basic tool patterns.</div>
+
+<div class="section-divider"><h2>Setup — run this once</h2></div>
+
+<div class="step-card">
+  <div class="step-header teal"><div class="step-num">▶</div><h3>Prepare your environment for today's labs</h3></div>
+  <div class="step-body">
+    <p>Run this once at the start of the session. Steps 1, 2, and 3 all reuse the same <code>model</code> variable defined here — don't redefine it in each step.</p>
+    <div class="code-block">pip install langchain-anthropic langchain-core httpx mcp</div>
+    <div class="code-block">import os
+from langchain_anthropic import ChatAnthropic
+from langchain_core.messages import HumanMessage
+
+# Set your key in your shell BEFORE running — do not hardcode it here:
+#   export ANTHROPIC_API_KEY="sk-ant-..."     (mac / linux)
+#   setx  ANTHROPIC_API_KEY "sk-ant-..."      (windows — restart your terminal after)
+assert os.environ.get("ANTHROPIC_API_KEY"), "Set ANTHROPIC_API_KEY in your shell first."
+
+# One shared model, used by every step below
+model = ChatAnthropic(model="claude-sonnet-4-6", temperature=0)</div>
+    <div class="important"><strong>Never commit your API key.</strong> Always set it as a shell environment variable. If you accidentally paste it into code and push to GitHub, rotate it immediately in the Anthropic Console.</div>
+  </div>
+</div>
+
+<div class="section-divider"><h2>Part 1 — Write Your First Tool (no HTTP yet)</h2></div>
+
+<div class="step-card">
+  <div class="step-header purple"><div class="step-num">1</div><h3>Turn a plain Python function into a tool</h3></div>
+  <div class="step-body">
+    <p>Before wiring your agent to any external service, get the <code>@tool</code> pattern under your fingers on a pure Python function. No API, no network — just a function the model can call.</p>
+    <div class="code-block">from langchain_core.tools import tool
+from datetime import date
+
+@tool
+def days_between(start_date: str, end_date: str) -> str:
+    """Calculate the number of days between two dates.
+
+    Use this when the user asks how many days are between two dates —
+    for example, planning leave, counting days until a deadline, or
+    checking the length of a date range.
+
+    Args:
+        start_date: The earlier date in YYYY-MM-DD format, e.g. "2026-07-09".
+        end_date:   The later date in YYYY-MM-DD format, e.g. "2026-07-25".
+    """
+    try:
+        start = date.fromisoformat(start_date)
+        end   = date.fromisoformat(end_date)
+        return f"{(end - start).days} days between {start_date} and {end_date}."
+    except ValueError as e:
+        return f"Error: could not parse dates ({e}). Use YYYY-MM-DD format."
+
+
+# --- Quick standalone test (uses `model` and `HumanMessage` from Setup) ---
+model_with_tools = model.bind_tools([days_between])
+
+response = model_with_tools.invoke([
+    HumanMessage(content="How many days between 2026-07-09 and 2026-07-25?")
+])
+
+# The model returns a tool_call instead of answering directly
+if response.tool_calls:
+    for call in response.tool_calls:
+        result = days_between.invoke(call["args"])
+        print(f"→ {call['name']}({call['args']})")
+        print(f"→ result: {result}")
+else:
+    print(response.content)</div>
+    <div class="tip"><strong>What you should see when you run it</strong>The model does NOT compute the answer itself. It responds with a <code>tool_call</code> naming <code>days_between</code> and passing <code>{"start_date": "2026-07-09", "end_date": "2026-07-25"}</code>. Your code then runs the function and prints <code>16 days between 2026-07-09 and 2026-07-25.</code> That round-trip — model asks, your code runs, result returns — is the entire mental model of tool use.</div>
+    <div class="insight"><strong>Keep this tool available to your capstone</strong>The snippet above is a one-shot test. To make <code>days_between</code> a permanent capability of the PTO agent you built in Session 7, open <code>pto_agent.py</code> and add it to your existing TOOLS list:
+    <br><br><code>TOOLS = [check_pto_balance, list_leave_requests, submit_leave_request, days_between]</code>
+    <br><br>Your Session 7 <code>ask()</code> function already handles binding, tool-call detection, and execution. No other changes needed — the LangGraph loop picks the new tool up automatically. Try it: <code>ask("How many days is 2026-08-10 to 2026-08-14?")</code>.</div>
+    <ul class="checklist">
+      <li><input type="checkbox" id="c1"><label for="c1">Tool defined with <code>@tool</code> decorator and a "Use this when…" docstring</label></li>
+      <li><input type="checkbox" id="c2"><label for="c2">Running the snippet prints a <code>tool_call</code> — the model asks for the function, doesn't compute the answer itself</label></li>
+      <li><input type="checkbox" id="c3"><label for="c3">Manually invoking <code>days_between.invoke(call["args"])</code> returns the correct day count</label></li>
+    </ul>
+    <p style="margin-top:12px;">Try two prompts. Which one triggers the tool, and which one doesn't? What does that tell you about your docstring?</p>
+    <textarea class="answer-box" rows="3" placeholder="e.g. 'How many days from July 9 to July 25?' → fires. 'What's the gap between July 9 and July 25?' → doesn't. My docstring says 'days between two dates' but not 'gap'..."></textarea>
+  </div>
+</div>
+
+<div class="section-divider"><h2>Part 2 — Build an HTTP Tool</h2></div>
+
+<div class="step-card">
+  <div class="step-header green"><div class="step-num">2</div><h3>Write a tool via direct HTTP endpoint</h3></div>
+  <div class="step-body">
+    <p>Start simple — build a tool that calls an external HTTP endpoint and returns structured data your agent can use.</p>
+    <div class="code-block">import httpx
+from langchain_core.tools import tool
+
+@tool
+def get_weather(city: str) -> str:
+    """Get current weather for a city.
+
+    Use this when the user asks about weather, temperature, or forecast
+    for a specific location.
+
+    Args:
+        city: City name, e.g. "San Diego", "Delhi", "London".
+    """
+    try:
+        response = httpx.get(f"https://wttr.in/{city}?format=3", timeout=10)
+        response.raise_for_status()
+        return response.text.strip()
+    except httpx.HTTPError as e:
+        return f"Error: could not reach weather service ({e})."
+
+
+# --- Quick standalone test (uses `model` and `HumanMessage` from Setup) ---
+model_with_tools = model.bind_tools([get_weather])
+
+response = model_with_tools.invoke([
+    HumanMessage(content="What's the weather in San Diego right now?")
+])
+
+if response.tool_calls:
+    for call in response.tool_calls:
+        result = get_weather.invoke(call["args"])
+        print(f"→ {call['name']}({call['args']})")
+        print(f"→ result: {result}")
+else:
+    print(response.content)</div>
+    <ul class="checklist">
+      <li><input type="checkbox" id="c4"><label for="c4">Tool defined with @tool decorator</label></li>
+      <li><input type="checkbox" id="c5"><label for="c5">HTTP call works and returns data</label></li>
+      <li><input type="checkbox" id="c6"><label for="c6">Agent correctly calls the tool when prompted</label></li>
+    </ul>
+    <p style="margin-top:12px;">What prompt reliably triggers your tool call?</p>
+    <textarea class="answer-box" rows="2" placeholder="e.g. 'What's the weather in San Diego?' reliably triggers get_weather..."></textarea>
+  </div>
+</div>
+
+<div class="section-divider"><h2>Part 3 — Implement the Same Tool via MCP</h2></div>
+
+<div class="step-card">
+  <div class="step-header blue"><div class="step-num">3</div><h3>Build the same tool using MCP</h3></div>
+  <div class="step-body">
+    <p>Now implement the same capability using MCP. Your TA will walk through the runnable setup. Focus on understanding the structural difference.</p>
+    <div class="important"><strong>Heads up — this is a fresh, standalone file.</strong> Do NOT paste the Setup block (imports, <code>ANTHROPIC_API_KEY</code> assert, <code>ChatAnthropic</code>) into <code>mcp_weather_server.py</code>. The server only talks to <code>wttr.in</code> and never touches Claude — it has no need for an Anthropic key, and including the assert will crash the subprocess when the client tries to launch it. What you save into <code>mcp_weather_server.py</code> is <em>only</em> the code block below.</div>
+    <div class="code-block"># mcp_weather_server.py — save as a separate file
+import asyncio
+import httpx
+from mcp.server import Server
+from mcp.server.stdio import stdio_server
+from mcp.types import Tool, TextContent
+
+app = Server("weather-tool")
+
+@app.list_tools()
+async def list_tools() -> list[Tool]:
+    """Advertise which tools this server offers.
+    Agents call this at connect time to discover us — no hardcoding."""
+    return [Tool(
+        name="get_weather",
+        description=(
+            "Get current weather for a city. "
+            "Use for weather, temperature, or forecast questions."
+        ),
+        inputSchema={
+            "type": "object",
+            "properties": {
+                "city": {"type": "string", "description": "City name, e.g. 'Delhi'."}
+            },
+            "required": ["city"],
+        },
+    )]
+
+@app.call_tool()
+async def call_tool(name: str, arguments: dict) -> list[TextContent]:
+    """Run whichever tool the agent asked for and return the result."""
+    if name == "get_weather":
+        city = arguments["city"]
+        resp = httpx.get(f"https://wttr.in/{city}?format=3", timeout=10)
+        return [TextContent(type="text", text=resp.text.strip())]
+    raise ValueError(f"Unknown tool: {name}")
+
+async def main():
+    async with stdio_server() as (read, write):
+        await app.run(read, write, app.create_initialization_options())
+
+if __name__ == "__main__":
+    asyncio.run(main())</div>
+    <p style="margin-top:14px;"><strong>Now the client.</strong> The client launches the server as a subprocess, connects over stdio, asks it what tools it has, and calls one. Save this as a <em>second</em> file:</p>
+    <div class="code-block"># mcp_weather_client.py — save as a separate file
+import asyncio
+from mcp import ClientSession, StdioServerParameters
+from mcp.client.stdio import stdio_client
+
+async def main():
+    # Launch the server as a subprocess and connect over stdio
+    params = StdioServerParameters(
+        command="python3",
+        args=["mcp_weather_server.py"],
+    )
+    async with stdio_client(params) as (read, write):
+        async with ClientSession(read, write) as session:
+            await session.initialize()
+
+            # 1. Ask the server what tools it offers (the discovery step)
+            tools = await session.list_tools()
+            print("Available tools:")
+            for t in tools.tools:
+                print(f"  - {t.name}: {t.description[:60]}...")
+
+            # 2. Call one
+            result = await session.call_tool("get_weather", {"city": "Delhi"})
+            print("\nResult:")
+            for block in result.content:
+                print(f"  {block.text}")
+
+if __name__ == "__main__":
+    asyncio.run(main())</div>
+    <div class="tip"><strong>How to run it</strong>You do NOT launch the server yourself. Put both files in the same folder and run only the client:<br><br><code>python3 mcp_weather_client.py</code><br><br>The client spawns the server as a subprocess, connects, lists <code>get_weather</code>, calls it with <code>{"city": "Delhi"}</code>, prints the weather, and shuts down cleanly. If you already have the server running in another terminal from earlier testing, stop it with <code>Ctrl+C</code> first — the client needs to spawn its own.</div>
+    <div class="tip"><strong>Compare this to Step 2</strong>Same weather API being called (<code>wttr.in</code>), same input (<code>city</code>), same output (weather string). But the plumbing is completely different: a separate process, an async server, a tool-discovery handler (<code>list_tools</code>), a call dispatcher (<code>call_tool</code>), and a transport (<code>stdio_server</code>). That is the price of MCP's standardization — and its payoff, once you have more than one agent that needs the same tool.</div>
+    <ul class="checklist">
+      <li><input type="checkbox" id="c7"><label for="c7">Both files saved as-is — no Setup block pasted into the server file</label></li>
+      <li><input type="checkbox" id="c8"><label for="c8">Running the client prints <code>Available tools:</code> and lists <code>get_weather</code> (tool discovery worked)</label></li>
+      <li><input type="checkbox" id="c9"><label for="c9">Client prints the same kind of weather string you got from Step 2 (same tool, different plumbing)</label></li>
+    </ul>
+  </div>
+</div>
+
+<div class="step-card">
+  <div class="step-header yellow"><div class="step-num">4</div><h3>Compare the two approaches</h3></div>
+  <div class="step-body">
+    <p>You just built the same tool two ways. Now compare them honestly.</p>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:12px 0;">
+      <div style="background:rgba(99,223,78,0.07);border:1px solid rgba(99,223,78,0.2);border-radius:8px;padding:14px;">
+        <p style="font-weight:700;color:var(--accent-green);margin-bottom:8px;">Direct HTTP</p>
+        <p style="font-size:12px;color:var(--text-muted);margin-bottom:6px;">Pros:</p>
+        <textarea class="answer-box" rows="3" placeholder=""></textarea>
+        <p style="font-size:12px;color:var(--text-muted);margin-top:8px;margin-bottom:6px;">Cons:</p>
+        <textarea class="answer-box" rows="3" placeholder=""></textarea>
+      </div>
+      <div style="background:rgba(0,180,216,0.07);border:1px solid rgba(0,180,216,0.2);border-radius:8px;padding:14px;">
+        <p style="font-weight:700;color:var(--accent-blue);margin-bottom:8px;">MCP</p>
+        <p style="font-size:12px;color:var(--text-muted);margin-bottom:6px;">Pros:</p>
+        <textarea class="answer-box" rows="3" placeholder=""></textarea>
+        <p style="font-size:12px;color:var(--text-muted);margin-top:8px;margin-bottom:6px;">Cons:</p>
+        <textarea class="answer-box" rows="3" placeholder=""></textarea>
+      </div>
+    </div>
+    <p style="font-weight:600;margin-top:4px;">For your capstone — which approach will you use and why?</p>
+    <textarea class="answer-box" rows="3" placeholder="There's no right answer — be specific about why your use case fits one approach better"></textarea>
+    <div class="share-badge">Share your comparison verdict in the Zoom chat</div>
+  </div>
+</div>
+
+<div class="step-card">
+  <div class="step-header orange"><div class="step-num">5</div><h3>Integrate a new tool into your capstone agent</h3></div>
+  <div class="step-body">
+    <p>Add at least one new real tool to your capstone agent using whichever approach you chose. Document the integration pattern.</p>
+    <p style="font-weight:600;">What tool did you add?</p>
+    <textarea class="answer-box" rows="2" placeholder="Describe what it does and what external service or data it calls"></textarea>
+    <p style="font-weight:600;margin-top:12px;">How does it change what your agent can do?</p>
+    <textarea class="answer-box" rows="3" placeholder="What user request can you now handle that you couldn't before?"></textarea>
+  </div>
+</div>
+
+<div class="debrief">
+  <h3>Group Debrief</h3>
+  <ol>
+    <li>What surprised you about the difference between HTTP tools and MCP in practice?</li>
+    <li>When would MCP's standardization be worth the extra setup complexity?</li>
+    <li>What's the most interesting tool you added to your capstone — and what does it unlock?</li>
+    <li>If you had to explain the <code>@tool</code> decorator to a friend who doesn't code — how would you describe it?</li>
+  </ol>
+</div>
+
+
+<div class="section-divider"><h2>Session Check-In</h2></div>
+<div class="checkin-card">
+  <div class="checkin-header">
+    <span class="checkin-icon">📊</span>
+    <div>
+      <div class="checkin-title">How are you feeling?</div>
+      <div class="checkin-sub">Your instructors review these after every session to shape what comes next.</div>
+    </div>
+  </div>
+  <div class="checkin-body">
+    <p style="font-weight:600;margin-bottom:14px;font-size:13px;color:var(--text-muted);text-transform:uppercase;letter-spacing:1px;">Rate your confidence on each concept ★ = low, ★★★★★ = solid</p>
+    <div class="confidence-grid"><div class="confidence-row">
+      <div class="confidence-label">Writing Agent Tools<span>Building functions your agent can call</span></div>
+      <div class="star-group"><input type="radio" name="conf_0" id="conf_0_5" value="5"><label for="conf_0_5" title="5">★</label><input type="radio" name="conf_0" id="conf_0_4" value="4"><label for="conf_0_4" title="4">★</label><input type="radio" name="conf_0" id="conf_0_3" value="3"><label for="conf_0_3" title="3">★</label><input type="radio" name="conf_0" id="conf_0_2" value="2"><label for="conf_0_2" title="2">★</label><input type="radio" name="conf_0" id="conf_0_1" value="1"><label for="conf_0_1" title="1">★</label></div>
+    </div><div class="confidence-row">
+      <div class="confidence-label">HTTP Endpoint Tools<span>Calling external APIs as agent tools</span></div>
+      <div class="star-group"><input type="radio" name="conf_1" id="conf_1_5" value="5"><label for="conf_1_5" title="5">★</label><input type="radio" name="conf_1" id="conf_1_4" value="4"><label for="conf_1_4" title="4">★</label><input type="radio" name="conf_1" id="conf_1_3" value="3"><label for="conf_1_3" title="3">★</label><input type="radio" name="conf_1" id="conf_1_2" value="2"><label for="conf_1_2" title="2">★</label><input type="radio" name="conf_1" id="conf_1_1" value="1"><label for="conf_1_1" title="1">★</label></div>
+    </div><div class="confidence-row">
+      <div class="confidence-label">MCP Architecture<span>What MCP is and how it differs from direct HTTP</span></div>
+      <div class="star-group"><input type="radio" name="conf_2" id="conf_2_5" value="5"><label for="conf_2_5" title="5">★</label><input type="radio" name="conf_2" id="conf_2_4" value="4"><label for="conf_2_4" title="4">★</label><input type="radio" name="conf_2" id="conf_2_3" value="3"><label for="conf_2_3" title="3">★</label><input type="radio" name="conf_2" id="conf_2_2" value="2"><label for="conf_2_2" title="2">★</label><input type="radio" name="conf_2" id="conf_2_1" value="1"><label for="conf_2_1" title="1">★</label></div>
+    </div><div class="confidence-row">
+      <div class="confidence-label">MCP vs HTTP Tradeoffs<span>When to use each approach</span></div>
+      <div class="star-group"><input type="radio" name="conf_3" id="conf_3_5" value="5"><label for="conf_3_5" title="5">★</label><input type="radio" name="conf_3" id="conf_3_4" value="4"><label for="conf_3_4" title="4">★</label><input type="radio" name="conf_3" id="conf_3_3" value="3"><label for="conf_3_3" title="3">★</label><input type="radio" name="conf_3" id="conf_3_2" value="2"><label for="conf_3_2" title="2">★</label><input type="radio" name="conf_3" id="conf_3_1" value="1"><label for="conf_3_1" title="1">★</label></div>
+    </div><div class="confidence-row">
+      <div class="confidence-label">Tool Integration<span>Wiring tools into your LangGraph agent</span></div>
+      <div class="star-group"><input type="radio" name="conf_4" id="conf_4_5" value="5"><label for="conf_4_5" title="5">★</label><input type="radio" name="conf_4" id="conf_4_4" value="4"><label for="conf_4_4" title="4">★</label><input type="radio" name="conf_4" id="conf_4_3" value="3"><label for="conf_4_3" title="3">★</label><input type="radio" name="conf_4" id="conf_4_2" value="2"><label for="conf_4_2" title="2">★</label><input type="radio" name="conf_4" id="conf_4_1" value="1"><label for="conf_4_1" title="1">★</label></div>
+    </div></div>
+    <div style="margin-top:20px;">
+      <p style="font-weight:600;margin-bottom:6px;">What clicked for you today?</p>
+      <textarea class="answer-box" rows="3" placeholder="What made sense, surprised you, or finally 'landed' this session?"></textarea>
+    </div>
+    <div style="margin-top:14px;">
+      <p style="font-weight:600;margin-bottom:6px;">What's still confusing or unclear?</p>
+      <textarea class="answer-box" rows="3" placeholder="Be specific — what concept, step, or topic do you want the instructors to revisit?"></textarea>
+    </div>
+  </div>
+</div>
+
+<div class="section-divider"><h2>Go Deeper — Explore These</h2></div>
+
+<div class="step-card">
+  <div class="step-header green">
+    <div class="step-num">▶</div>
+    <h3>Recommended Resources</h3>
+  </div>
+  <div class="step-body">
+    <p>Use these to go deeper on tool integration patterns and connect a meaningful tool to your capstone agent.</p>
+    <div class="tip"><strong>Where to start</strong>If you're still deciding between direct HTTP and MCP for your capstone: read the MCP overview first, then ask — does my agent need to share tools with other agents? If no, HTTP is almost always simpler.</div>
+
+    <div style="display:flex;flex-direction:column;gap:14px;margin-top:16px;">
+
+      <div style="background:rgba(99,223,78,0.08);border:1px solid rgba(99,223,78,0.25);border-radius:8px;padding:16px;">
+        <p style="font-size:10px;font-weight:700;color:var(--accent-green);letter-spacing:1px;margin-bottom:4px;">DOCS · REFERENCE</p>
+        <p style="font-weight:700;color:var(--text-primary);margin-bottom:2px;">MCP Official Documentation</p>
+        <p style="font-size:12px;color:var(--text-muted);">modelcontextprotocol.io · <a href="https://modelcontextprotocol.io/docs" target="_blank" style="color:var(--accent-green);">modelcontextprotocol.io/docs</a></p>
+        <p style="font-size:12px;color:var(--text-muted);margin-top:4px;">The canonical MCP reference. Server setup, tool schemas, and client connection — everything you need to extend today's lab.</p>
+        <p style="font-weight:600;margin-top:12px;font-size:13px;">My notes:</p>
+        <textarea class="answer-box" rows="2" placeholder="What part of the MCP spec was most relevant to your capstone tool?"></textarea>
+      </div>
+
+      <div style="background:rgba(0,180,216,0.08);border:1px solid rgba(0,180,216,0.25);border-radius:8px;padding:16px;">
+        <p style="font-size:10px;font-weight:700;color:var(--accent-blue);letter-spacing:1px;margin-bottom:4px;">DOCS · REFERENCE</p>
+        <p style="font-weight:700;color:var(--text-primary);margin-bottom:2px;">MCP Integration with Claude — Anthropic</p>
+        <p style="font-size:12px;color:var(--text-muted);">Anthropic Docs · <a href="https://docs.anthropic.com/en/docs/mcp" target="_blank" style="color:var(--accent-blue);">docs.anthropic.com/en/docs/mcp</a></p>
+        <p style="font-size:12px;color:var(--text-muted);margin-top:4px;">How to connect Claude to MCP servers. More accessible than the raw spec — good starting point.</p>
+        <p style="font-weight:600;margin-top:12px;font-size:13px;">My notes:</p>
+        <textarea class="answer-box" rows="2" placeholder="What did this guide clarify about how Claude connects to your tool?"></textarea>
+      </div>
+
+      <div style="background:rgba(255,209,102,0.08);border:1px solid rgba(255,209,102,0.25);border-radius:8px;padding:16px;">
+        <p style="font-size:10px;font-weight:700;color:var(--accent-yellow);letter-spacing:1px;margin-bottom:4px;">DOCS · REFERENCE</p>
+        <p style="font-weight:700;color:var(--text-primary);margin-bottom:2px;">FastAPI Getting Started</p>
+        <p style="font-size:12px;color:var(--text-muted);">FastAPI Docs · <a href="https://fastapi.tiangolo.com" target="_blank" style="color:var(--accent-yellow);">fastapi.tiangolo.com</a></p>
+        <p style="font-size:12px;color:var(--text-muted);margin-top:4px;">For participants building direct HTTP tools — FastAPI is the recommended framework and has excellent docs.</p>
+        <p style="font-weight:600;margin-top:12px;font-size:13px;">My notes:</p>
+        <textarea class="answer-box" rows="2" placeholder="What FastAPI pattern did you use for your tool endpoint?"></textarea>
+      </div>
+
+      <div style="background:rgba(255,107,53,0.08);border:1px solid rgba(255,107,53,0.25);border-radius:8px;padding:16px;">
+        <p style="font-size:10px;font-weight:700;color:var(--accent-orange);letter-spacing:1px;margin-bottom:4px;">VIDEO · 10 MIN</p>
+        <p style="font-weight:700;color:var(--text-primary);margin-bottom:2px;">MCP Explained — What It Is and Why It Exists</p>
+        <p style="font-size:12px;color:var(--text-muted);">AI Jason · <a href="https://www.youtube.com/watch?v=7j_NE6Pjv-E" target="_blank" style="color:var(--accent-orange);">youtube.com/watch?v=7j_NE6Pjv-E</a></p>
+        <p style="font-size:12px;color:var(--text-muted);margin-top:4px;">Clean conceptual intro to MCP before diving into implementation. Good for understanding why MCP exists beyond just 'it standardizes tools.'</p>
+        <p style="font-weight:600;margin-top:12px;font-size:13px;">My notes:</p>
+        <textarea class="answer-box" rows="2" placeholder="After watching this, would you use MCP or direct HTTP for your capstone — and why?"></textarea>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="end-banner">End of Session 8 · Halfway there! Next: Why Evals Matter — Jul 13 📋</div>
+
+</div>
+</body>
+</html>

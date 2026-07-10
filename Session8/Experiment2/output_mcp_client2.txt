@@ -1,0 +1,17 @@
+Available tools:
+  - get_weather: Get current weather for a city. Use for weather, temperature, or forecast questi...
+  - is_it_windy: Tell whether the weather looks windy in a city. Use for windy or breezy question...
+  - is_it_warm: Tell whether the weather looks warm in a city. Use for warm or hot questions....
+  - how are the people feeling: Tell how the people are feeling in a city. Use for people questions....
+
+[get_weather]
+  london: ☀️  +30°c
+
+[is_it_windy]
+  It does not look especially windy.
+
+[is_it_warm]
+  It does not look especially warm.
+
+[how are the people feeling]
+  Unknown tool: how are the people feeling

@@ -1,0 +1,2 @@
+→ days_between({'start_date': '2026-07-09', 'end_date': '2026-07-25'})
+→ result: 16 days between 2026-07-09 and 2026-07-25.
