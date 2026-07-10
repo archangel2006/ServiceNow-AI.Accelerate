@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI.Accelerate – Session 7: Agentic Workflow Design</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+
+  :root {
+    --bg-deep: #021c2b;
+    --bg-card: #032D42;
+    --bg-card2: #053d5c;
+    --accent-green: #63DF4E;
+    --accent-blue: #00B4D8;
+    --accent-yellow: #FFD166;
+    --accent-orange: #FF6B35;
+    --accent-purple: #9B5DE5;
+    --accent-teal: #00C9A7;
+    --text-primary: #F0F4F8;
+    --text-muted: #8BA8BE;
+    --border: rgba(99,223,78,0.25);
+    --border-blue: rgba(0,180,216,0.3);
+    --input-bg: rgba(255,255,255,0.06);
+    --input-border: rgba(99,223,78,0.35);
+    --radius: 12px;
+    --radius-sm: 8px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: var(--bg-deep); color: var(--text-primary); font-family: 'Space Grotesk', sans-serif; font-size: 15px; line-height: 1.6; min-height: 100vh; }
+  .cover { min-height: 300px; padding: 52px 48px 44px; position: relative; overflow: hidden; }
+  .cover::before { content:''; position:absolute; top:-60px; right:-60px; width:300px; height:300px; border-radius:50%; }
+  .cover-label { font-size:11px; font-weight:600; letter-spacing:3px; text-transform:uppercase; margin-bottom:14px; }
+  .cover-title { font-size:48px; font-weight:700; line-height:1.05; color:#fff; margin-bottom:8px; }
+  .cover-title span { color:var(--accent-green); }
+  .cover-subtitle { font-size:18px; font-weight:500; margin-bottom:24px; }
+  .cover-meta { display:flex; gap:20px; flex-wrap:wrap; }
+  .meta-pill { border-radius:100px; padding:5px 14px; font-size:12px; font-weight:600; letter-spacing:0.5px; }
+  .snw-logo { font-size:11px; font-weight:700; letter-spacing:1px; color:var(--text-muted); text-transform:uppercase; margin-top:20px; }
+  .content { max-width:860px; margin:0 auto; padding:44px 32px 80px; }
+  .section-label { font-size:10px; font-weight:700; letter-spacing:3px; text-transform:uppercase; margin-bottom:6px; }
+  .learning-box { border-radius:var(--radius); padding:26px 30px; margin-bottom:36px; }
+  .learning-box p { font-size:21px; font-weight:700; line-height:1.35; }
+  .step-card { background:var(--bg-card); border-radius:var(--radius); margin-bottom:18px; overflow:hidden; border:1px solid rgba(255,255,255,0.06); }
+  .step-header { display:flex; align-items:center; gap:14px; padding:16px 22px; }
+  .step-header.green { background:var(--accent-green); }
+  .step-header.blue { background:var(--accent-blue); }
+  .step-header.orange { background:var(--accent-orange); }
+  .step-header.yellow { background:var(--accent-yellow); }
+  .step-header.purple { background:var(--accent-purple); }
+  .step-header.teal { background:var(--accent-teal); }
+  .step-num { background:rgba(3,45,66,0.3); border-radius:6px; width:30px; height:30px; display:flex; align-items:center; justify-content:center; font-size:14px; font-weight:800; color:#fff; flex-shrink:0; }
+  .step-header.yellow .step-num, .step-header.yellow h3 { color:#032D42; }
+  .step-header h3 { font-size:15px; font-weight:700; color:#fff; margin:0; flex:1; }
+  .step-body { padding:22px; }
+  .step-body p { color:var(--text-primary); margin-bottom:12px; }
+  .step-body p:last-child { margin-bottom:0; }
+  .answer-box { width:100%; min-height:90px; background:var(--input-bg); border:1.5px solid var(--input-border); border-radius:var(--radius-sm); padding:12px 14px; color:var(--text-primary); font-family:'Space Grotesk',sans-serif; font-size:14px; line-height:1.6; resize:vertical; outline:none; transition:border-color 0.2s; margin-top:8px; }
+  .answer-box:focus { border-color:var(--accent-green); background:rgba(99,223,78,0.05); }
+  .answer-box::placeholder { color:var(--text-muted); font-style:italic; }
+  .checklist { list-style:none; display:flex; flex-direction:column; gap:9px; margin:12px 0; }
+  .checklist li { display:flex; align-items:flex-start; gap:10px; }
+  .checklist input[type=checkbox] { appearance:none; -webkit-appearance:none; width:19px; height:19px; border:2px solid var(--accent-green); border-radius:4px; background:var(--input-bg); cursor:pointer; flex-shrink:0; margin-top:2px; position:relative; transition:all 0.15s; }
+  .checklist input[type=checkbox]:checked { background:var(--accent-green); }
+  .checklist input[type=checkbox]:checked::after { content:'✓'; position:absolute; top:-2px; left:2px; font-size:12px; font-weight:800; color:#032D42; }
+  .checklist label { color:var(--text-primary); cursor:pointer; line-height:1.5; flex:1; }
+  .code-block { background:#010f18; border:1px solid rgba(99,223,78,0.2); border-radius:var(--radius-sm); padding:18px 22px; margin:12px 0; font-family:'DM Mono',monospace; font-size:13px; line-height:1.7; color:#a8d8b0; overflow-x:auto; white-space:pre; }
+  .prompt-box { background:#010f18; border:1px solid rgba(0,180,216,0.25); border-radius:var(--radius-sm); padding:18px 22px; margin:12px 0; font-family:'DM Mono',monospace; font-size:13px; line-height:1.7; color:#b8d4e8; font-style:italic; }
+  .tip { background:rgba(99,223,78,0.08); border-left:3px solid var(--accent-green); border-radius:0 var(--radius-sm) var(--radius-sm) 0; padding:11px 14px; margin:12px 0; font-size:13px; color:#a8e89c; }
+  .tip strong { color:var(--accent-green); display:block; margin-bottom:2px; font-size:10px; letter-spacing:2px; text-transform:uppercase; }
+  .important { background:rgba(255,107,53,0.1); border:1px solid rgba(255,107,53,0.35); border-radius:var(--radius-sm); padding:12px 16px; margin:12px 0; font-size:13px; color:#ffb39a; }
+  .important strong { color:var(--accent-orange); }
+  .insight { background:rgba(155,93,229,0.1); border:1px solid rgba(155,93,229,0.3); border-radius:var(--radius-sm); padding:14px 18px; margin:12px 0; font-size:14px; color:#d4b8f0; }
+  .insight strong { color:var(--accent-purple); }
+  .share-badge { display:inline-flex; align-items:center; gap:8px; background:rgba(99,223,78,0.1); border:1px solid var(--border); border-radius:100px; padding:5px 13px; font-size:12px; font-weight:600; color:var(--accent-green); margin-top:10px; }
+  .share-badge::before { content:'💬'; font-size:13px; }
+  .section-divider { display:flex; align-items:center; gap:14px; margin:44px 0 28px; }
+  .section-divider h2 { font-size:12px; font-weight:700; letter-spacing:3px; text-transform:uppercase; color:var(--accent-blue); white-space:nowrap; }
+  .section-divider::after { content:''; flex:1; height:1px; background:var(--border-blue); }
+  .debrief { background:rgba(0,180,216,0.07); border:1px solid var(--border-blue); border-radius:var(--radius); padding:22px; margin-top:28px; }
+  .debrief h3 { color:var(--accent-blue); font-size:13px; font-weight:700; letter-spacing:1px; text-transform:uppercase; margin-bottom:14px; }
+  .debrief ol { padding-left:20px; display:flex; flex-direction:column; gap:7px; }
+  .debrief li { color:var(--text-primary); }
+  .end-banner { text-align:center; padding:28px; border-top:1px solid rgba(255,255,255,0.08); margin-top:44px; color:var(--text-muted); font-style:italic; font-size:14px; }
+  .radio-option { background:rgba(255,255,255,0.04); border:1.5px solid rgba(255,255,255,0.1); border-radius:var(--radius-sm); padding:10px 12px; cursor:pointer; transition:all 0.15s; display:flex; align-items:center; gap:9px; }
+  .radio-option:hover { border-color:var(--accent-blue); }
+  .radio-option input[type=radio] { appearance:none; -webkit-appearance:none; width:17px; height:17px; border:2px solid rgba(255,255,255,0.3); border-radius:50%; background:transparent; cursor:pointer; flex-shrink:0; position:relative; transition:all 0.15s; }
+  .radio-option input[type=radio]:checked { border-color:var(--accent-blue); }
+  .radio-option input[type=radio]:checked::after { content:''; position:absolute; top:2px; left:2px; width:9px; height:9px; border-radius:50%; background:var(--accent-blue); }
+  .radio-option label { font-size:13px; font-weight:600; cursor:pointer; color:var(--text-primary); }
+  a { color:var(--accent-blue); } a:hover { color:var(--accent-green); }
+
+  /* CHECK-IN STYLES */
+  .checkin-card { background:var(--bg-card); border:2px solid rgba(99,223,78,0.3); border-radius:var(--radius); overflow:hidden; margin-bottom:32px; }
+  .checkin-header { display:flex; align-items:center; gap:16px; padding:20px 24px; background:linear-gradient(135deg,rgba(99,223,78,0.12),rgba(0,180,216,0.08)); border-bottom:1px solid rgba(255,255,255,0.07); }
+  .checkin-icon { font-size:28px; }
+  .checkin-title { font-size:16px; font-weight:700; color:var(--accent-green); }
+  .checkin-sub { font-size:12px; color:var(--text-muted); margin-top:2px; }
+  .checkin-body { padding:24px; }
+  .confidence-grid { display:flex; flex-direction:column; gap:14px; margin-bottom:8px; }
+  .confidence-row { display:grid; grid-template-columns:1fr auto; align-items:center; gap:16px; background:rgba(255,255,255,0.03); border-radius:var(--radius-sm); padding:12px 16px; }
+  .confidence-label { font-size:13px; font-weight:600; color:var(--text-primary); }
+  .confidence-label span { display:block; font-size:11px; font-weight:400; color:var(--text-muted); margin-top:2px; }
+  .star-rating { display:flex; gap:6px; }
+  .star-rating input[type=radio] { display:none; }
+  .star-rating label { font-size:22px; cursor:pointer; color:rgba(255,255,255,0.15); transition:color 0.15s; user-select:none; }
+  .star-rating input[type=radio]:checked ~ label, .star-rating label:hover, .star-rating label:hover ~ label { color:rgba(255,255,255,0.15); }
+  .star-rating label:has(~ input[type=radio]:checked), .star-rating input[type=radio]:checked + label { color:var(--accent-yellow); }
+  .star-group { display:flex; flex-direction:row-reverse; gap:4px; }
+  .star-group input[type=radio] { display:none; }
+  .star-group label { font-size:22px; cursor:pointer; color:rgba(255,255,255,0.15); transition:color 0.15s; }
+  .star-group label:hover, .star-group label:hover ~ label, .star-group input[type=radio]:checked ~ label { color:var(--accent-yellow) !important; }
+
+.cover { background:linear-gradient(135deg,#021c2b 0%,#032D42 50%,#0a1f3d 100%); border-bottom:2px solid #00B4D8; }
+.cover::before { background:radial-gradient(circle, #00B4D820 0%, transparent 70%); }
+.cover-label { color:#00B4D8; }
+.cover-subtitle { color:#00B4D8; }
+.meta-pill { background:rgba(0,180,216,0.12); border:1px solid rgba(0,180,216,0.3); color:#00B4D8; }
+.section-label { color:#00B4D8; }
+.learning-box { background:#00B4D8; }
+.learning-box p { color:#032D42; }
+</style>
+</head>
+<body>
+<div class="cover">
+  <div class="cover-label">AI.Accelerate FY26 · Bootcamp Workbook</div>
+  <div class="cover-title"><span>Session 7:</span><br>Agentic Workflow Design</div>
+  <div class="cover-subtitle">Reasoning, Planning & Multi-Step Tasks</div>
+  <div class="cover-meta">
+    <div class="meta-pill">📅 July 6, 2026</div>
+    <div class="meta-pill">⏱ 90 min</div>
+    <div class="meta-pill">🌐 Virtual · Zoom</div>
+    <div class="meta-pill">Agentic AI</div>
+  </div>
+  <div class="snw-logo">ServiceNow · UTG Engineering Strategy Operations</div>
+</div>
+<div class="content">
+
+<div class="section-label">Expected Learning</div>
+<div class="learning-box"><p>How do I design an agent that handles complex, multi-step tasks — asking clarifying questions, recovering from errors, and reasoning across multiple turns?</p></div>
+
+<div class="section-divider"><h2>Part 1 — Extend the PTO Agent</h2></div>
+
+<div class="step-card">
+  <div class="step-header blue"><div class="step-num">1</div><h3>Add clarifying question logic</h3></div>
+  <div class="step-body">
+    <p>Right now your agent probably assumes the user's intent is clear. In real workflows, it's not. Add a node that detects ambiguity and asks a clarifying question before acting.</p>
+    <div class="code-block">def classify_intent(state: AgentState) -> str:
+    """Route to clarify or proceed based on intent clarity."""
+    user_msg = state["messages"][-1]["content"]
+    
+    # Prompt Claude to classify
+    response = model.invoke([
+        {"role": "system", "content": "Reply only: CLEAR or AMBIGUOUS"},
+        {"role": "user", "content": f"Is this PTO request clear enough to act on? {user_msg}"}
+    ])
+    return "proceed" if "CLEAR" in response.content else "clarify"
+
+# Add conditional routing
+graph.add_conditional_edges("classify", classify_intent, {
+    "proceed": "execute_request",
+    "clarify": "ask_question"
+})</div>
+    <p style="margin-top:12px;">Test it with 3 ambiguous inputs. What does the agent ask?</p>
+    <textarea class="answer-box" rows="5" placeholder="Input 1: 'I need some time off' → Agent asked: ...&#10;Input 2: 'Can I take PTO?' → Agent asked: ...&#10;Input 3: 'What about next week?' → Agent asked: ..."></textarea>
+  </div>
+</div>
+
+<div class="step-card">
+  <div class="step-header orange"><div class="step-num">2</div><h3>Add a validation + submission flow</h3></div>
+  <div class="step-body">
+    <p>Extend your agent to handle the full multi-step flow: clarify → validate balance → confirm with user → submit or reject.</p>
+    <p style="font-weight:600;margin-top:10px;">Draw the updated flow as a sequence of nodes and edges:</p>
+    <textarea class="answer-box" rows="5" placeholder="e.g. receive_request → classify_intent → [clarify | validate_balance] → confirm_with_user → [submit | reject] → notify_user"></textarea>
+    <p style="font-weight:600;margin-top:12px;">What was the trickiest edge case to handle?</p>
+    <textarea class="answer-box" rows="3" placeholder="e.g. What if the employee has exactly enough balance but also has a pending request already in the system?"></textarea>
+  </div>
+</div>
+
+<div class="section-divider"><h2>Part 2 — Design Your Capstone Workflow</h2></div>
+
+<div class="step-card">
+  <div class="step-header green"><div class="step-num">3</div><h3>Design your full capstone agent workflow</h3></div>
+  <div class="step-body">
+    <p>This is the most important thing you'll do today. Design the complete decision tree and state diagram for your capstone agent. Be specific — this is the architecture you'll build from for the next 3 weeks.</p>
+    <div class="tip"><strong>Think through</strong>Happy path, error paths, ambiguity handling, context management points, and where safety checks live.</div>
+    <p style="font-weight:600;margin-top:14px;">Happy path (user gets what they need on first try):</p>
+    <textarea class="answer-box" rows="4" placeholder="Step-by-step what happens when everything works perfectly"></textarea>
+    <p style="font-weight:600;margin-top:12px;">Error paths (what can go wrong and how does the agent recover?):</p>
+    <textarea class="answer-box" rows="4" placeholder="At least 3 failure scenarios and how your agent handles each"></textarea>
+    <p style="font-weight:600;margin-top:12px;">Where does context management matter most in your flow?</p>
+    <textarea class="answer-box" rows="3" placeholder="Which nodes need access to what prior state?"></textarea>
+    <div class="share-badge">Share your architecture design — instructors will review before Session 8</div>
+  </div>
+</div>
+
+<div class="debrief">
+  <h3>Group Debrief</h3>
+  <ol>
+    <li>What makes a multi-step agent more brittle than a single-call LLM — and how do you defend against it?</li>
+    <li>When should an agent ask for clarification vs just proceed with its best guess?</li>
+    <li>One person: walk the group through your capstone workflow design.</li>
+  </ol>
+</div>
+
+
+<div class="section-divider"><h2>Session Check-In</h2></div>
+<div class="checkin-card">
+  <div class="checkin-header">
+    <span class="checkin-icon">📊</span>
+    <div>
+      <div class="checkin-title">How are you feeling?</div>
+      <div class="checkin-sub">Your instructors review these after every session to shape what comes next.</div>
+    </div>
+  </div>
+  <div class="checkin-body">
+    <p style="font-weight:600;margin-bottom:14px;font-size:13px;color:var(--text-muted);text-transform:uppercase;letter-spacing:1px;">Rate your confidence on each concept ★ = low, ★★★★★ = solid</p>
+    <div class="confidence-grid"><div class="confidence-row">
+      <div class="confidence-label">Agentic Workflow Patterns<span>Chain-of-thought in agents, task decomposition</span></div>
+      <div class="star-group"><input type="radio" name="conf_0" id="conf_0_5" value="5"><label for="conf_0_5" title="5">★</label><input type="radio" name="conf_0" id="conf_0_4" value="4"><label for="conf_0_4" title="4">★</label><input type="radio" name="conf_0" id="conf_0_3" value="3"><label for="conf_0_3" title="3">★</label><input type="radio" name="conf_0" id="conf_0_2" value="2"><label for="conf_0_2" title="2">★</label><input type="radio" name="conf_0" id="conf_0_1" value="1"><label for="conf_0_1" title="1">★</label></div>
+    </div><div class="confidence-row">
+      <div class="confidence-label">Multi-Step Reasoning<span>How agents plan and handle ambiguity</span></div>
+      <div class="star-group"><input type="radio" name="conf_1" id="conf_1_5" value="5"><label for="conf_1_5" title="5">★</label><input type="radio" name="conf_1" id="conf_1_4" value="4"><label for="conf_1_4" title="4">★</label><input type="radio" name="conf_1" id="conf_1_3" value="3"><label for="conf_1_3" title="3">★</label><input type="radio" name="conf_1" id="conf_1_2" value="2"><label for="conf_1_2" title="2">★</label><input type="radio" name="conf_1" id="conf_1_1" value="1"><label for="conf_1_1" title="1">★</label></div>
+    </div><div class="confidence-row">
+      <div class="confidence-label">Error Recovery<span>How agents fail gracefully and retry</span></div>
+      <div class="star-group"><input type="radio" name="conf_2" id="conf_2_5" value="5"><label for="conf_2_5" title="5">★</label><input type="radio" name="conf_2" id="conf_2_4" value="4"><label for="conf_2_4" title="4">★</label><input type="radio" name="conf_2" id="conf_2_3" value="3"><label for="conf_2_3" title="3">★</label><input type="radio" name="conf_2" id="conf_2_2" value="2"><label for="conf_2_2" title="2">★</label><input type="radio" name="conf_2" id="conf_2_1" value="1"><label for="conf_2_1" title="1">★</label></div>
+    </div><div class="confidence-row">
+      <div class="confidence-label">Clarifying Questions<span>When and how agents should ask for more info</span></div>
+      <div class="star-group"><input type="radio" name="conf_3" id="conf_3_5" value="5"><label for="conf_3_5" title="5">★</label><input type="radio" name="conf_3" id="conf_3_4" value="4"><label for="conf_3_4" title="4">★</label><input type="radio" name="conf_3" id="conf_3_3" value="3"><label for="conf_3_3" title="3">★</label><input type="radio" name="conf_3" id="conf_3_2" value="2"><label for="conf_3_2" title="2">★</label><input type="radio" name="conf_3" id="conf_3_1" value="1"><label for="conf_3_1" title="1">★</label></div>
+    </div><div class="confidence-row">
+      <div class="confidence-label">Capstone Architecture<span>Designing the full workflow for your app</span></div>
+      <div class="star-group"><input type="radio" name="conf_4" id="conf_4_5" value="5"><label for="conf_4_5" title="5">★</label><input type="radio" name="conf_4" id="conf_4_4" value="4"><label for="conf_4_4" title="4">★</label><input type="radio" name="conf_4" id="conf_4_3" value="3"><label for="conf_4_3" title="3">★</label><input type="radio" name="conf_4" id="conf_4_2" value="2"><label for="conf_4_2" title="2">★</label><input type="radio" name="conf_4" id="conf_4_1" value="1"><label for="conf_4_1" title="1">★</label></div>
+    </div></div>
+    <div style="margin-top:20px;">
+      <p style="font-weight:600;margin-bottom:6px;">What clicked for you today?</p>
+      <textarea class="answer-box" rows="3" placeholder="What made sense, surprised you, or finally 'landed' this session?"></textarea>
+    </div>
+    <div style="margin-top:14px;">
+      <p style="font-weight:600;margin-bottom:6px;">What's still confusing or unclear?</p>
+      <textarea class="answer-box" rows="3" placeholder="Be specific — what concept, step, or topic do you want the instructors to revisit?"></textarea>
+    </div>
+  </div>
+</div>
+
+<div class="section-divider"><h2>Go Deeper — Explore These</h2></div>
+
+<div class="step-card">
+  <div class="step-header green">
+    <div class="step-num">▶</div>
+    <h3>Recommended Resources</h3>
+  </div>
+  <div class="step-body">
+    <p>Use these to deepen your understanding of workflow design patterns and prepare your capstone architecture for instructor review before Session 8.</p>
+    <div class="tip"><strong>Where to start</strong>Review the LangGraph conditional edges guide before you finalize your capstone workflow design — it directly maps to the clarification and error recovery patterns from today.</div>
+
+    <div style="display:flex;flex-direction:column;gap:14px;margin-top:16px;">
+
+      <div style="background:rgba(99,223,78,0.08);border:1px solid rgba(99,223,78,0.25);border-radius:8px;padding:16px;">
+        <p style="font-size:10px;font-weight:700;color:var(--accent-green);letter-spacing:1px;margin-bottom:4px;">DOCS · REFERENCE</p>
+        <p style="font-weight:700;color:var(--text-primary);margin-bottom:2px;">Conditional Edges & Branching — LangGraph</p>
+        <p style="font-size:12px;color:var(--text-muted);">LangGraph Docs · <a href="https://langchain-ai.github.io/langgraph/how-tos/branching/" target="_blank" style="color:var(--accent-green);">langchain-ai.github.io/langgraph/how-tos/branching</a></p>
+        <p style="font-size:12px;color:var(--text-muted);margin-top:4px;">Official how-to for conditional edges — the core mechanism behind clarification logic and error recovery paths.</p>
+        <p style="font-weight:600;margin-top:12px;font-size:13px;">My notes:</p>
+        <textarea class="answer-box" rows="2" placeholder="How did this change your capstone workflow design?"></textarea>
+      </div>
+
+      <div style="background:rgba(0,180,216,0.08);border:1px solid rgba(0,180,216,0.25);border-radius:8px;padding:16px;">
+        <p style="font-size:10px;font-weight:700;color:var(--accent-blue);letter-spacing:1px;margin-bottom:4px;">DOCS · REFERENCE</p>
+        <p style="font-weight:700;color:var(--text-primary);margin-bottom:2px;">Agentic AI Best Practices — Anthropic</p>
+        <p style="font-size:12px;color:var(--text-muted);">Anthropic Docs · <a href="https://docs.anthropic.com/en/docs/build-with-claude/agentic-and-multi-agent" target="_blank" style="color:var(--accent-blue);">docs.anthropic.com/en/docs/build-with-claude/agentic-and-multi-agent</a></p>
+        <p style="font-size:12px;color:var(--text-muted);margin-top:4px;">Anthropic's guidance on when agents should pause, clarify, or escalate — directly relevant to today's ambiguity handling exercises.</p>
+        <p style="font-weight:600;margin-top:12px;font-size:13px;">My notes:</p>
+        <textarea class="answer-box" rows="2" placeholder="What best practice from this doc are you applying to your capstone workflow?"></textarea>
+      </div>
+
+      <div style="background:rgba(255,209,102,0.08);border:1px solid rgba(255,209,102,0.25);border-radius:8px;padding:16px;">
+        <p style="font-size:10px;font-weight:700;color:var(--accent-yellow);letter-spacing:1px;margin-bottom:4px;">VIDEO · 18 MIN</p>
+        <p style="font-weight:700;color:var(--text-primary);margin-bottom:2px;">LangGraph Multi-Step Workflow with Conditional Routing</p>
+        <p style="font-size:12px;color:var(--text-muted);">LangChain · <a href="https://www.youtube.com/watch?v=Lg_tLjfR5TA" target="_blank" style="color:var(--accent-yellow);">youtube.com/watch?v=Lg_tLjfR5TA</a></p>
+        <p style="font-size:12px;color:var(--text-muted);margin-top:4px;">Demonstrates a multi-step agent with branching logic. Closest video to what you designed in today's workflow exercise.</p>
+        <p style="font-weight:600;margin-top:12px;font-size:13px;">My notes:</p>
+        <textarea class="answer-box" rows="2" placeholder="What routing decision in this video would you adapt for your capstone?"></textarea>
+      </div>
+
+      <div style="background:rgba(255,107,53,0.08);border:1px solid rgba(255,107,53,0.25);border-radius:8px;padding:16px;">
+        <p style="font-size:10px;font-weight:700;color:var(--accent-orange);letter-spacing:1px;margin-bottom:4px;">DOCS · REFERENCE</p>
+        <p style="font-weight:700;color:var(--text-primary);margin-bottom:2px;">State Reducers in LangGraph</p>
+        <p style="font-size:12px;color:var(--text-muted);">LangGraph Docs · <a href="https://langchain-ai.github.io/langgraph/how-tos/state-reducers/" target="_blank" style="color:var(--accent-orange);">langchain-ai.github.io/langgraph/how-tos/state-reducers</a></p>
+        <p style="font-size:12px;color:var(--text-muted);margin-top:4px;">How to pass reasoning context across steps — the foundation for chain-of-thought across your workflow nodes.</p>
+        <p style="font-weight:600;margin-top:12px;font-size:13px;">My notes:</p>
+        <textarea class="answer-box" rows="2" placeholder="How are you using state to carry reasoning through your capstone workflow?"></textarea>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="end-banner">End of Session 7 · Next: Building Tools, APIs & MCP — Jul 9 🔌</div>
+
+</div>
+</body>
+</html>
