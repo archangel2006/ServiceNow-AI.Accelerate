@@ -1,0 +1,243 @@
+ere is the technical audit and review of the backend codebase, structured according to your requirements.
+
+1. Backend Folder Tree
+text
+backend/
+├── .env.example
+├── Dockerfile
+├── README.md
+├── requirements.txt
+└── app/
+    ├── __init__.py
+    ├── config.py
+    ├── dependencies.py
+    ├── main.py
+    ├── agents/
+    │   ├── __init__.py
+    │   ├── entity_extractor.py
+    │   ├── intent_classifier.py
+    │   ├── llm_client.py
+    │   ├── memo_synthesizer.py
+    │   ├── orchestrator.py
+    │   └── state.py (Empty)
+    ├── api/
+    │   ├── __init__.py
+    │   ├── routes_auth.py
+    │   ├── routes_chat.py
+    │   └── routes_memos.py
+    ├── core/
+    │   ├── __init__.py
+    │   ├── rbac.py
+    │   └── security.py
+    ├── db/
+    │   ├── __init__.py
+    │   ├── crud.py
+    │   └── session.py
+    ├── evaluation/
+    │   ├── __init__.py
+    │   ├── eval_pipeline.py (Empty)
+    │   ├── judge.py (Empty)
+    │   └── prompts.py (Empty)
+    ├── mcp/
+    │   ├── __init__.py
+    │   ├── client.py (Empty)
+    │   └── server.py (Empty)
+    ├── memory/
+    │   ├── __init__.py
+    │   └── chat_memory.py (Empty)
+    ├── models/
+    │   ├── __init__.py
+    │   ├── db_models.py
+    │   └── schemas.py
+    ├── rag/
+    │   ├── __init__.py
+    │   ├── documents/ (Empty folder)
+    │   ├── ingest.py
+    │   ├── retriever.py (Empty)
+    │   └── vector_store.py
+    ├── services/
+    │   ├── __init__.py
+    │   ├── memo_service.py
+    │   └── storage_service.py (Empty)
+    ├── storage/
+    │   ├── evaluations/ (Empty folder)
+    │   ├── history/ (Empty folder)
+    │   ├── memos/ (Empty folder)
+    │   └── users/ (Empty folder)
+    └── tools/
+        ├── case_tool.py (Empty)
+        ├── comparision_tool.py (Empty)
+        ├── market_tools.py (Empty)
+        ├── memo_tool.py (Empty)
+        ├── rag_tool.py (Empty)
+        ├── ratios_tool.py (Empty)
+        └── tools.py
+2. Purpose of Each Major Folder
+app/agents: Contains the core logic for the LLM agents, including entity extraction, intent classification, memo synthesis, and orchestrator graph definitions (using LangGraph).
+app/api: FastAPI routers containing the path operations, schemas, dependency injection gates, and payload endpoints.
+app/core: Implements global framework configuration modules such as role-based access control (RBAC) definitions and cryptographic utilities (hashing, JWT encoding/decoding).
+app/db: Database setup containing the engine initialization, session lifecycle generators, and basic CRUD operations.
+app/evaluation: Designed for evaluating the LLM model outputs or processing pipelines (currently empty).
+app/mcp: Intended for Model Context Protocol (MCP) integrations (currently empty).
+app/memory: Designed for conversational session memory management (currently empty).
+app/models: Contains data representations, specifically SQLAlchemy declarative mapping models for tables and Pydantic validation schemas.
+app/rag: Houses the retrieval-augmented generation modules, including text extraction, text chunking, and FAISS index setup.
+app/services: Orchestrates intermediate business logic layer (such as processing decisions or submittals) between routers and database queries.
+app/storage: Intended as local storage folders for static data, reports, databases, or user records (currently contains empty placeholder directories).
+app/tools: Designed for agent tools such as web retrievers and ratio calculations (currently contains the implementation in tools.py alongside several empty tool files).
+3. Purpose of Every File
+Root Directory
+backend/.env.example: Defines a template of required configuration variables, such as API keys and databases.
+backend/Dockerfile: Configures the Docker container build commands and runtime setup for production deployment.
+backend/README.md: Provides general startup guides, configuration scripts, and endpoints reference.
+backend/requirements.txt: Enumerates the runtime dependencies, pinning versions for frameworks like FastAPI, LangGraph, and SQLAlchemy.
+app/ Root Files
+app/config.py: Initializes and validates configurations using Pydantic settings.
+app/dependencies.py: Declares FastAPI dependency functions, focusing on JWT validation and RBAC checks.
+app/main.py: Serves as the main FastAPI application entry point, mounting routers and setting up CORS.
+app/agents/ Folder
+app/agents/entity_extractor.py: Leverages Anthropic Structured Output tool choice to extract ticker entities from user prompts.
+app/agents/intent_classifier.py: Uses Anthropic tool calls to classify a message into specific domain-relevant intents.
+app/agents/llm_client.py: Initializes the shared Anthropic SDK client and defines the structured JSON call helper.
+app/agents/memo_synthesizer.py: Compiles raw research data (filings, market data, and comparatives) and crafts structured memo fields.
+app/agents/orchestrator.py: Defines the LangGraph state orchestration machine, mapping state flows and branching logic.
+app/agents/state.py: Empty file.
+app/api/ Folder
+app/api/routes_auth.py: Defines authentication routes like /login to generate tokens.
+app/api/routes_chat.py: Defines chat endpoints, including /research (analyst) and /memo/{memo_id}/ask (manager).
+app/api/routes_memos.py: Establishes endpoints for memo reviews, including /queue and decision-making routes.
+app/core/ Folder
+app/core/rbac.py: Declares user capabilities and defines the authorization checking function.
+app/core/security.py: Handles bcrypt hashing, password verification, and JWT creation/decoding.
+app/db/ Folder
+app/db/crud.py: Handles database interactions including fetching review queues, persisting memos, logging chats, and recording decisions.
+app/db/session.py: Houses the SQLAlchemy database connection, sessionmaker setup, and metadata table generation.
+app/evaluation/ Folder
+app/evaluation/eval_pipeline.py: Empty file.
+app/evaluation/judge.py: Empty file.
+app/evaluation/prompts.py: Empty file.
+app/mcp/ Folder
+app/mcp/client.py: Empty file.
+app/mcp/server.py: Empty file.
+app/memory/ Folder
+app/memory/chat_memory.py: Empty file.
+app/models/ Folder
+app/models/db_models.py: Maps database schemas for tables: users, memos, and chat_messages.
+app/models/schemas.py: Defines standard Pydantic models for validated API payloads and responses.
+app/rag/ Folder
+app/rag/ingest.py: Extracts text from PDFs using pdfplumber and saves vectorized document chunks to a FAISS index.
+app/rag/retriever.py: Empty file.
+app/rag/vector_store.py: Performs lazy loading of the FAISS index for document searches.
+app/services/ Folder
+app/services/memo_service.py: Controls business rules for submitting and deciding memos.
+app/services/storage_service.py: Empty file.
+app/tools/ Folder
+app/tools/tools.py: Implements core deterministic tools (e.g. yfinance data retrieval, ratio computation, vector store similarity matches, and sufficiency grading).
+app/tools/case_tool.py: Empty file.
+app/tools/comparision_tool.py: Empty file.
+app/tools/market_tools.py: Empty file.
+app/tools/memo_tool.py: Empty file.
+app/tools/rag_tool.py: Empty file.
+app/tools/ratios_tool.py: Empty file.
+4. Dependency / Import Graph between Modules
+text
++------------------[ app/main.py ]--------------------+
+   |                                                     |
+   v                                                     v
+[ app/api/routes_auth.py ]                    [ app/api/routes_memos.py ]
+   |                                                     |
+   +--> dependencies / models / security                 +--> services / db / models
+   |                                                     |
+   v                                                     v
+[ app/api/routes_chat.py ] -----------------> [ app/agents/orchestrator.py ]
+   |                                                     |
+   +--> schemas / db                                     +--> classify_intent, extract_tickers, synthesize_memo
+                                                         |    (from app.agents.*)
+                                                         v
+                                              [ (Broken Imports) ]
+                                              orchestrator.py tries importing tools from:
+                                              - app.agents.tools.market_tool (Does not exist)
+                                              - app.agents.tools.ratios_tool (Does not exist)
+                                              - app.agents.tools.comparison_tool (Does not exist)
+                                              - app.agents.tools.rag_tool (Does not exist)
+                                              - app.agents.tools.memo_tool (Does not exist)
+                                              
+                                              Inside app/tools/tools.py, imports are also broken:
+                                              - tries to import from app.agents.tools.*
+Note: All implementations of tools reside in app/tools/tools.py, but files across the system try to import them from non-existent modules under app/agents/tools/*.
+
+5. Current Request Flow
+text
+[HTTP Request]
+     │
+     ▼
+[app/main.py] (FastAPI router routing)
+     │
+     ▼
+[app/api/routes_chat.py] (Route entrypoint payload parsed to ChatRequest schema)
+     │
+     ▼
+[app/agents/orchestrator.py:run_agent()] (Graph instantiation)
+     │
+     ├─► [node_classify] (Invokes app/agents/intent_classifier.py -> app/agents/llm_client.py)
+     │
+     ├─► [node_extract_entities] (Invokes app/agents/entity_extractor.py -> app/agents/llm_client.py)
+     │
+     └─► [node_route] (Dispatches to matching tool pipeline)
+            │
+            ├─► [market/ratios/comparison/rag tool execution]
+            │      *CRITICAL BUGS*: Fails to execute. System errors out on importing tools
+            │      due to references to non-existent 'app.agents.tools' modules.
+            │
+            └─► [app/agents/memo_synthesizer.py] (Invoked during deep dive intents)
+6. Implemented Components
+FastAPI Routers: routes_auth.py, routes_chat.py, and routes_memos.py.
+State Orchestration: Define state objects (AgentState) and link routing boundaries in orchestrator.py using StateGraph.
+RAG System: Chunk and ingest PDFs in ingest.py, and expose FAISS indices via vector_store.py.
+Tool Logic: Implement fetch_market_data (yfinance wrapper), calculate_financial_ratios, compare_companies, search_docs (vector retrieval), and check_memo (sufficiency checks) inside app/tools/tools.py.
+Authentication: Password hashing and JWT generation in security.py, and role verification decorators in dependencies.py.
+Database Mapping: SQLAlchemy models (User, Memo, ChatMessage) in db_models.py and session setup in session.py.
+7. Empty Files
+app/agents/state.py
+app/evaluation/eval_pipeline.py
+app/evaluation/judge.py
+app/evaluation/prompts.py
+app/mcp/client.py
+app/mcp/server.py
+app/memory/chat_memory.py
+app/rag/retriever.py
+app/services/storage_service.py
+app/tools/case_tool.py
+app/tools/comparision_tool.py
+app/tools/market_tools.py
+app/tools/memo_tool.py
+app/tools/rag_tool.py
+app/tools/ratios_tool.py
+8. Placeholder / TODO Code
+app/api/routes_auth.py (Line 9-10):
+python
+# look up user in db, verify_password(...), then:
+role = "analyst"  # or "manager", based on the looked-up user record
+app/api/routes_chat.py (Line 19):
+python
+memo = db.query.__self__  # fetch memo by id in real implementation
+app/services/memo_service.py (Line 9-10):
+python
+memo = db.query.__self__  # placeholder for actual query in real impl
+# memo.status = "Pending Review"; db.commit()
+9. Dead or Unused Code
+app/db/crud.py (Line 10-14, 27-29): The create_memo and log_message helper database persistence routines are defined but are never called from any endpoint or service module.
+app/tools/tools.py (Line 1-13): Contains duplicate imports:
+python
+import uuid
+from app.db.crud import create_memo
+from app.models.db_models import Memo
+app/core/security.py (Line 10-11): The hash_password utility is defined but never invoked anywhere in the codebase.
+10. Modules that Exist but are Not Connected to the Application
+Evaluation (app/evaluation/): The whole subdirectory contains empty python modules and is not referenced by any codebase components.
+Model Context Protocol (app/mcp/): Subdirectory is completely empty and unused.
+Memory (app/memory/): Designed to manage sessions, but contains only an empty chat_memory.py module.
+11. Overall Backend Architecture Summary
+The backend uses a standard modular architecture structured around FastAPI routers, service layers, and database models. The core business logic leverages LangGraph to coordinate LLM calls (classified intents and extracted tickers) with standard data retrieval tools.
+
+Currently, the database structures are modeled using SQLAlchemy and migrations are managed directly on startup (create_all database calls). However, multiple business logic endpoints remain stubbed or unimplemented (containing .query.__self__ references and mocked logins). The application is also blocked from running successfully due to broken imports in orchestrator.py and tools.py targeting non-existent tool files.
