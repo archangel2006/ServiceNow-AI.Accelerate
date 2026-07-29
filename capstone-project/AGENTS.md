@@ -168,6 +168,40 @@ still the intended target — just replace the dummy data functions with real
   Never give an item both.
 
 ---
+## Agent Evaluation
+
+The backend includes an evaluation pipeline that is used during development
+(not exposed to end users).
+
+Planned development-time evaluation metrics:
+
+- Faithfulness
+  Is the final answer supported by retrieved evidence?
+
+- Tool Selection Accuracy
+  Did the orchestrator invoke the correct tools for the detected intent?
+
+- Intent Classification Accuracy
+  Was the user's request classified into the correct intent?
+
+These evaluations are performed on a predefined golden dataset using
+LLM-as-a-judge.
+
+## Source Priority
+
+When conflicting information exists, the agent follows the priority below:
+
+1. SEC Filings (10-K / 10-Q / 8-K)
+2. SEC Company Facts API
+3. Company Investor Relations
+4. Earnings Call Transcripts
+5. Live Market Data
+
+Higher-priority sources override lower-priority sources.
+
+If conflicts remain unresolved, the investment memo explicitly highlights
+the disagreement instead of selecting one source silently.
+---
 
 ## 5. Backend — what's real, structured by file
 
@@ -275,6 +309,25 @@ market data and ratio math should not be hallucination surfaces.
 
 ---
 
+## Current Development Scope
+
+The immediate goal is to build a working MVP.
+
+Priority order:
+
+1. Finish backend agent pipeline
+2. Add chat memory
+3. Add evaluation pipeline
+4. Connect frontend prototype
+5. Add authentication
+6. Replace SQLite if needed
+
+MCP integration, production authentication,
+deployment hardening and monitoring are
+future work unless explicitly requested.
+
+---
+
 ## 6. What a coding agent should do before writing new code here
 
 1. Decide whether you're working on the **prototype** (still fine to fake
@@ -296,3 +349,31 @@ market data and ratio math should not be hallucination surfaces.
    content (their edit path is "Request revision" → sends it back to the
    analyst, it doesn't mutate content directly).
 6. SQLite only, no Postgres/Alembic work unless explicitly asked.
+
+
+## Backend Implementation Status
+
+Current implementation is approximately 55–60%.
+
+Implemented:
+- FastAPI skeleton
+- LangGraph orchestration
+- Intent classification
+- Entity extraction
+- Memo synthesis
+- Database models
+- RAG ingestion
+- Vector store
+
+Partially implemented:
+- CRUD
+- Memo workflow
+- API routes
+
+Not implemented:
+- Agent evaluation
+- Chat memory
+- MCP integration
+- Tool modularization
+- Persistent storage
+- Frontend integration  
