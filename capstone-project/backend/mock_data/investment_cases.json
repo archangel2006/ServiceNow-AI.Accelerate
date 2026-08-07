@@ -1,4 +1,581 @@
 [
-  {"id": "case-1", "ticker": "NVDA", "company": "NVIDIA Corporation", "thesis": "Long-Term Buy", "confidence": 82, "author": "Priya Shah", "status": "Pending Review", "summary": "", "decision": null},
-  {"id": "case-2", "ticker": "MSFT", "company": "Microsoft Corporation", "thesis": "Buy, AI Monetization Underappreciated", "confidence": 74, "author": "Marcus Tan", "status": "Pending Review", "summary": "", "decision": null}
+  {
+    "id": "d844b930-0031-47ed-b112-1ed8ace5b2da",
+    "ticker": "NVDA",
+    "company": "NVIDIA Corporation",
+    "thesis": "Long-Term Buy",
+    "confidence": 74,
+    "summary": "NVIDIA Corporation (NVDA) delivered total quarterly revenue of $44.1 billion, up 69% year-over-year, with data center revenue of $39.1 billion growing 73% year-over-year, reflecting sustained hyperscaler demand for AI training and inference infrastructure. Gross margin remained near 75% on a non-GAAP basis, and management guided next-quarter revenue to approximately $45 billion, signaling continued near-term momentum. NVIDIA's CUDA software ecosystem represents a significant and durable competitive moat, creating high switching costs for customers with existing AI workloads. However, the investment case carries meaningful risks, including customer concentration, U.S. export control headwinds in China, and the long-term threat of custom silicon development by large cloud customers.",
+    "financials": [
+      {
+        "label": "Quarterly Total Revenue",
+        "value": "$44.1B (+69% YoY)"
+      },
+      {
+        "label": "Quarterly Data Center Revenue",
+        "value": "$39.1B (+73% YoY)"
+      },
+      {
+        "label": "Non-GAAP Gross Margin (Quarterly)",
+        "value": "74.8%"
+      },
+      {
+        "label": "Trailing Gross Margin (Market Data)",
+        "value": "75.0%"
+      },
+      {
+        "label": "Next-Quarter Revenue Guidance",
+        "value": "~$45B (\u00b12%)"
+      },
+      {
+        "label": "Trailing P/E Ratio",
+        "value": "64.2x"
+      },
+      {
+        "label": "EPS (Trailing)",
+        "value": "$2.94"
+      },
+      {
+        "label": "Return on Equity",
+        "value": "91.5%"
+      },
+      {
+        "label": "Revenue Growth (YoY, Market Data)",
+        "value": "114%"
+      },
+      {
+        "label": "Debt-to-Equity Ratio",
+        "value": "17.2"
+      },
+      {
+        "label": "Market Capitalization",
+        "value": "$3.47T"
+      },
+      {
+        "label": "Share Price (as of 2026-08-07)",
+        "value": "$141.22"
+      },
+      {
+        "label": "52-Week High / Low",
+        "value": "$152.89 / $86.62"
+      },
+      {
+        "label": "One-Time China Export Charge (Quarter)",
+        "value": "~$4.5B"
+      },
+      {
+        "label": "Share Repurchases (Quarter)",
+        "value": "~$14.1B"
+      }
+    ],
+    "risks": [
+      "Customer concentration: a small number of hyperscale cloud and infrastructure customers account for a substantial and growing share of data center revenue; loss of any one could materially affect results. [NVDA 10-K Annual Report, Item 1A. Risk Factors]",
+      "Export controls and geopolitical risk: U.S. government restrictions on exports of advanced AI accelerators to China have already resulted in a ~$4.5B one-time charge this quarter and continue to constrain addressable revenue in that region; restrictions may be expanded further. [NVDA 10-K Annual Report, Item 1A. Risk Factors; NVDA 10-Q Quarterly Report, Quarter Highlights]",
+      "Custom silicon competition: several large cloud customers are investing in internally designed AI accelerators (ASICs), including Google TPU and Amazon Trainium/Inferentia, which could reduce reliance on NVIDIA GPUs over time. [NVDA 10-K Annual Report, Item 1A. Risk Factors; NVDA 10-K Annual Report, Competitive Landscape]",
+      "Supply chain concentration: dependence on a limited number of external foundry and advanced packaging partners, with particular geographic concentration risk in Taiwan, creates exposure to capacity constraints. [NVDA 10-K Annual Report, Item 1A. Risk Factors]",
+      "Valuation and demand-cycle sensitivity: at a trailing P/E of 64.2x and a $3.47T market cap, the stock reflects expectations of sustained multi-year AI infrastructure investment; a slowdown in hyperscaler capex could disproportionately impact results and share price. [NVDA 10-K Annual Report, Item 1A. Risk Factors; Live Market Data]",
+      "Product transition risk: revenue depends on successful, well-timed transitions to new GPU architectures; manufacturing yield delays or design validation issues could shift revenue between fiscal periods. [NVDA 10-K Annual Report, Item 1A. Risk Factors]",
+      "Supply constraints: demand for NVIDIA's most advanced accelerator platforms continued to exceed available supply through much of FY2025, though management expects capacity to gradually ease as packaging partners scale up. [NVDA 10-K Annual Report, Item 7. MD&A]"
+    ],
+    "citations": [
+      "NVDA 10-K Annual Report, Item 1. Business Overview",
+      "NVDA 10-K Annual Report, Item 1A. Risk Factors",
+      "NVDA 10-K Annual Report, Competitive Landscape",
+      "NVDA 10-K Annual Report, Item 7. Management's Discussion and Analysis",
+      "NVDA 10-Q Quarterly Report, Quarter Highlights",
+      "NVDA 10-Q Quarterly Report, Revenue and Guidance",
+      "Live Market Data (as of 2026-08-07)",
+      "Calculated Ratios"
+    ],
+    "status": "Draft",
+    "author": "Priya Shah",
+    "decision": null
+  },
+  {
+    "id": "52d911df-a0b5-4b23-958f-628486589e09",
+    "ticker": "nvidia",
+    "company": "NVIDIA Corporation",
+    "thesis": "Long-Term Buy",
+    "confidence": 78,
+    "summary": "NVIDIA Corporation is the dominant provider of AI accelerator hardware and software infrastructure, with its data center segment generating $39.1 billion in revenue in the most recent quarter \u2014 up 73% year-over-year \u2014 and total quarterly revenue of $44.1 billion, up 69% year-over-year. The Company's CUDA software ecosystem creates deep switching costs that reinforce its competitive moat against AMD, Google TPU, and Amazon custom silicon. Management has guided next-quarter revenue to approximately $45 billion, supported by strong order bookings and early ramp of its next-generation Blackwell architecture, though a $4.5 billion one-time charge related to China export licensing requirements and ongoing supply chain concentration risks temper near-term upside. At a trailing P/E of 64.2x and a market cap of $3.47 trillion, the valuation embeds high expectations for sustained multi-year AI infrastructure investment, making execution and hyperscaler capex continuity critical to the investment case.",
+    "financials": [
+      {
+        "label": "Most Recent Quarter Total Revenue",
+        "value": "$44.1B (+69% YoY)"
+      },
+      {
+        "label": "Most Recent Quarter Data Center Revenue",
+        "value": "$39.1B (+73% YoY)"
+      },
+      {
+        "label": "Next-Quarter Revenue Guidance",
+        "value": "~$45B (\u00b12%)"
+      },
+      {
+        "label": "Non-GAAP Gross Margin (Most Recent Quarter)",
+        "value": "74.8%"
+      },
+      {
+        "label": "Trailing Gross Margin (Market Data)",
+        "value": "75.0%"
+      },
+      {
+        "label": "Trailing P/E Ratio",
+        "value": "64.2x"
+      },
+      {
+        "label": "EPS (Trailing)",
+        "value": "$2.94"
+      },
+      {
+        "label": "Return on Equity",
+        "value": "91.5%"
+      },
+      {
+        "label": "Debt-to-Equity Ratio",
+        "value": "17.2"
+      },
+      {
+        "label": "Revenue Growth (TTM)",
+        "value": "114%"
+      },
+      {
+        "label": "Market Capitalization",
+        "value": "$3.47 Trillion"
+      },
+      {
+        "label": "Share Price (as of 2026-08-07)",
+        "value": "$141.22"
+      },
+      {
+        "label": "52-Week High / Low",
+        "value": "$152.89 / $86.62"
+      },
+      {
+        "label": "One-Time China Export Licensing Charge",
+        "value": "$4.5B (current quarter)"
+      },
+      {
+        "label": "Share Repurchases (Most Recent Quarter)",
+        "value": "$14.1B"
+      }
+    ],
+    "risks": [
+      "Customer concentration: a small number of hyperscale cloud and infrastructure customers account for a substantial and growing share of data center revenue; loss of or reduced orders from any one could materially affect results. [nvidia 10-K Annual Report, Item 1A. Risk Factors]",
+      "Export controls and geopolitical risk: U.S. government restrictions on advanced AI accelerator exports to China have already constrained addressable revenue in that market, as evidenced by the $4.5B one-time export licensing charge, and restrictions may be tightened further. [nvidia 10-K Annual Report, Item 1A. Risk Factors; nvidia 10-Q Quarterly Report, Quarter Highlights]",
+      "Custom silicon competition: large cloud customers \u2014 including Google (TPU) and Amazon (Trainium/Inferentia) \u2014 are developing in-house AI accelerators, which could reduce their reliance on NVIDIA over time. [nvidia 10-K Annual Report, Item 1A. Risk Factors; nvidia 10-K Annual Report, Competitive Landscape]",
+      "Supply chain concentration: NVIDIA depends on a limited number of external foundry and advanced packaging partners, with significant geographic concentration in Taiwan, creating exposure to capacity constraints. [nvidia 10-K Annual Report, Item 1A. Risk Factors]",
+      "Valuation and demand-cycle sensitivity: at a 64.2x trailing P/E and $3.47T market cap, the stock reflects expectations of sustained multi-year AI infrastructure investment; any slowdown in hyperscaler capital expenditure could disproportionately impact results and the share price. [nvidia 10-K Annual Report, Item 1A. Risk Factors; LIVE MARKET DATA]",
+      "Product transition risk: revenue depends on successful, well-timed transitions to new GPU architectures; manufacturing yield delays or design validation issues could shift revenue between fiscal periods. [nvidia 10-K Annual Report, Item 1A. Risk Factors]",
+      "Intellectual property and litigation risk: the Company is periodically subject to patent infringement claims and export-control enforcement inquiries, which can result in costly litigation or operational restrictions. [nvidia 10-K Annual Report, Item 1A. Risk Factors]"
+    ],
+    "citations": [
+      "nvidia 10-K Annual Report, Item 1. Business Overview",
+      "nvidia 10-K Annual Report, Item 1A. Risk Factors",
+      "nvidia 10-K Annual Report, Competitive Landscape",
+      "nvidia 10-K Annual Report, Item 7. Management's Discussion and Analysis",
+      "nvidia 10-Q Quarterly Report, Quarter Highlights",
+      "nvidia 10-Q Quarterly Report, Revenue and Guidance",
+      "LIVE MARKET DATA (as of 2026-08-07)",
+      "CALCULATED RATIOS"
+    ],
+    "status": "Draft",
+    "author": "Priya Shah",
+    "decision": null
+  },
+  {
+    "id": "448657f4-fa98-4d2a-bc4f-50ea3eab4c0a",
+    "ticker": "nvidia",
+    "company": "NVIDIA Corporation",
+    "thesis": "Long-Term Buy",
+    "confidence": 78,
+    "summary": "NVIDIA Corporation is the dominant supplier of AI accelerators and networking infrastructure for hyperscale cloud and enterprise data center customers, with total revenue of $44.1 billion in the most recent quarter \u2014 up 69% year-over-year \u2014 and management guiding the next quarter to approximately $45 billion. The Company's CUDA software ecosystem represents a deep competitive moat through developer lock-in, and gross margins remain near 75%, reflecting sustained pricing power for its newest-generation accelerator platforms. Growth visibility is supported by multi-quarter customer order commitments, though a $4.5 billion one-time charge related to China export restrictions and the ongoing risk of custom silicon from hyperscalers are material headwinds to monitor. At a trailing P/E of 64.2x, the valuation embeds high expectations for sustained AI infrastructure investment, making the stock sensitive to any demand-cycle deceleration.",
+    "financials": [
+      {
+        "label": "Most Recent Quarterly Revenue",
+        "value": "$44.1B (+69% YoY)"
+      },
+      {
+        "label": "Data Center Revenue (Quarter)",
+        "value": "$39.1B (+73% YoY)"
+      },
+      {
+        "label": "Next-Quarter Revenue Guidance",
+        "value": "~$45B (\u00b12%)"
+      },
+      {
+        "label": "Non-GAAP Gross Margin (Quarter)",
+        "value": "74.8%"
+      },
+      {
+        "label": "Trailing Gross Margin (Market Data)",
+        "value": "75.0%"
+      },
+      {
+        "label": "Trailing EPS",
+        "value": "$2.94"
+      },
+      {
+        "label": "Trailing P/E Ratio",
+        "value": "64.2x"
+      },
+      {
+        "label": "Return on Equity (ROE)",
+        "value": "91.5%"
+      },
+      {
+        "label": "Revenue Growth (TTM)",
+        "value": "114% YoY"
+      },
+      {
+        "label": "Debt-to-Equity Ratio",
+        "value": "17.2"
+      },
+      {
+        "label": "Market Capitalization",
+        "value": "$3.47T"
+      },
+      {
+        "label": "Share Price (as of 2026-08-07)",
+        "value": "$141.22"
+      },
+      {
+        "label": "52-Week Range",
+        "value": "$86.62 \u2013 $152.89"
+      },
+      {
+        "label": "Share Repurchases (Quarter)",
+        "value": "~$14.1B"
+      },
+      {
+        "label": "One-Time China Export Charge (Quarter)",
+        "value": "~$4.5B"
+      },
+      {
+        "label": "Employees (FY-End)",
+        "value": "~32,000"
+      }
+    ],
+    "risks": [
+      "Customer concentration: a small number of hyperscale cloud and infrastructure customers account for a substantial and growing share of data center revenue; loss of any one could materially affect results. [nvidia 10-K Annual Report, Item 1A. Risk Factors]",
+      "Export controls and geopolitical risk: U.S. government restrictions on exports of advanced AI accelerators to China have already resulted in a $4.5B one-time charge and continue to constrain addressable revenue in that region; restrictions may be expanded further. [nvidia 10-K Annual Report, Item 1A. Risk Factors; nvidia 10-Q Quarterly Report, Quarter Highlights]",
+      "Custom silicon competition: several large cloud customers are investing in internally designed AI accelerators (e.g., Google TPU, Amazon Trainium/Inferentia), which could reduce reliance on NVIDIA's merchant GPUs over time. [nvidia 10-K Annual Report, Item 1A. Risk Factors; nvidia 10-K Annual Report, Competitive Landscape]",
+      "Supply chain concentration: the Company depends on a limited number of foundry and advanced packaging partners, with significant geographic concentration risk in Taiwan, creating exposure to capacity constraints. [nvidia 10-K Annual Report, Item 1A. Risk Factors]",
+      "Valuation and demand-cycle sensitivity: at a 64.2x trailing P/E and $3.47T market cap, the stock reflects expectations of sustained multi-year AI infrastructure investment; any slowdown in hyperscaler capex could disproportionately impact results and share price. [nvidia 10-K Annual Report, Item 1A. Risk Factors; Live Market Data]",
+      "Product transition risk: revenue depends on successful and timely transitions to new GPU architectures; manufacturing yield delays or design validation issues could shift revenue between fiscal periods. [nvidia 10-K Annual Report, Item 1A. Risk Factors]",
+      "Supply constraint easing: management noted demand has exceeded supply through much of FY2025, and expects constraints to ease as manufacturing partners bring additional packaging capacity online \u2014 introducing uncertainty around pricing power sustainability. [nvidia 10-K Annual Report, Item 7. Management's Discussion and Analysis]"
+    ],
+    "citations": [
+      "nvidia 10-K Annual Report, Item 1. Business Overview",
+      "nvidia 10-K Annual Report, Item 1A. Risk Factors",
+      "nvidia 10-K Annual Report, Competitive Landscape",
+      "nvidia 10-K Annual Report, Item 7. Management's Discussion and Analysis",
+      "nvidia 10-Q Quarterly Report, Quarter Highlights",
+      "nvidia 10-Q Quarterly Report, Revenue and Guidance",
+      "Live Market Data (as of 2026-08-07)",
+      "Calculated Ratios"
+    ],
+    "status": "Draft",
+    "author": "Priya Shah",
+    "decision": null
+  },
+  {
+    "id": "727617a6-f6f1-44cd-9dc8-d22224b48a97",
+    "ticker": "nvidia",
+    "company": "NVIDIA Corporation",
+    "thesis": "Long-Term Buy",
+    "confidence": 78,
+    "summary": "NVIDIA Corporation is the dominant supplier of AI accelerators and networking infrastructure for hyperscale cloud and enterprise customers, with its most recent quarter delivering $44.1 billion in total revenue, up 69% year-over-year, driven by data center revenue of $39.1 billion (+73% YoY). The CUDA software ecosystem provides a meaningful and durable competitive moat through high developer switching costs, while next-quarter guidance of ~$45 billion signals continued strong demand momentum. However, a $4.5 billion one-time export-related charge, ongoing U.S.-China export restrictions, and a premium valuation (trailing P/E of 64.2x) introduce meaningful execution and macro risks that investors must weigh carefully.",
+    "financials": [
+      {
+        "label": "Most Recent Quarter Total Revenue",
+        "value": "$44.1B (+69% YoY)"
+      },
+      {
+        "label": "Most Recent Quarter Data Center Revenue",
+        "value": "$39.1B (+73% YoY)"
+      },
+      {
+        "label": "Non-GAAP Gross Margin (Most Recent Quarter)",
+        "value": "74.8%"
+      },
+      {
+        "label": "Gross Margin (Live Market Data)",
+        "value": "75.0%"
+      },
+      {
+        "label": "Next-Quarter Revenue Guidance",
+        "value": "~$45B (\u00b12%)"
+      },
+      {
+        "label": "Trailing P/E Ratio",
+        "value": "64.2x"
+      },
+      {
+        "label": "EPS (Trailing)",
+        "value": "$2.94"
+      },
+      {
+        "label": "Return on Equity",
+        "value": "91.5%"
+      },
+      {
+        "label": "Revenue Growth (TTM)",
+        "value": "114% YoY"
+      },
+      {
+        "label": "Debt-to-Equity Ratio",
+        "value": "17.2"
+      },
+      {
+        "label": "Market Capitalization",
+        "value": "$3.47 Trillion"
+      },
+      {
+        "label": "Share Price (as of 2026-08-07)",
+        "value": "$141.22"
+      },
+      {
+        "label": "52-Week High / Low",
+        "value": "$152.89 / $86.62"
+      },
+      {
+        "label": "One-Time Export Charge (Most Recent Quarter)",
+        "value": "$4.5B"
+      },
+      {
+        "label": "Share Repurchases (Most Recent Quarter)",
+        "value": "$14.1B"
+      }
+    ],
+    "risks": [
+      "Customer concentration: a small number of hyperscale cloud and infrastructure customers account for a substantial and growing share of data center revenue; loss of any one could materially affect results. [nvidia 10-K Annual Report, Item 1A. Risk Factors]",
+      "Export controls and geopolitical risk: U.S. government restrictions on exports of advanced AI accelerators to China have already resulted in a $4.5B one-time charge and continue to constrain addressable revenue; restrictions may be expanded or tightened further. [nvidia 10-K Annual Report, Item 1A. Risk Factors; nvidia 10-Q Quarterly Report, Quarter Highlights]",
+      "Competitive risk from custom silicon: large cloud customers including Google (TPU) and Amazon (Trainium/Inferentia) are developing internally designed AI accelerators that could reduce reliance on NVIDIA's merchant GPUs over time. [nvidia 10-K Annual Report, Item 1A. Risk Factors; nvidia 10-K Annual Report, Competitive Landscape]",
+      "Supply chain concentration: dependence on a limited number of external foundry and advanced packaging partners, with particular geographic concentration risk in Taiwan, creates exposure to capacity constraints. [nvidia 10-K Annual Report, Item 1A. Risk Factors]",
+      "Valuation and demand-cycle sensitivity: at a trailing P/E of 64.2x and a $3.47T market cap, the stock reflects expectations of sustained multi-year AI infrastructure investment; a slowdown in hyperscaler capital expenditure could disproportionately impact results and share price. [nvidia 10-K Annual Report, Item 1A. Risk Factors; Live Market Data]",
+      "Product transition risk: revenue depends on successful, well-timed transitions to new GPU architectures; delays in manufacturing yield or design validation could shift revenue between fiscal periods. [nvidia 10-K Annual Report, Item 1A. Risk Factors]",
+      "Supply constraint near-term risk: demand for NVIDIA's most advanced accelerator platforms continued to exceed available supply through much of fiscal 2025, though management expects capacity constraints to gradually ease as manufacturing partners bring additional advanced packaging capacity online. [nvidia 10-K Annual Report, Item 7. Management's Discussion and Analysis]"
+    ],
+    "citations": [
+      "nvidia 10-K Annual Report, Item 1. Business Overview",
+      "nvidia 10-K Annual Report, Item 1A. Risk Factors",
+      "nvidia 10-K Annual Report, Competitive Landscape",
+      "nvidia 10-K Annual Report, Item 7. Management's Discussion and Analysis",
+      "nvidia 10-Q Quarterly Report, Quarter Highlights",
+      "nvidia 10-Q Quarterly Report, Revenue and Guidance",
+      "Live Market Data (as of 2026-08-07)",
+      "Calculated Ratios"
+    ],
+    "status": "Draft",
+    "author": "Priya Shah",
+    "decision": null
+  },
+  {
+    "id": "0c8cf47e-6dab-47ea-8026-4355d3560cf0",
+    "ticker": "nvidia",
+    "company": "NVIDIA Corporation",
+    "thesis": "Long-Term Buy",
+    "confidence": 78,
+    "summary": "NVIDIA Corporation is the dominant supplier of AI accelerators and accelerated computing infrastructure, with its most recent quarter delivering $44.1 billion in total revenue \u2014 up 69% year-over-year \u2014 driven by $39.1 billion in data center revenue, itself up 73% year-over-year. The Company's CUDA software ecosystem represents a formidable competitive moat, creating significant switching costs that entrench NVIDIA hardware across enterprise and hyperscale AI workloads. Management has guided next-quarter revenue to approximately $45 billion, supported by strong multi-quarter order visibility, though a $4.5 billion one-time export licensing charge and ongoing China restrictions underscore meaningful geopolitical headwinds. At a trailing P/E of 64.2x and a market cap of ~$3.47 trillion, the valuation fully prices in sustained AI infrastructure investment, leaving limited margin of safety should hyperscaler capex moderate.",
+    "financials": [
+      {
+        "label": "Most Recent Quarter Total Revenue",
+        "value": "$44.1B (+69% YoY)"
+      },
+      {
+        "label": "Most Recent Quarter Data Center Revenue",
+        "value": "$39.1B (+73% YoY)"
+      },
+      {
+        "label": "Next-Quarter Revenue Guidance",
+        "value": "~$45B (\u00b12%)"
+      },
+      {
+        "label": "Non-GAAP Gross Margin (Most Recent Quarter)",
+        "value": "74.8%"
+      },
+      {
+        "label": "Trailing Gross Margin (Market Data)",
+        "value": "75.0%"
+      },
+      {
+        "label": "Trailing P/E Ratio",
+        "value": "64.2x"
+      },
+      {
+        "label": "EPS (Trailing)",
+        "value": "$2.94"
+      },
+      {
+        "label": "Return on Equity",
+        "value": "91.5%"
+      },
+      {
+        "label": "Revenue Growth (TTM)",
+        "value": "114% YoY"
+      },
+      {
+        "label": "Debt-to-Equity Ratio",
+        "value": "17.2x"
+      },
+      {
+        "label": "Market Capitalization",
+        "value": "~$3.47 Trillion"
+      },
+      {
+        "label": "Share Price (as of 2026-08-07)",
+        "value": "$141.22"
+      },
+      {
+        "label": "52-Week Price Range",
+        "value": "$86.62 \u2013 $152.89"
+      },
+      {
+        "label": "One-Time Export Licensing Charge (China)",
+        "value": "~$4.5B"
+      },
+      {
+        "label": "Share Repurchases (Most Recent Quarter)",
+        "value": "~$14.1B"
+      }
+    ],
+    "risks": [
+      "Customer concentration: A small number of hyperscale cloud and infrastructure customers account for a substantial and growing share of data center revenue; loss of or material reduction in orders from any one could materially affect results. [nvidia 10-K Annual Report, Item 1A. Risk Factors]",
+      "Export controls and geopolitical risk: U.S. government restrictions on advanced AI accelerator exports to China and other countries have already constrained addressable revenue, as evidenced by the ~$4.5B one-time export licensing charge in the most recent quarter; restrictions may be expanded further. [nvidia 10-K Annual Report, Item 1A. Risk Factors; nvidia 10-Q Quarterly Report, Quarter Highlights]",
+      "Custom silicon competition: Large cloud customers including Google (TPU) and Amazon (Trainium/Inferentia) are investing in internally designed AI accelerators, which could reduce their long-term reliance on NVIDIA's merchant GPU products. [nvidia 10-K Annual Report, Item 1A. Risk Factors; nvidia 10-K Annual Report, Competitive Landscape]",
+      "Supply chain concentration: The Company depends on a limited number of external foundry and advanced packaging partners, with particular geographic concentration in Taiwan, creating capacity constraint and disruption risk. [nvidia 10-K Annual Report, Item 1A. Risk Factors]",
+      "Valuation and demand-cycle sensitivity: At a 64.2x trailing P/E and ~$3.47T market cap, the stock reflects expectations of sustained multi-year AI infrastructure investment; any slowdown in hyperscaler capital expenditure could disproportionately impact results and share price. [nvidia 10-K Annual Report, Item 1A. Risk Factors; Live Market Data]",
+      "Product transition risk: Revenue depends on successful, well-timed transitions to new GPU architectures (e.g., Blackwell); manufacturing yield delays or design validation issues could shift revenue between fiscal periods. [nvidia 10-K Annual Report, Item 1A. Risk Factors; nvidia 10-K Annual Report, Item 1. Business Overview]",
+      "Supply constraints: Management noted demand for the Company's most advanced accelerators continued to exceed available supply through much of fiscal 2025, with capacity easing contingent on manufacturing partners bringing additional advanced packaging capacity online \u2014 a timeline not fully within the Company's control. [nvidia 10-K Annual Report, Item 7. Management's Discussion and Analysis]",
+      "Intellectual property and litigation risk: The Company is periodically subject to patent infringement claims and export-control enforcement inquiries, which can result in costly litigation or operational restrictions. [nvidia 10-K Annual Report, Item 1A. Risk Factors]"
+    ],
+    "citations": [
+      "nvidia 10-K Annual Report, Item 1. Business Overview",
+      "nvidia 10-K Annual Report, Item 1A. Risk Factors",
+      "nvidia 10-K Annual Report, Competitive Landscape",
+      "nvidia 10-K Annual Report, Item 7. Management's Discussion and Analysis",
+      "nvidia 10-Q Quarterly Report, Revenue and Guidance",
+      "nvidia 10-Q Quarterly Report, Quarter Highlights",
+      "Live Market Data (as of 2026-08-07)",
+      "Calculated Ratios"
+    ],
+    "status": "Draft",
+    "author": "Priya Shah",
+    "decision": null
+  },
+  {
+    "id": "555856b1-3941-4d30-b2ee-1c871e2fc510",
+    "ticker": "nvidia",
+    "company": "NVIDIA Corporation",
+    "thesis": "Long-Term Buy",
+    "confidence": 78,
+    "summary": "NVIDIA Corporation is the dominant provider of AI accelerator hardware and the CUDA software ecosystem, with data center revenue of $39.1 billion in the most recent quarter \u2014 up 73% year-over-year \u2014 making it the Company's primary growth engine. Total revenue grew 69% year-over-year to $44.1 billion, with non-GAAP gross margins of 74.8%, reflecting continued pricing strength in next-generation accelerator platforms. Management has guided next-quarter revenue to approximately $45 billion, supported by strong customer order commitments across multiple quarters, though demand-supply imbalances and export control headwinds introduce meaningful near-term uncertainty. The Company's deep competitive moat \u2014 anchored by the CUDA platform's significant developer switching costs \u2014 and robust return on equity of 91.5% support a long-term constructive view, though the premium valuation (trailing P/E of 64.2x) leaves limited margin for error.",
+    "financials": [
+      {
+        "label": "Most Recent Quarterly Revenue",
+        "value": "$44.1B (+69% YoY)"
+      },
+      {
+        "label": "Data Center Revenue (Quarter)",
+        "value": "$39.1B (+73% YoY)"
+      },
+      {
+        "label": "Next-Quarter Revenue Guidance",
+        "value": "~$45B (\u00b12%)"
+      },
+      {
+        "label": "Non-GAAP Gross Margin",
+        "value": "74.8%"
+      },
+      {
+        "label": "Trailing Gross Margin (Market Data)",
+        "value": "75.0%"
+      },
+      {
+        "label": "Revenue Growth (TTM)",
+        "value": "114% (1.14x)"
+      },
+      {
+        "label": "Trailing P/E Ratio",
+        "value": "64.2x"
+      },
+      {
+        "label": "EPS",
+        "value": "$2.94"
+      },
+      {
+        "label": "Return on Equity (ROE)",
+        "value": "91.5%"
+      },
+      {
+        "label": "Debt-to-Equity Ratio",
+        "value": "17.2"
+      },
+      {
+        "label": "Market Capitalization",
+        "value": "$3.47 Trillion"
+      },
+      {
+        "label": "Share Price (as of 2026-08-07)",
+        "value": "$141.22"
+      },
+      {
+        "label": "52-Week Range",
+        "value": "$86.62 \u2013 $152.89"
+      },
+      {
+        "label": "Stock Repurchases (Quarter)",
+        "value": "~$14.1B"
+      },
+      {
+        "label": "One-Time China Export Charge (Quarter)",
+        "value": "~$4.5B"
+      }
+    ],
+    "risks": [
+      "Customer concentration: A small number of hyperscale cloud and infrastructure customers account for a substantial and growing share of data center revenue; loss of any one could materially affect results. [nvidia 10-K Annual Report, Item 1A. Risk Factors]",
+      "Export controls and geopolitical risk: U.S. government restrictions on advanced AI accelerator exports to China have already resulted in a one-time $4.5B charge this quarter and continue to constrain addressable revenue in that region; restrictions may be tightened further. [nvidia 10-K Annual Report, Item 1A. Risk Factors; nvidia 10-Q Quarterly Report, Quarter Highlights]",
+      "Competitive risk from custom silicon: Large cloud customers including Google (TPU) and Amazon (Trainium/Inferentia) are developing internal AI accelerators, which could reduce reliance on NVIDIA over time. [nvidia 10-K Annual Report, Item 1A. Risk Factors; nvidia 10-K Annual Report, Competitive Landscape]",
+      "Supply chain concentration: The Company depends on a limited number of foundry and advanced packaging partners, with significant geographic concentration risk in Taiwan, creating exposure to capacity constraints. [nvidia 10-K Annual Report, Item 1A. Risk Factors]",
+      "Valuation and demand-cycle sensitivity: At a trailing P/E of 64.2x and a $3.47T market cap, the stock embeds expectations of sustained multi-year AI infrastructure investment; any slowdown in hyperscaler capex could disproportionately impact results and share price. [nvidia 10-K Annual Report, Item 1A. Risk Factors; Live Market Data]",
+      "Product transition risk: Revenue depends on successful, timely transitions to new GPU architectures (e.g., Blackwell); manufacturing yield delays or design validation issues could shift revenue between fiscal periods. [nvidia 10-K Annual Report, Item 1A. Risk Factors; nvidia 10-K Annual Report, Item 1. Business Overview]",
+      "Supply-demand imbalance: Demand for the Company's most advanced accelerators exceeded available supply through much of fiscal 2025; while capacity is expected to ease, supply constraints may limit revenue upside in the near term. [nvidia 10-K Annual Report, Item 7. Management's Discussion and Analysis]"
+    ],
+    "citations": [
+      "nvidia 10-K Annual Report, Item 1. Business Overview",
+      "nvidia 10-K Annual Report, Item 1A. Risk Factors",
+      "nvidia 10-K Annual Report, Competitive Landscape",
+      "nvidia 10-K Annual Report, Item 7. Management's Discussion and Analysis",
+      "nvidia 10-Q Quarterly Report, Revenue and Guidance",
+      "nvidia 10-Q Quarterly Report, Quarter Highlights",
+      "Live Market Data (as of 2026-08-07)",
+      "Calculated Ratios"
+    ],
+    "status": "Draft",
+    "author": "Priya Shah",
+    "decision": null
+  },
+  {
+    "id": "case-1",
+    "ticker": "NVDA",
+    "company": "NVIDIA Corporation",
+    "thesis": "Long-Term Buy",
+    "confidence": 82,
+    "author": "Priya Shah",
+    "status": "Pending Review",
+    "summary": "",
+    "decision": null
+  },
+  {
+    "id": "case-2",
+    "ticker": "MSFT",
+    "company": "Microsoft Corporation",
+    "thesis": "Buy, AI Monetization Underappreciated",
+    "confidence": 74,
+    "author": "Marcus Tan",
+    "status": "Pending Review",
+    "summary": "",
+    "decision": null
+  }
 ]
