@@ -1,10 +1,13 @@
-from app.rag.vector_store import get_vector_store
+"""
+Tool: search_docs()
+Source: RAG (FAISS vector DB built by rag/ingest.py from the 9 synthetic PDFs)
+"""
+from app.rag.retriever import retrieve, format_citation
 
-# tool: retrieve grounding passages from filings / transcripts -------------
-def search_docs(query: str, k: int = 4) -> list[dict]:
-    store = get_vector_store()
-    results = store.similarity_search_with_score(query, k=k)
+
+def search_docs(query: str, company: str | None = None, doc_type: str | None = None, k: int = 4) -> list[dict]:
+    results = retrieve(query, company=company, doc_type=doc_type, top_k=k)
     return [
-        {"text": doc.page_content, "source": doc.metadata.get("source"), "score": score}
-        for doc, score in results
+        {"text": r["text"], "citation": format_citation(r["metadata"]), "metadata": r["metadata"], "score": r["score"]}
+        for r in results
     ]

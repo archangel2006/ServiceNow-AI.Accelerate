@@ -1,0 +1,4 @@
+[
+  {"id": "case-1", "ticker": "NVDA", "company": "NVIDIA Corporation", "thesis": "Long-Term Buy", "confidence": 82, "author": "Priya Shah", "status": "Pending Review", "summary": "", "decision": null},
+  {"id": "case-2", "ticker": "MSFT", "company": "Microsoft Corporation", "thesis": "Buy, AI Monetization Underappreciated", "confidence": 74, "author": "Marcus Tan", "status": "Pending Review", "summary": "", "decision": null}
+]
