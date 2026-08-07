@@ -6,7 +6,10 @@ import json
 import anthropic
 from app.config import settings
 
-_client = anthropic.Anthropic(api_key=settings.anthropic_api_key)
+_client = anthropic.Anthropic(
+    api_key=settings.anthropic_api_key,
+    base_url=settings.anthropic_base_url
+)
 MODEL = "claude-sonnet-4-6"
 
 

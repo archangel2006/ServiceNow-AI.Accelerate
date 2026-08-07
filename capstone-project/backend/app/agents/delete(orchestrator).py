@@ -30,7 +30,7 @@ def node_classify(state: AgentState) -> AgentState:
 # node: extract which companies the user is actually asking about -------------
 # this was missing before — the agent was blind to the actual request
 def node_extract_entities(state: AgentState) -> AgentState:
-    tickers = extract_tickers(state["message"], default=["NVDA"])
+    tickers = extract_tickers(state["message"], )
     state["tickers"] = tickers
     state["trace"].append({"tool": "extract_tickers", "output": tickers})
     return state
