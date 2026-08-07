@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Session 11: Deep Dive Q&A Workbook</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #021c2b 0%, #032d42 100%);
+            color: #ffffff;
+            padding: 40px 20px;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: #042338;
+            border-left: 8px solid #00B4D8;
+            border-top: 4px solid #63DF4E;
+            padding: 40px;
+            border-radius: 8px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid #63DF4E;
+        }
+        
+        .header h1 {
+            font-size: 2.5em;
+            color: #63DF4E;
+            margin-bottom: 10px;
+        }
+        
+        .header p {
+            font-size: 1.1em;
+            color: #8BA8BE;
+        }
+        
+        .section {
+            margin-bottom: 50px;
+        }
+        
+        .section h2 {
+            font-size: 1.8em;
+            color: #00B4D8;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #63DF4E;
+        }
+        
+        .scenario-card {
+            background: #032d42;
+            padding: 25px;
+            border-radius: 8px;
+            margin-bottom: 25px;
+            border-left: 5px solid #00B4D8;
+        }
+        
+        .scenario-title {
+            font-size: 1.3em;
+            color: #63DF4E;
+            margin-bottom: 12px;
+            font-weight: bold;
+        }
+        
+        .scenario-problem {
+            background: #021c2b;
+            padding: 15px;
+            border-radius: 4px;
+            margin-bottom: 15px;
+            border-left: 3px solid #00B4D8;
+        }
+        
+        .problem-label {
+            color: #00B4D8;
+            font-weight: bold;
+            margin-bottom: 8px;
+            font-size: 0.9em;
+        }
+        
+        .problem-text {
+            color: #ffffff;
+            font-size: 1em;
+        }
+        
+        .question-prompt {
+            background: #032d42;
+            padding: 15px;
+            border-radius: 4px;
+            margin-bottom: 15px;
+            border-left: 3px solid #63DF4E;
+        }
+        
+        .question-label {
+            color: #63DF4E;
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+        
+        .question-text {
+            color: #8BA8BE;
+            font-style: italic;
+        }
+        
+        textarea {
+            width: 100%;
+            padding: 12px;
+            margin-top: 10px;
+            background: #021c2b;
+            border: 1px solid #00B4D8;
+            color: #ffffff;
+            border-radius: 4px;
+            font-family: 'Arial', sans-serif;
+            font-size: 0.95em;
+            min-height: 80px;
+            resize: vertical;
+        }
+        
+        textarea:focus {
+            outline: none;
+            border-color: #63DF4E;
+            box-shadow: 0 0 5px rgba(99, 223, 78, 0.3);
+        }
+        
+        .reveal-box {
+            background: #021c2b;
+            padding: 15px;
+            border-radius: 4px;
+            margin-top: 15px;
+            border-left: 3px solid #63DF4E;
+            display: none;
+        }
+        
+        .reveal-box.show {
+            display: block;
+        }
+        
+        .reveal-title {
+            color: #63DF4E;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+        
+        .reveal-content {
+            color: #ffffff;
+            line-height: 1.7;
+        }
+        
+        .concept-box {
+            background: #032d42;
+            padding: 15px;
+            border-radius: 4px;
+            margin-bottom: 15px;
+            border-left: 3px solid #00B4D8;
+        }
+        
+        .concept-title {
+            color: #00B4D8;
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+        
+        .concept-text {
+            color: #ffffff;
+        }
+        
+        .misconception-card {
+            background: #032d42;
+            padding: 20px;
+            border-radius: 6px;
+            margin-bottom: 15px;
+            border-left: 4px solid #FF6B35;
+        }
+        
+        .misconception-label {
+            color: #FF6B35;
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+        
+        .misconception-text {
+            color: #ffffff;
+            margin-bottom: 12px;
+            font-style: italic;
+        }
+        
+        .reality-label {
+            color: #63DF4E;
+            font-weight: bold;
+            margin-top: 8px;
+            margin-bottom: 8px;
+        }
+        
+        .reality-text {
+            color: #ffffff;
+        }
+        
+        .button {
+            background: #00B4D8;
+            color: #021c2b;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: bold;
+            margin-top: 10px;
+            transition: background 0.3s;
+        }
+        
+        .button:hover {
+            background: #63DF4E;
+        }
+        
+        .production-scenario {
+            background: #032d42;
+            padding: 20px;
+            border-radius: 6px;
+            margin-bottom: 20px;
+            border: 2px solid #00B4D8;
+        }
+        
+        .scenario-heading {
+            color: #00B4D8;
+            font-weight: bold;
+            margin-bottom: 10px;
+            font-size: 1.1em;
+        }
+        
+        .scenario-text {
+            color: #ffffff;
+            margin-bottom: 12px;
+        }
+        
+        .notes-box {
+            background: #021c2b;
+            padding: 15px;
+            border-radius: 4px;
+            border-left: 3px solid #63DF4E;
+        }
+        
+        .notes-label {
+            color: #63DF4E;
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+        
+        .footer {
+            text-align: center;
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 2px solid #63DF4E;
+            color: #8BA8BE;
+            font-size: 0.9em;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- HEADER -->
+        <div class="header">
+            <h1>Session 11: Deep Dive Q&A Workbook</h1>
+            <p>Topics: Agentic Workflows, MCP, RAG, Transformers</p>
+        </div>
+        
+        <!-- INTRO -->
+        <div class="section">
+            <h2>How This Session Works</h2>
+            <p style="color: #8BA8BE; margin-bottom: 15px;">
+                We'll work through real-world scenarios together. <strong>Think first</strong> — what would YOU do? Then we reveal the concepts and clear up any fuzzy thinking.
+            </p>
+            <p style="color: #8BA8BE;">
+                Take notes as we go. There's space for your thoughts and questions at the bottom of each scenario.
+            </p>
+        </div>
+        
+        <!-- SCENARIO 1: AGENTIC WORKFLOWS -->
+        <div class="section">
+            <h2>Scenario 1: Agentic Workflows in Production</h2>
+            
+            <div class="scenario-card">
+                <div class="scenario-title">🎯 The Scenario</div>
+                <div class="scenario-problem">
+                    <div class="problem-label">THE PROBLEM:</div>
+                    <div class="problem-text">
+                        A customer support team has 1,000 support tickets per day. Currently, one agent (LLM) reads the ticket and responds. But some tickets are complex:
+                        <br><br>
+                        "I ordered a laptop but it arrived damaged. I also want to upgrade my warranty, but I'm not sure if my account qualifies for the discount."
+                        <br><br>
+                        The single agent gets confused. Should it process the return first? Check warranty eligibility? What if the return fails — does it still try to upgrade?
+                    </div>
+                </div>
+                
+                <div class="question-prompt">
+                    <div class="question-label">❓ YOUR TURN: What would YOU do?</div>
+                    <div class="question-text">How would you structure an agent to handle multi-step support tickets like this?</div>
+                    <textarea placeholder="Your ideas here..."></textarea>
+                </div>
+                
+                <button class="button" onclick="toggleReveal(this)">Reveal: What Agentic Workflows Do</button>
+                
+                <div class="reveal-box">
+                    <div class="reveal-title">✨ Agentic Workflows Break Complex Tasks Into Steps</div>
+                    <div class="reveal-content">
+                        Instead of one agent doing everything, an agentic workflow:
+                        <br><br>
+                        1. <strong>Agent 1 (Intake):</strong> Reads the ticket, identifies all sub-problems (return + warranty)
+                        <br>
+                        2. <strong>Agent 2 (Return Processor):</strong> Handles ONLY the return. Returns status.
+                        <br>
+                        3. <strong>Agent 3 (Warranty):</strong> Checks eligibility, applies discount if return succeeded.
+                        <br>
+                        4. <strong>Agent 4 (Response):</strong> Reads all results, writes one coherent response to customer.
+                        <br><br>
+                        <strong>Why?</strong> Each agent is specialized. They don't get confused. They can retry failed steps. They can run in parallel.
+                        <br><br>
+                        <strong>Key insight:</strong> "Agentic" doesn't mean "one big agent." It means agents orchestrated to solve complex problems step-by-step.
+                    </div>
+                </div>
+                
+                <div class="notes-box">
+                    <div class="notes-label">📝 Your Notes:</div>
+                    <textarea placeholder="What surprised you about agentic workflows? Any remaining questions?"></textarea>
+                </div>
+            </div>
+        </div>
+        
+        <!-- SCENARIO 2: MCP & TOOLS -->
+        <div class="section">
+            <h2>Scenario 2: Tools, APIs & Model Context Protocol (MCP)</h2>
+            
+            <div class="scenario-card">
+                <div class="scenario-title">🎯 The Scenario</div>
+                <div class="scenario-problem">
+                    <div class="problem-label">THE PROBLEM:</div>
+                    <div class="problem-text">
+                        You're building an agent that needs to:
+                        1. Check inventory (calls your warehouse API)
+                        2. Get pricing (calls your pricing database)
+                        3. Send emails (calls your email service)
+                        4. Log to analytics (calls your logging API)
+                        <br><br>
+                        Right now, you've hardcoded 4 different API connectors in your agent code. But now your company has 40 tools. Your agent code is a mess.
+                        <br><br>
+                        Question: <strong>How do you organize this so adding a new tool doesn't break everything?</strong>
+                    </div>
+                </div>
+                
+                <div class="question-prompt">
+                    <div class="question-label">❓ YOUR TURN: How would you solve this?</div>
+                    <div class="question-text">What's a clean way to manage 40+ tools in an agent without spaghetti code?</div>
+                    <textarea placeholder="Your ideas here..."></textarea>
+                </div>
+                
+                <button class="button" onclick="toggleReveal(this)">Reveal: MCP & Tool Abstraction</button>
+                
+                <div class="reveal-box">
+                    <div class="reveal-title">✨ MCP is a Standard Way to Describe Tools</div>
+                    <div class="reveal-content">
+                        <strong>Model Context Protocol (MCP)</strong> is like a "tool menu" that tells the agent what tools exist and how to use them.
+                        <br><br>
+                        Instead of hardcoding:
+                        <br>
+                        <code style="color: #63DF4E;">def send_email(to, subject, body)...</code>
+                        <br>
+                        <code style="color: #63DF4E;">def check_inventory(item_id)...</code>
+                        <br><br>
+                        MCP says: "Here are all the tools, here's what they do, here are the inputs/outputs."
+                        <br><br>
+                        <strong>The agent reads that menu and calls tools without you hardcoding them.</strong>
+                        <br><br>
+                        <strong>But here's the catch:</strong> MCP is ONE way to do this. You could also use:
+                        <br>
+                        • <strong>Direct HTTP endpoints:</strong> Agent calls /api/send-email directly
+                        <br>
+                        • <strong>Tool classes:</strong> Python classes that wrap API calls
+                        <br>
+                        • <strong>MCP:</strong> A standardized protocol (cleaner, more organized)
+                        <br><br>
+                        <strong>Key insight:</strong> MCP isn't magic—it's a choice. If you have 5 tools, direct HTTP might be fine. If you have 50+, MCP shines.
+                    </div>
+                </div>
+                
+                <div class="notes-box">
+                    <div class="notes-label">📝 Your Notes:</div>
+                    <textarea placeholder="When would you choose MCP vs. direct HTTP calls? Questions?"></textarea>
+                </div>
+            </div>
+        </div>
+        
+        <!-- SCENARIO 3: RAG -->
+        <div class="section">
+            <h2>Scenario 3: RAG Pipelines & Retrieval Strategies</h2>
+            
+            <div class="scenario-card">
+                <div class="scenario-title">🎯 The Scenario</div>
+                <div class="scenario-problem">
+                    <div class="problem-label">THE PROBLEM:</div>
+                    <div class="problem-text">
+                        You have 1,000 pages of company policy. Your agent needs to answer "Can I take a 3-week sabbatical?"
+                        <br><br>
+                        If you just ask the LLM "Here's 1,000 pages, answer this question," it'll hallucinate or get confused.
+                        <br><br>
+                        So you use RAG: split the policy into chunks, find the relevant chunks, then ask the LLM ONLY about those chunks.
+                        <br><br>
+                        But here's the puzzle: <strong>How do you split the policy?</strong> 100 chunks of 10 pages each? 10,000 chunks of 1 page? What if a question spans two chapters?
+                    </div>
+                </div>
+                
+                <div class="question-prompt">
+                    <div class="question-label">❓ YOUR TURN: How would you chunk this?</div>
+                    <div class="question-text">What's a good chunking strategy for company policy documents?</div>
+                    <textarea placeholder="Your ideas here..."></textarea>
+                </div>
+                
+                <button class="button" onclick="toggleReveal(this)">Reveal: Chunking Strategies & Tradeoffs</button>
+                
+                <div class="reveal-box">
+                    <div class="reveal-title">✨ There's No Perfect Chunking Strategy</div>
+                    <div class="reveal-content">
+                        Different strategies have tradeoffs:
+                        <br><br>
+                        <strong>Small chunks (1-2 pages):</strong>
+                        <br>
+                        ✓ Fast retrieval, easier to find relevant info
+                        <br>
+                        ✗ Questions spanning multiple sections miss context
+                        <br><br>
+                        <strong>Large chunks (50+ pages):</strong>
+                        <br>
+                        ✓ Full context, fewer missed connections
+                        <br>
+                        ✗ Slow retrieval, LLM gets lost in the noise
+                        <br><br>
+                        <strong>Smart chunking (by section):</strong>
+                        <br>
+                        ✓ Semantic organization, keeps related ideas together
+                        <br>
+                        ✗ Requires knowing the document structure upfront
+                        <br><br>
+                        <strong>Key insight:</strong> You have to try different strategies and measure which one works best for YOUR use case. There's no one-size-fits-all.
+                    </div>
+                </div>
+                
+                <div class="notes-box">
+                    <div class="notes-label">📝 Your Notes:</div>
+                    <textarea placeholder="What's your instinct on chunking? How would you test which strategy is best?"></textarea>
+                </div>
+            </div>
+        </div>
+        
+        <!-- SCENARIO 4: TRANSFORMERS -->
+        <div class="section">
+            <h2>Scenario 4: Transformers & Language Models</h2>
+            
+            <div class="scenario-card">
+                <div class="scenario-title">🎯 The Misconceptions</div>
+                
+                <div class="misconception-card">
+                    <div class="misconception-label">❌ Misconception #1</div>
+                    <div class="misconception-text">
+                        "Bigger models are always better."
+                    </div>
+                    <div class="reality-label">✅ Reality:</div>
+                    <div class="reality-text">
+                        Bigger models are slower and more expensive. A smaller model might be better for your use case if it's 80% as good but 5x faster.
+                        <br><br>
+                        <strong>Example:</strong> Claude Haiku is smaller than Sonnet. For quick Q&A, Haiku might be perfect. For complex reasoning, Sonnet is better.
+                    </div>
+                </div>
+                
+                <div class="misconception-card">
+                    <div class="misconception-label">❌ Misconception #2</div>
+                    <div class="misconception-text">
+                        "Transformers are magic. They understand language."
+                    </div>
+                    <div class="reality-label">✅ Reality:</div>
+                    <div class="reality-text">
+                        Transformers are really good at pattern matching on text. They don't truly "understand" — they predict the next token based on patterns in billions of examples.
+                        <br><br>
+                        <strong>Why this matters:</strong> They're great at language. But they can hallucinate, contradict themselves, and struggle with logic that requires true reasoning.
+                    </div>
+                </div>
+                
+                <div class="misconception-card">
+                    <div class="misconception-label">❌ Misconception #3</div>
+                    <div class="misconception-text">
+                        "More training data = better model."
+                    </div>
+                    <div class="reality-label">✅ Reality:</div>
+                    <div class="reality-text">
+                        Quality > Quantity. A model trained on 10,000 perfect examples might outperform a model trained on 1 million noisy examples.
+                        <br><br>
+                        This is why fine-tuning on YOUR data (even small datasets) can outperform using a huge generic model.
+                    </div>
+                </div>
+                
+                <div class="misconception-card">
+                    <div class="misconception-label">❌ Misconception #4</div>
+                    <div class="misconception-text">
+                        "Context window = memory."
+                    </div>
+                    <div class="reality-label">✅ Reality:</div>
+                    <div class="reality-text">
+                        Context window is how much text you can fit in ONE request. It's not memory between requests.
+                        <br><br>
+                        If you want the agent to remember things across conversations, you need to store that memory externally (database, vector store, etc.).
+                    </div>
+                </div>
+                
+                <div class="notes-box">
+                    <div class="notes-label">📝 Your Thoughts:</div>
+                    <textarea placeholder="Which of these misconceptions did YOU have? Any other confusions about transformers?"></textarea>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Q&A PREP -->
+        <div class="section">
+            <h2>Questions to Ask During Session 11</h2>
+            <p style="color: #8BA8BE; margin-bottom: 20px;">
+                As we go through these scenarios, write down questions that come up. Don't wait — ask them out loud!
+            </p>
+            
+            <div class="notes-box">
+                <div class="notes-label">❓ Questions I Want to Ask:</div>
+                <textarea placeholder="Write down any questions that come to mind as we work through the scenarios. These will guide our Q&A time."></textarea>
+            </div>
+        </div>
+        
+        <!-- FOOTER -->
+        <div class="footer">
+            <p>AI.Accelerate FY26 | Session 11</p>
+            <p style="margin-top: 10px; font-size: 0.85em;">Questions? Post in the EIC AI Academy Community or email sneicaiacademy@servicenow.com</p>
+        </div>
+    </div>
+    
+    <script>
+        function toggleReveal(button) {
+            const box = button.nextElementSibling;
+            box.classList.toggle('show');
+            button.textContent = box.classList.contains('show') ? 'Hide Reveal' : 'Reveal: What Agentic Workflows Do';
+        }
+    </script>
+</body>
+</html>

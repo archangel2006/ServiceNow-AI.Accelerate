@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Session 12: Peer Code Review Workbook</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #021c2b 0%, #032d42 100%);
+            color: #ffffff;
+            padding: 40px 20px;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: #042338;
+            border-left: 8px solid #00B4D8;
+            border-top: 4px solid #63DF4E;
+            padding: 40px;
+            border-radius: 8px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid #63DF4E;
+        }
+        
+        .header h1 {
+            font-size: 2.5em;
+            color: #63DF4E;
+            margin-bottom: 10px;
+        }
+        
+        .header p {
+            font-size: 1.1em;
+            color: #8BA8BE;
+        }
+        
+        .section {
+            margin-bottom: 40px;
+        }
+        
+        .section h2 {
+            font-size: 1.8em;
+            color: #00B4D8;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #63DF4E;
+        }
+        
+        .section h3 {
+            font-size: 1.3em;
+            color: #63DF4E;
+            margin-top: 20px;
+            margin-bottom: 15px;
+        }
+        
+        .checklist {
+            background: #032d42;
+            padding: 20px;
+            border-radius: 6px;
+            margin-bottom: 20px;
+            border-left: 4px solid #00B4D8;
+        }
+        
+        .checklist-item {
+            margin-bottom: 15px;
+            padding: 12px;
+            background: #021c2b;
+            border-radius: 4px;
+        }
+        
+        .checklist-item input[type="checkbox"] {
+            margin-right: 12px;
+            width: 18px;
+            height: 18px;
+            cursor: pointer;
+            accent-color: #63DF4E;
+        }
+        
+        .checklist-item label {
+            cursor: pointer;
+            font-size: 1em;
+        }
+        
+        .question-box {
+            background: #032d42;
+            padding: 15px;
+            border-radius: 6px;
+            margin-bottom: 15px;
+            border-left: 4px solid #00B4D8;
+        }
+        
+        .question-title {
+            color: #63DF4E;
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+        
+        .question-text {
+            color: #8BA8BE;
+            font-style: italic;
+        }
+        
+        textarea {
+            width: 100%;
+            padding: 12px;
+            margin-top: 10px;
+            background: #021c2b;
+            border: 1px solid #00B4D8;
+            color: #ffffff;
+            border-radius: 4px;
+            font-family: 'Arial', sans-serif;
+            font-size: 0.95em;
+            min-height: 100px;
+            resize: vertical;
+        }
+        
+        textarea:focus {
+            outline: none;
+            border-color: #63DF4E;
+            box-shadow: 0 0 5px rgba(99, 223, 78, 0.3);
+        }
+        
+        .feedback-section {
+            background: #032d42;
+            padding: 20px;
+            border-radius: 6px;
+            margin-bottom: 20px;
+            border-left: 4px solid #63DF4E;
+        }
+        
+        .feedback-label {
+            color: #00B4D8;
+            font-weight: bold;
+            margin-top: 15px;
+            margin-bottom: 8px;
+        }
+        
+        .box-input {
+            width: 100%;
+            padding: 12px;
+            background: #021c2b;
+            border: 1px solid #00B4D8;
+            color: #ffffff;
+            border-radius: 4px;
+            font-family: 'Arial', sans-serif;
+            margin-bottom: 15px;
+        }
+        
+        .box-input:focus {
+            outline: none;
+            border-color: #63DF4E;
+            box-shadow: 0 0 5px rgba(99, 223, 78, 0.3);
+        }
+        
+        .tips {
+            background: #032d42;
+            padding: 20px;
+            border-radius: 6px;
+            margin-bottom: 20px;
+            border-left: 4px solid #63DF4E;
+        }
+        
+        .tips ul {
+            list-style: none;
+            padding-left: 0;
+        }
+        
+        .tips li {
+            padding: 8px 0;
+            padding-left: 25px;
+            position: relative;
+        }
+        
+        .tips li:before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: #63DF4E;
+            font-weight: bold;
+        }
+        
+        .demo-script {
+            background: #021c2b;
+            padding: 20px;
+            border-radius: 6px;
+            border-left: 4px solid #00B4D8;
+            font-family: 'Courier New', monospace;
+            font-size: 0.95em;
+            margin-bottom: 20px;
+        }
+        
+        .demo-section {
+            margin-bottom: 15px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #00B4D8;
+        }
+        
+        .demo-section:last-child {
+            border-bottom: none;
+        }
+        
+        .demo-time {
+            color: #63DF4E;
+            font-weight: bold;
+            margin-right: 10px;
+        }
+        
+        .demo-content {
+            color: #8BA8BE;
+        }
+        
+        .footer {
+            text-align: center;
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 2px solid #63DF4E;
+            color: #8BA8BE;
+            font-size: 0.9em;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- HEADER -->
+        <div class="header">
+            <h1>Session 12: Peer Code Review Workbook</h1>
+            <p>Prepare Your Capstone for DSN</p>
+        </div>
+        
+        <!-- SECTION 1: CODE REVIEW CHECKLIST -->
+        <div class="section">
+            <h2>Part 1: Peer Code Review Checklist</h2>
+            <p style="margin-bottom: 20px; color: #8BA8BE;">Use this checklist when reviewing your peer's agent code. Check boxes as you review, then provide feedback below.</p>
+            
+            <h3>Error Handling & Robustness</h3>
+            <div class="checklist">
+                <div class="checklist-item">
+                    <input type="checkbox" id="eh1">
+                    <label for="eh1"><strong>Tool Failures:</strong> Does the code handle tool call failures gracefully?</label>
+                </div>
+                <div class="checklist-item">
+                    <input type="checkbox" id="eh2">
+                    <label for="eh2"><strong>Invalid Inputs:</strong> What happens if the user gives bad input?</label>
+                </div>
+                <div class="checklist-item">
+                    <input type="checkbox" id="eh3">
+                    <label for="eh3"><strong>LLM Errors:</strong> Does it handle cases where the LLM returns unexpected output?</label>
+                </div>
+                <div class="checklist-item">
+                    <input type="checkbox" id="eh4">
+                    <label for="eh4"><strong>Error Messages:</strong> Are error messages helpful to the user?</label>
+                </div>
+            </div>
+            
+            <h3>Logic & Agent Flow</h3>
+            <div class="checklist">
+                <div class="checklist-item">
+                    <input type="checkbox" id="lf1">
+                    <label for="lf1"><strong>Decision Tree:</strong> Can you follow why the agent makes each decision?</label>
+                </div>
+                <div class="checklist-item">
+                    <input type="checkbox" id="lf2">
+                    <label for="lf2"><strong>State Transitions:</strong> Do state changes make sense? Clear transitions?</label>
+                </div>
+                <div class="checklist-item">
+                    <input type="checkbox" id="lf3">
+                    <label for="lf3"><strong>Edge Cases:</strong> What happens in unusual scenarios?</label>
+                </div>
+                <div class="checklist-item">
+                    <input type="checkbox" id="lf4">
+                    <label for="lf4"><strong>Loop Prevention:</strong> Can the agent get stuck in a loop?</label>
+                </div>
+            </div>
+            
+            <h3>Memory & Context Management</h3>
+            <div class="checklist">
+                <div class="checklist-item">
+                    <input type="checkbox" id="mc1">
+                    <label for="mc1"><strong>Context Window:</strong> Does it manage token usage efficiently?</label>
+                </div>
+                <div class="checklist-item">
+                    <input type="checkbox" id="mc2">
+                    <label for="mc2"><strong>Message History:</strong> Is conversation history trimmed when needed?</label>
+                </div>
+                <div class="checklist-item">
+                    <input type="checkbox" id="mc3">
+                    <label for="mc3"><strong>State Storage:</strong> Does it keep track of important info?</label>
+                </div>
+            </div>
+            
+            <h3>Tool Integration</h3>
+            <div class="checklist">
+                <div class="checklist-item">
+                    <input type="checkbox" id="ti1">
+                    <label for="ti1"><strong>Tool Calls:</strong> Are tools called with the right arguments?</label>
+                </div>
+                <div class="checklist-item">
+                    <input type="checkbox" id="ti2">
+                    <label for="ti2"><strong>Tool Response Handling:</strong> Does it properly use tool outputs?</label>
+                </div>
+                <div class="checklist-item">
+                    <input type="checkbox" id="ti3">
+                    <label for="ti3"><strong>Tool Sequencing:</strong> Do tools call in the right order?</label>
+                </div>
+            </div>
+            
+            <h3>Code Quality & Readability</h3>
+            <div class="checklist">
+                <div class="checklist-item">
+                    <input type="checkbox" id="cq1">
+                    <label for="cq1"><strong>Naming:</strong> Are variable/function names clear and descriptive?</label>
+                </div>
+                <div class="checklist-item">
+                    <input type="checkbox" id="cq2">
+                    <label for="cq2"><strong>Comments:</strong> Is complex logic explained?</label>
+                </div>
+                <div class="checklist-item">
+                    <input type="checkbox" id="cq3">
+                    <label for="cq3"><strong>Organization:</strong> Is code logical and easy to follow?</label>
+                </div>
+                <div class="checklist-item">
+                    <input type="checkbox" id="cq4">
+                    <label for="cq4"><strong>DRY Principle:</strong> Are there repeated code blocks that could be refactored?</label>
+                </div>
+            </div>
+        </div>
+        
+        <!-- SECTION 2: FEEDBACK TEMPLATE -->
+        <div class="section">
+            <h2>Part 2: Your Code Review Feedback</h2>
+            
+            <div class="feedback-section">
+                <div class="feedback-label">👤 Reviewer Name:</div>
+                <input type="text" class="box-input" placeholder="Your name here">
+                
+                <div class="feedback-label">🎯 Coder Name:</div>
+                <input type="text" class="box-input" placeholder="Person whose code you're reviewing">
+                
+                <div class="feedback-label">✨ What's Working Well? (Paste 1-2 things you noticed that were great)</div>
+                <textarea placeholder="Example: 'Your error handling for tool failures is solid.' or 'I really liked how you structured the state transitions — very clear to follow.'"></textarea>
+                
+                <div class="feedback-label">🤔 Questions or Concerns? (Things that confused you or could be improved)</div>
+                <textarea placeholder="Example: 'What happens if the user asks something the agent doesn't have a tool for?' or 'This section seems like it could be refactored — have you considered...?'"></textarea>
+                
+                <div class="feedback-label">💡 One Suggestion for Improvement:</div>
+                <textarea placeholder="Example: 'Consider adding a fallback response when no tools match the user's request.' or 'You might want to add a comment here explaining why you chose X over Y.'"></textarea>
+            </div>
+        </div>
+        
+        <!-- SECTION 3: DEMO SCRIPT TEMPLATE -->
+        <div class="section">
+            <h2>Part 3: Your Demo Script for DSN</h2>
+            <p style="margin-bottom: 20px; color: #8BA8BE;">Script out your 5-10 minute demo before you present at DSN. Include timing, what you'll say, and what you'll show.</p>
+            
+            <h3>Demo Script Template</h3>
+            <div class="demo-script">
+                <div class="demo-section">
+                    <span class="demo-time">[0-10 sec]</span>
+                    <span class="demo-content">THE HOOK — What problem does your agent solve?</span>
+                    <textarea placeholder="Example: 'Our agent helps HR teams process time-off requests in seconds instead of days. Imagine 100s of requests piling up — our agent handles them.' (Write exactly what you'll say)"></textarea>
+                </div>
+                
+                <div class="demo-section">
+                    <span class="demo-time">[10-30 sec]</span>
+                    <span class="demo-content">THE PROBLEM — Show the messy human problem</span>
+                    <textarea placeholder="Example: 'Without this agent, an HR person has to read 500 requests, check policy, verify balances, and send confirmations manually.' (Or show a screenshot of the mess)"></textarea>
+                </div>
+                
+                <div class="demo-section">
+                    <span class="demo-time">[30-90 sec]</span>
+                    <span class="demo-content">THE DEMO — Show it in action (Your actual agent running)</span>
+                    <textarea placeholder="Example: 'Watch what happens when we submit a request. First, the agent reads the policy from our database. Then it checks the employee's PTO balance. Finally, it generates a confirmation email. All in about 3 seconds.'"></textarea>
+                </div>
+                
+                <div class="demo-section">
+                    <span class="demo-time">[90-100 sec]</span>
+                    <span class="demo-content">THE IMPACT — Why does this matter?</span>
+                    <textarea placeholder="Example: 'This means HR can focus on actual people problems, not data entry. We save 20 hours per week, and employees get instant confirmations instead of waiting.'"></textarea>
+                </div>
+            </div>
+            
+            <h3>Demo Scripting Tips</h3>
+            <div class="tips">
+                <ul>
+                    <li><strong>Timing:</strong> Practice your demo out loud. Aim for 5-10 minutes max.</li>
+                    <li><strong>Backup Plan:</strong> Have a recorded demo or screenshot ready in case live demo fails.</li>
+                    <li><strong>Speak Out Loud:</strong> Narrate what the agent is thinking. "Now it's deciding..." helps the audience follow.</li>
+                    <li><strong>One Thing at a Time:</strong> Don't show everything at once. Walk them through step-by-step.</li>
+                    <li><strong>End with Impact:</strong> Don't end with "And that's the code." End with "And that's why this matters."</li>
+                </ul>
+            </div>
+        </div>
+        
+        <!-- FOOTER -->
+        <div class="footer">
+            <p>AI.Accelerate FY26 | Session 12</p>
+            <p style="margin-top: 10px; font-size: 0.85em;">Questions? Post in the EIC AI Academy Community or email sneicaiacademy@servicenow.com</p>
+        </div>
+    </div>
+</body>
+</html>
