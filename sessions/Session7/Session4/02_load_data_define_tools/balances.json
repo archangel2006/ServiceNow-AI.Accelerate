@@ -1,0 +1,17 @@
+[
+  {
+    "employee_id": "E001",
+    "leave_type": "annual",
+    "remaining_days": 11
+  },
+  {
+    "employee_id": "E002",
+    "leave_type": "earned",
+    "remaining_days": 15
+  },
+  {
+    "employee_id": "E003",
+    "leave_type": "annual",
+    "remaining_days": 18
+  }
+]

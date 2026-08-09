@@ -1,0 +1,30 @@
+RAG AS TOOL
+
+Question:
+Lena (E003) wants to carry over her unused leave. How many days does she have and what is the German policy?
+
+Answer:
+Here's a full summary for Lena:
+
+### 📅 Lena Mueller's Leave Balance (E003)
+- **Remaining Annual Leave:** **18 days**
+
+---
+
+### 🇩🇪 German Carryover Policy
+| Policy Point | Details |
+|---|---|
+| **Annual Entitlement** | 30 days of paid annual leave per year |
+| **Carryover Allowed?** | ✅ Yes, unused leave **can** be carried over |
+| **Carryover Deadline** | ⚠️ Must be used by **March 31 of the following year** |
+| **Global Carryover Cap** | Max **5 days** can be carried over |
+
+---
+
+### Key Takeaways for Lena:
+1. She currently has **18 unused days** remaining.
+2. She can carry over up to **5 days** into the next year.
+3. Any carried-over days **must be used by March 31** — otherwise they will be forfeited.
+4. She should plan to use the remaining **13+ days** before the end of the current leave year to avoid losing them.
+
+Would you like to help Lena submit a leave request to use up her remaining days?

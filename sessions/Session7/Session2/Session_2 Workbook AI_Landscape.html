@@ -1,0 +1,1320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI.Accelerate – Session 2: AI Landscape</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg-deep: #021c2b;
+    --bg-card: #032D42;
+    --bg-card2: #053d5c;
+    --accent-green: #63DF4E;
+    --accent-blue: #00B4D8;
+    --accent-yellow: #FFD166;
+    --accent-orange: #FF6B35;
+    --accent-purple: #9B5DE5;
+    --text-primary: #F0F4F8;
+    --text-muted: #8BA8BE;
+    --border: rgba(99,223,78,0.25);
+    --border-blue: rgba(0,180,216,0.3);
+    --input-bg: rgba(255,255,255,0.06);
+    --input-border: rgba(99,223,78,0.35);
+    --radius: 12px;
+    --radius-sm: 8px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--bg-deep);
+    color: var(--text-primary);
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 15px;
+    line-height: 1.6;
+    min-height: 100vh;
+  }
+
+  /* ── COVER ── */
+  .cover {
+    background: linear-gradient(135deg, #021c2b 0%, #032D42 50%, #0a1f3d 100%);
+    min-height: 320px;
+    padding: 56px 48px 48px;
+    position: relative;
+    overflow: hidden;
+    border-bottom: 2px solid var(--accent-blue);
+  }
+
+  .cover::before {
+    content: '';
+    position: absolute;
+    top: -60px; right: -60px;
+    width: 300px; height: 300px;
+    background: radial-gradient(circle, rgba(0,180,216,0.14) 0%, transparent 70%);
+    border-radius: 50%;
+  }
+
+  .cover::after {
+    content: '';
+    position: absolute;
+    bottom: -40px; left: 30%;
+    width: 200px; height: 200px;
+    background: radial-gradient(circle, rgba(155,93,229,0.1) 0%, transparent 70%);
+    border-radius: 50%;
+  }
+
+  .cover-label {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--accent-blue);
+    margin-bottom: 16px;
+  }
+
+  .cover-title {
+    font-size: 52px;
+    font-weight: 700;
+    line-height: 1.05;
+    color: #fff;
+    margin-bottom: 8px;
+  }
+
+  .cover-title span { color: var(--accent-blue); }
+
+  .cover-subtitle {
+    font-size: 20px;
+    font-weight: 500;
+    color: var(--accent-green);
+    margin-bottom: 28px;
+  }
+
+  .cover-meta {
+    display: flex;
+    gap: 24px;
+    flex-wrap: wrap;
+  }
+
+  .meta-pill {
+    background: rgba(0,180,216,0.12);
+    border: 1px solid var(--border-blue);
+    border-radius: 100px;
+    padding: 6px 16px;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--accent-blue);
+    letter-spacing: 0.5px;
+  }
+
+  .snw-logo {
+    margin-top: 28px;
+    font-size: 10px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: var(--text-muted);
+  }
+
+  /* ── LAYOUT ── */
+  .content {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 48px 32px 80px;
+  }
+
+  .section-label {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--accent-green);
+    margin-bottom: 6px;
+  }
+
+  /* ── LEARNING BOX ── */
+  .learning-box {
+    background: var(--accent-yellow);
+    border-radius: var(--radius);
+    padding: 28px 32px;
+    margin-bottom: 40px;
+  }
+
+  .learning-box p {
+    font-size: 22px;
+    font-weight: 700;
+    color: #032D42;
+    line-height: 1.35;
+  }
+
+  /* ── CONTEXT CARD ── */
+  .context-card {
+    background: rgba(0,180,216,0.08);
+    border: 1px solid var(--border-blue);
+    border-radius: var(--radius);
+    padding: 20px 24px;
+    margin-bottom: 32px;
+  }
+
+  .context-card p {
+    color: var(--text-primary);
+    line-height: 1.65;
+  }
+
+  .context-card p + p {
+    margin-top: 12px;
+  }
+
+  /* ── STEP CARD ── */
+  .step-card {
+    background: var(--bg-card);
+    border-radius: var(--radius);
+    margin-bottom: 20px;
+    overflow: hidden;
+    border: 1px solid rgba(255,255,255,0.06);
+  }
+
+  .step-header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 18px 24px;
+    background: var(--accent-green);
+    position: relative;
+  }
+
+  .step-header.blue { background: var(--accent-blue); }
+  .step-header.orange { background: var(--accent-orange); }
+  .step-header.yellow { background: var(--accent-yellow); }
+  .step-header.purple { background: var(--accent-purple); }
+
+  .step-num {
+    background: rgba(3,45,66,0.3);
+    border-radius: 6px;
+    width: 32px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 15px;
+    font-weight: 800;
+    color: #fff;
+    flex-shrink: 0;
+  }
+
+  .step-header.yellow .step-num { color: #032D42; }
+  .step-header.yellow h3 { color: #032D42; }
+
+  .step-header h3 {
+    font-size: 16px;
+    font-weight: 700;
+    color: #fff;
+    margin: 0;
+  }
+
+  .step-timer {
+    margin-left: auto;
+    background: rgba(255,255,255,0.15);
+    padding: 4px 12px;
+    border-radius: 100px;
+    font-size: 11px;
+    font-weight: 600;
+    color: rgba(255,255,255,0.9);
+  }
+
+  .step-body {
+    padding: 24px;
+  }
+
+  .step-body p {
+    color: var(--text-primary);
+    margin-bottom: 14px;
+  }
+
+  .step-body p:last-child { margin-bottom: 0; }
+
+  /* ── CODE BLOCK ── */
+  .code-block {
+    background: #010f18;
+    border: 1px solid rgba(99,223,78,0.2);
+    border-radius: var(--radius-sm);
+    padding: 20px 24px;
+    margin: 14px 0;
+    font-family: 'DM Mono', monospace;
+    font-size: 13px;
+    line-height: 1.7;
+    color: #a8d8b0;
+    overflow-x: auto;
+    white-space: pre;
+  }
+
+  .code-comment { color: #5a7a6a; }
+  .code-keyword { color: var(--accent-green); }
+  .code-string { color: var(--accent-yellow); }
+  .code-function { color: var(--accent-blue); }
+
+  /* ── PROMPT BOX ── */
+  .prompt-box {
+    background: linear-gradient(135deg, rgba(99,223,78,0.1) 0%, rgba(0,180,216,0.08) 100%);
+    border: 2px solid var(--accent-green);
+    border-radius: var(--radius);
+    padding: 20px 24px;
+    margin: 16px 0;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--text-primary);
+    line-height: 1.6;
+  }
+
+  /* ── MODEL TABLE ── */
+  .model-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 14px 0;
+  }
+
+  .model-table th {
+    background: rgba(0,180,216,0.12);
+    padding: 12px 16px;
+    text-align: left;
+    font-weight: 700;
+    font-size: 13px;
+    color: var(--accent-blue);
+    border-bottom: 2px solid var(--border-blue);
+  }
+
+  .model-table td {
+    padding: 14px 16px;
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+    font-size: 13px;
+    color: var(--text-primary);
+  }
+
+  .model-table tbody tr:hover {
+    background: rgba(255,255,255,0.02);
+  }
+
+  .model-badge {
+    display: inline-block;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    padding: 3px 8px;
+    border-radius: 100px;
+    margin-top: 2px;
+  }
+
+  .badge-haiku { background: rgba(0,180,216,0.15); color: var(--accent-blue); }
+  .badge-sonnet { background: rgba(99,223,78,0.15); color: var(--accent-green); }
+
+  /* ── COMPARISON GRID ── */
+  .comparison-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+    margin: 16px 0;
+  }
+
+  .comp-col {
+    background: rgba(255,255,255,0.03);
+    border-radius: var(--radius-sm);
+    padding: 16px;
+    border-top: 3px solid;
+  }
+
+  .comp-col.haiku { border-top-color: var(--accent-blue); }
+  .comp-col.sonnet { border-top-color: var(--accent-green); }
+
+  .comp-col-label {
+    font-weight: 700;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 10px;
+  }
+
+  .comp-col.haiku .comp-col-label { color: var(--accent-blue); }
+  .comp-col.sonnet .comp-col-label { color: var(--accent-green); }
+
+  .comp-col textarea {
+    width: 100%;
+    min-height: 140px;
+    background: var(--input-bg);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: var(--radius-sm);
+    padding: 12px;
+    color: var(--text-primary);
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 13px;
+    line-height: 1.5;
+    resize: vertical;
+    outline: none;
+  }
+
+  .comp-col textarea:focus {
+    border-color: var(--accent-green);
+    background: rgba(99,223,78,0.04);
+  }
+
+  /* ── RUBRIC TABLE ── */
+  .rubric-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 16px 0;
+  }
+
+  .rubric-table th {
+    background: rgba(0,180,216,0.08);
+    padding: 10px 14px;
+    text-align: left;
+    font-weight: 700;
+    font-size: 12px;
+    border-bottom: 2px solid var(--border-blue);
+  }
+
+  .rubric-table td {
+    padding: 12px 14px;
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+    vertical-align: top;
+  }
+
+  .rubric-table td:first-child {
+    font-weight: 600;
+  }
+
+  .score-input {
+    width: 50px;
+    height: 36px;
+    background: var(--input-bg);
+    border: 1.5px solid var(--input-border);
+    border-radius: 6px;
+    text-align: center;
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--accent-green);
+    outline: none;
+  }
+
+  .score-input:focus {
+    border-color: var(--accent-green);
+    background: rgba(99,223,78,0.06);
+  }
+
+  /* ── RADIO GRID ── */
+  .radio-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    margin: 14px 0;
+  }
+
+  .radio-option {
+    background: rgba(255,255,255,0.04);
+    border: 1.5px solid rgba(255,255,255,0.1);
+    border-radius: var(--radius-sm);
+    padding: 12px 16px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .radio-option:hover {
+    background: rgba(99,223,78,0.06);
+    border-color: var(--accent-green);
+  }
+
+  .radio-option input[type="radio"] {
+    appearance: none;
+    width: 18px;
+    height: 18px;
+    border: 2px solid var(--accent-green);
+    border-radius: 50%;
+    background: var(--input-bg);
+    cursor: pointer;
+    position: relative;
+  }
+
+  .radio-option input[type="radio"]:checked {
+    background: var(--accent-green);
+  }
+
+  .radio-option input[type="radio"]:checked::after {
+    content: '';
+    position: absolute;
+    top: 3px;
+    left: 3px;
+    width: 6px;
+    height: 6px;
+    background: #032D42;
+    border-radius: 50%;
+  }
+
+  .radio-option label {
+    color: var(--text-primary);
+    font-weight: 600;
+    font-size: 14px;
+    cursor: pointer;
+    flex: 1;
+  }
+
+  /* ── TEXTAREA ── */
+  .answer-box {
+    width: 100%;
+    min-height: 100px;
+    background: var(--input-bg);
+    border: 1.5px solid var(--input-border);
+    border-radius: var(--radius-sm);
+    padding: 14px 16px;
+    color: var(--text-primary);
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 14px;
+    line-height: 1.6;
+    resize: vertical;
+    outline: none;
+    transition: border-color 0.2s;
+    margin-top: 10px;
+  }
+
+  .answer-box:focus {
+    border-color: var(--accent-green);
+    background: rgba(99,223,78,0.06);
+  }
+
+  .answer-box::placeholder { color: var(--text-muted); font-style: italic; }
+
+  /* ── TIP BOX ── */
+  .tip {
+    background: rgba(0,180,216,0.1);
+    border-left: 3px solid var(--accent-blue);
+    border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+    padding: 12px 16px;
+    margin: 14px 0;
+    font-size: 13px;
+    color: var(--accent-blue);
+  }
+
+  .tip strong {
+    color: var(--accent-blue);
+    display: block;
+    margin-bottom: 2px;
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+  }
+
+  /* ── IMPORTANT BOX ── */
+  .important {
+    background: rgba(255,107,53,0.1);
+    border: 1px solid rgba(255,107,53,0.35);
+    border-radius: var(--radius-sm);
+    padding: 14px 18px;
+    margin: 14px 0;
+    font-size: 13px;
+    color: #ffb39a;
+  }
+
+  .important strong { color: var(--accent-orange); }
+
+  /* ── INSIGHT BOX ── */
+  .insight {
+    background: rgba(155,93,229,0.08);
+    border-left: 3px solid var(--accent-purple);
+    border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+    padding: 14px 18px;
+    font-size: 13px;
+    color: var(--accent-purple);
+    line-height: 1.6;
+  }
+
+  .insight strong { color: var(--accent-purple); }
+
+  /* ── SHARE BADGE ── */
+  .share-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(99,223,78,0.12);
+    border: 1px solid var(--border);
+    border-radius: 100px;
+    padding: 6px 14px;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--accent-green);
+    margin-top: 12px;
+  }
+
+  .share-badge::before { content: '💬'; font-size: 14px; }
+
+  /* ── CHECKLIST ── */
+  .checklist {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin: 14px 0;
+  }
+
+  .checklist li {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .checklist input[type="checkbox"] {
+    appearance: none;
+    width: 20px;
+    height: 20px;
+    border: 2px solid var(--accent-green);
+    border-radius: 4px;
+    background: var(--input-bg);
+    cursor: pointer;
+    flex-shrink: 0;
+    margin-top: 2px;
+    position: relative;
+    transition: all 0.15s;
+  }
+
+  .checklist input[type="checkbox"]:checked {
+    background: var(--accent-green);
+  }
+
+  .checklist input[type="checkbox"]:checked::after {
+    content: '✓';
+    position: absolute;
+    top: -2px;
+    left: 2px;
+    font-size: 13px;
+    font-weight: 800;
+    color: #032D42;
+  }
+
+  .checklist label {
+    color: var(--text-primary);
+    cursor: pointer;
+    line-height: 1.5;
+    flex: 1;
+  }
+
+  /* ── SECTION DIVIDER ── */
+  .section-divider {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin: 48px 0 32px;
+  }
+
+  .section-divider h2 {
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--accent-blue);
+    white-space: nowrap;
+  }
+
+  .section-divider::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--border-blue);
+  }
+
+  /* ── DEBRIEF ── */
+  .debrief {
+    background: rgba(99,223,78,0.08);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 24px;
+    margin-top: 32px;
+  }
+
+  .debrief h3 {
+    color: var(--accent-green);
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+  }
+
+  .debrief ol {
+    padding-left: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .debrief li { color: var(--text-primary); }
+
+  /* ── BONUS BANNER ── */
+  .bonus-banner {
+    background: var(--accent-orange);
+    color: #021c2b;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    text-align: center;
+    padding: 8px 16px;
+    border-radius: var(--radius-sm);
+    margin: 32px 0 16px;
+  }
+
+  /* ── CHECKIN CARD ── */
+  .checkin-card {
+    background: var(--bg-card);
+    border: 1px solid rgba(255,255,255,0.06);
+    border-radius: var(--radius);
+    overflow: hidden;
+    margin-top: 32px;
+  }
+
+  .checkin-header {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    padding: 20px 24px;
+    background: rgba(0,180,216,0.08);
+    border-bottom: 1px solid var(--border-blue);
+  }
+
+  .checkin-icon {
+    font-size: 24px;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+
+  .checkin-title {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--accent-blue);
+  }
+
+  .checkin-sub {
+    font-size: 12px;
+    color: var(--text-muted);
+    margin-top: 4px;
+  }
+
+  .checkin-body {
+    padding: 24px;
+  }
+
+  .checkin-body p {
+    margin-bottom: 16px;
+    color: var(--text-primary);
+  }
+
+  /* ── CONFIDENCE GRID ── */
+  .confidence-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .confidence-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+  }
+
+  .confidence-label {
+    flex: 1;
+  }
+
+  .confidence-label > div {
+    font-size: 12px;
+    color: var(--text-muted);
+    margin-top: 2px;
+  }
+
+  .star-group {
+    display: flex;
+    gap: 8px;
+    flex-shrink: 0;
+  }
+
+  .star-group input[type="radio"] {
+    appearance: none;
+    width: auto;
+    height: auto;
+    border: none;
+    background: none;
+    padding: 0;
+    margin: 0;
+    font-size: 20px;
+    line-height: 1;
+    cursor: pointer;
+    color: var(--text-muted);
+  }
+
+  .star-group input[type="radio"]::before {
+    content: '★';
+  }
+
+  .star-group input[type="radio"]:checked {
+    color: var(--accent-yellow);
+  }
+
+  /* ── RESOURCE LIST ── */
+  .resource-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin: 16px 0;
+  }
+
+  .resource-item {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: var(--radius-sm);
+    padding: 14px 18px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .resource-item:hover {
+    background: rgba(99,223,78,0.06);
+    border-color: var(--accent-green);
+  }
+
+  .resource-title {
+    font-weight: 600;
+    color: var(--text-primary);
+    font-size: 14px;
+  }
+
+  .resource-link {
+    background: var(--accent-blue);
+    color: #021c2b;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    padding: 6px 14px;
+    border-radius: 100px;
+    text-decoration: none;
+    flex-shrink: 0;
+  }
+
+  .resource-link:hover {
+    background: var(--accent-green);
+  }
+
+  /* ── END BANNER ── */
+  .end-banner {
+    text-align: center;
+    padding: 32px;
+    border-top: 1px solid rgba(255,255,255,0.08);
+    margin-top: 48px;
+    color: var(--text-muted);
+    font-style: italic;
+    font-size: 15px;
+  }
+</style>
+</head>
+<body>
+
+<!-- COVER -->
+<div class="cover">
+  <div class="cover-label">AI.Accelerate FY26 · Bootcamp Workbook</div>
+  <div class="cover-title"><span>Session 2:</span><br>AI Landscape</div>
+  <div class="cover-subtitle">Transformers, LLMs & How They Work</div>
+  <div class="cover-meta">
+    <div class="meta-pill">📅 June 18, 2026</div>
+    <div class="meta-pill">⏱ 90 min</div>
+    <div class="meta-pill">🌐 Virtual · Zoom</div>
+    <div class="meta-pill">Standalone · Exploration</div>
+  </div>
+  <div class="snw-logo">ServiceNow · UTG Engineering Strategy Operations</div>
+</div>
+
+<div class="content">
+
+  <!-- LEARNING BOX -->
+  <div class="section-label">Expected Learning</div>
+  <div class="learning-box">
+    <p>How do different AI models and architectures actually differ — and how do I pick the right model for the right task?</p>
+  </div>
+
+  <!-- CONTEXT -->
+  <div class="context-card">
+    <p>Today's exercise is <strong>standalone</strong> — you're not adding to your capstone app yet. Your goal is to observe and build intuition about how models think differently. The instincts you develop today will shape every architectural decision you make for the rest of the bootcamp.</p>
+    <p>You'll run the same prompt across two Claude models (Haiku and Sonnet), score their outputs, and draw your own conclusions about when each model earns its keep.</p>
+  </div>
+
+  <!-- PART 0: CLAUDE SETUP -->
+  <div class="section-divider"><h2>Part 0 — Setup Claude API</h2></div>
+
+  <div class="step-card">
+    <div class="step-header">
+      <div class="step-num">0.1</div>
+      <h3>Install the Anthropic SDK</h3>
+    </div>
+    <div class="step-body">
+      <p>Last session you worked with Azure OpenAI. Today we're using Claude (Anthropic's models). You'll need to install the Anthropic SDK.</p>
+      <div class="code-block"><span class="code-comment"># Make sure your venv is activated (you should see (venv) in your prompt)</span>
+<span class="code-comment"># Navigate to your ai-accelerate folder if you're not there already</span>
+cd ai-accelerate
+source venv/bin/activate  <span class="code-comment"># macOS/Linux</span>
+<span class="code-comment"># OR: venv\Scripts\activate.bat  # Windows</span>
+
+<span class="code-comment"># Install Anthropic SDK</span>
+pip install anthropic
+
+<span class="code-comment"># Verify it installed</span>
+python -c "from anthropic import Anthropic; print('✅ Anthropic SDK installed')"</div>
+      <ul class="checklist">
+        <li><input type="checkbox" id="c01a"><label for="c01a">Anthropic SDK installed without errors</label></li>
+        <li><input type="checkbox" id="c01b"><label for="c01b">Verification command printed ✅</label></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="step-card">
+    <div class="step-header blue">
+      <div class="step-num">0.2</div>
+      <h3>Add your Claude API credentials to .env</h3>
+    </div>
+    <div class="step-body">
+      <p>Your instructor will share the Anthropic API key and base URL during the session. Add both to your existing <code style="background:rgba(255,255,255,0.08);padding:2px 6px;border-radius:4px;font-family:'DM Mono',monospace;font-size:12px;">.env</code> file from Session 1.</p>
+      <div class="code-block"><span class="code-comment"># Open your .env file in VS Code and add these two lines:</span>
+<span class="code-comment"># (Your instructor will share the actual key)</span>
+ANTHROPIC_API_KEY=your-key-will-be-shared-in-session
+ANTHROPIC_BASE_URL=https://aibootcamp-claude.services.ai.azure.com/anthropic</div>
+      <p style="margin-top:14px;">Your .env file should now have BOTH Azure OpenAI credentials (from Session 1) AND the Anthropic credentials.</p>
+      <div class="important"><strong>Remember:</strong> Never commit your .env file to GitHub. It contains sensitive credentials.</div>
+      <ul class="checklist">
+        <li><input type="checkbox" id="c02a"><label for="c02a">ANTHROPIC_API_KEY line added to .env</label></li>
+        <li><input type="checkbox" id="c02b"><label for="c02b">ANTHROPIC_BASE_URL line added to .env</label></li>
+        <li><input type="checkbox" id="c02c"><label for="c02c">Actual key pasted (instructor provided)</label></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="step-card">
+    <div class="step-header yellow">
+      <div class="step-num">0.3</div>
+      <h3>Create claude_test.py</h3>
+    </div>
+    <div class="step-body">
+      <p>Create a new Python file to test Claude. You'll use this to compare Haiku and Sonnet models.</p>
+      <div class="code-block"><span class="code-keyword">import</span> anthropic
+<span class="code-keyword">from</span> dotenv <span class="code-keyword">import</span> load_dotenv
+
+load_dotenv()
+
+<span class="code-comment"># Initialize the Anthropic client (reads API key and base URL from .env automatically)</span>
+client = anthropic.Anthropic()
+
+<span class="code-comment"># Send a message to Claude</span>
+message = client.messages.<span class="code-function">create</span>(
+    model=<span class="code-string">"claude-sonnet-4-6"</span>,  <span class="code-comment"># Use "claude-haiku-4-5" for Haiku</span>
+    max_tokens=<span class="code-string">1000</span>,
+    messages=[
+        {
+            <span class="code-string">"role"</span>: <span class="code-string">"user"</span>,
+            <span class="code-string">"content"</span>: <span class="code-string">"Explain how transformers work in AI to a college sophomore. Use an analogy. Keep it under 150 words."</span>
+        }
+    ],
+)
+
+<span class="code-keyword">print</span>(message.content[<span class="code-string">0</span>].text)</div>
+      <p style="margin-top:14px;">Save this as <code style="background:rgba(255,255,255,0.08);padding:2px 6px;border-radius:4px;font-family:'DM Mono',monospace;font-size:12px;">claude_test.py</code> in your ai-accelerate folder.</p>
+      <ul class="checklist">
+        <li><input type="checkbox" id="c03a"><label for="c03a">claude_test.py file created</label></li>
+        <li><input type="checkbox" id="c03b"><label for="c03b">Code pasted exactly as shown</label></li>
+      </ul>
+      <div class="tip"><strong>Note</strong> The client reads both ANTHROPIC_API_KEY and ANTHROPIC_BASE_URL from your .env file automatically — you don't need to pass them explicitly.</div>
+    </div>
+  </div>
+
+  <div class="step-card">
+    <div class="step-header orange">
+      <div class="step-num">0.4</div>
+      <h3>Verify Claude works</h3>
+    </div>
+    <div class="step-body">
+      <p>Run your script to make sure everything is connected.</p>
+      <div class="code-block">python claude_test.py</div>
+      <p style="margin-top:14px;">You should see Claude respond with an explanation of transformers. If you get an error, raise your hand or message a TA.</p>
+      <ul class="checklist">
+        <li><input type="checkbox" id="c04a"><label for="c04a">Script runs without errors</label></li>
+        <li><input type="checkbox" id="c04b"><label for="c04b">Claude responds in the terminal</label></li>
+      </ul>
+      <div class="tip"><strong>Tip</strong> To switch between models, just change the <code style="font-family:'DM Mono',monospace;">model=</code> line. Haiku: <code style="font-family:'DM Mono',monospace;">"claude-haiku-4-5"</code>, Sonnet: <code style="font-family:'DM Mono',monospace;">"claude-sonnet-4-6"</code></div>
+    </div>
+  </div>
+
+  <!-- MODEL REFERENCE -->
+  <div class="section-divider"><h2>Model Reference</h2></div>
+
+  <div class="step-card">
+    <div class="step-header blue">
+      <div class="step-num">📖</div>
+      <h3>Claude Model Comparison</h3>
+    </div>
+    <div class="step-body">
+      <p>Use this as a reference throughout the exercise. You'll be testing Haiku and Sonnet. Opus is included for reference but isn't available for this bootcamp.</p>
+      <table class="model-table">
+        <thead>
+          <tr>
+            <th></th>
+            <th>Haiku<br><span class="model-badge badge-haiku">Speed</span></th>
+            <th>Sonnet<br><span class="model-badge badge-sonnet">Workhorse</span></th>
+            <th style="opacity:0.5;">Opus<br><span class="model-badge badge-opus" style="background:rgba(155,93,229,0.15);color:var(--accent-purple);">Reference Only</span></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Best for</td>
+            <td>Quick lookups, simple questions, fast answers, high-volume triage</td>
+            <td>Everyday work: summaries, code review, analysis, structured tasks</td>
+            <td style="opacity:0.5;">Complex reasoning, strategic decisions, multi-step analysis</td>
+          </tr>
+          <tr>
+            <td>When to use</td>
+            <td>Task is straightforward and speed matters</td>
+            <td>Default for most daily work requiring reasoning</td>
+            <td style="opacity:0.5;">Problem is genuinely complex or ambiguous</td>
+          </tr>
+          <tr>
+            <td>Typical speed</td>
+            <td>~500ms</td>
+            <td>~1-2s</td>
+            <td style="opacity:0.5;">~3-5s</td>
+          </tr>
+          <tr>
+            <td>Cost</td>
+            <td>Lowest (~$0.80 per 1M input tokens)</td>
+            <td>Mid (~$3 per 1M input tokens)</td>
+            <td style="opacity:0.5;">Highest (~$15 per 1M input tokens)</td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="tip"><strong>Note</strong> We're only using Haiku and Sonnet in this bootcamp. Opus is shown for reference so you understand the full model family, but it's too expensive for practice exercises.</div>
+    </div>
+  </div>
+
+  <!-- PART 1 -->
+  <div class="section-divider"><h2>Part 1 — Pick Your Hypothesis</h2></div>
+
+  <div class="step-card">
+    <div class="step-header yellow">
+      <div class="step-num">1</div>
+      <h3>Make a prediction before you run anything</h3>
+    </div>
+    <div class="step-body">
+      <p>You're going to run the same prompt on both Haiku and Sonnet. Before you do — which model do you think will perform best for this task, and why?</p>
+      <p style="margin-top:4px;font-size:13px;color:var(--text-muted);">The task: <em>Explain what a transformer architecture is and how attention works — assume I'm a new developer with no ML background.</em></p>
+
+      <p style="margin-top:18px;font-weight:600;">My prediction: the best model for this task will be...</p>
+      <div class="radio-grid" style="grid-template-columns: repeat(3, 1fr);">
+        <div class="radio-option">
+          <input type="radio" name="pred" id="pred-haiku">
+          <label for="pred-haiku">Haiku</label>
+        </div>
+        <div class="radio-option">
+          <input type="radio" name="pred" id="pred-sonnet">
+          <label for="pred-sonnet">Sonnet</label>
+        </div>
+        <div class="radio-option">
+          <input type="radio" name="pred" id="pred-other">
+          <label for="pred-other">Other model</label>
+        </div>
+      </div>
+
+      <p style="margin-top:14px;">Why? Write your reasoning below.</p>
+      <textarea class="answer-box" rows="4" placeholder="What made you pick that model? Think about the task requirements: explanation depth, clarity for a beginner, response length... If you chose 'Other model', specify which one (e.g., GPT-4o from Session 1)"></textarea>
+    </div>
+  </div>
+
+  <!-- PART 2 -->
+  <div class="section-divider"><h2>Part 2 — Run the Prompt</h2></div>
+
+  <div class="step-card">
+    <div class="step-header">
+      <div class="step-num">2</div>
+      <h3>Run the same prompt on both models</h3>
+    </div>
+    <div class="step-body">
+      <p>Use your <code style="background:rgba(255,255,255,0.08);padding:2px 5px;border-radius:4px;font-family:'DM Mono',monospace;font-size:12px;">claude_test.py</code> script from Part 0. Run it twice — once with Haiku, once with Sonnet.</p>
+      <div class="prompt-box">Explain what a transformer architecture is and how attention works. Assume I'm a new developer with no machine learning background. Use a concrete analogy to make it click.</div>
+      <div class="tip"><strong>How to switch models:</strong> In your <code style="font-family:'DM Mono',monospace;">claude_test.py</code>, change the <code style="font-family:'DM Mono',monospace;">model=</code> parameter:<br><br>
+      Haiku: <code style="font-family:'DM Mono',monospace;">"claude-haiku-4-5"</code><br>
+      Sonnet: <code style="font-family:'DM Mono',monospace;">"claude-sonnet-4-6"</code><br><br>
+      Run <code style="font-family:'DM Mono',monospace;">python claude_test.py</code> after each change. <strong>Bonus:</strong> You can also try with GPT-4o from Session 1 (use your Azure OpenAI script).</div>
+    </div>
+  </div>
+
+  <!-- STEP 3 - RECORD OUTPUTS -->
+  <div class="step-card">
+    <div class="step-header blue">
+      <div class="step-num">3</div>
+      <h3>Record the key points from each response</h3>
+      <span class="step-timer">⏱ ~15 min</span>
+    </div>
+    <div class="step-body">
+      <p>Don't paste the full response — summarize the key points and note anything that surprised you.</p>
+      <div class="comparison-grid" style="grid-template-columns: repeat(3, 1fr);">
+        <div class="comp-col haiku">
+          <div class="comp-col-label">Haiku</div>
+          <textarea placeholder="Key points from Haiku's response. How long was it? Did it use an analogy? What did it get right or miss?"></textarea>
+        </div>
+        <div class="comp-col sonnet">
+          <div class="comp-col-label">Sonnet</div>
+          <textarea placeholder="Key points from Sonnet's response. How did it differ from Haiku? More depth? Different analogy?"></textarea>
+        </div>
+        <div class="comp-col" style="border-top-color: var(--accent-orange); opacity:0.7;">
+          <div class="comp-col-label" style="color: var(--accent-orange);">Other Model (Optional)</div>
+          <textarea placeholder="If you tested GPT-4o or another model from Session 1, note key differences here."></textarea>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PART 3 - SCORE -->
+  <div class="section-divider"><h2>Part 3 — Score the Outputs</h2></div>
+
+  <div class="step-card">
+    <div class="step-header orange">
+      <div class="step-num">4</div>
+      <h3>Rate each model output using the rubric</h3>
+    </div>
+    <div class="step-body">
+      <p>Score each model from 1–5 across five dimensions. Be honest — a smaller model doing the job well is a better answer than a larger model that over-explained.</p>
+      <table class="rubric-table">
+        <thead>
+          <tr>
+            <th>Category</th>
+            <th style="color:var(--accent-blue)">Haiku</th>
+            <th style="color:var(--accent-green)">Sonnet</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>
+              <strong>Clarity</strong><br>
+              <span style="color:var(--text-muted);font-size:11px;font-weight:400;">Immediately clear and easy to follow?</span>
+            </td>
+            <td><input type="number" class="score-input" min="1" max="5" placeholder="—"></td>
+            <td><input type="number" class="score-input" min="1" max="5" placeholder="—"></td>
+          </tr>
+          <tr>
+            <td>
+              <strong>Analogy Quality</strong><br>
+              <span style="color:var(--text-muted);font-size:11px;font-weight:400;">Did the analogy actually help?</span>
+            </td>
+            <td><input type="number" class="score-input" min="1" max="5" placeholder="—"></td>
+            <td><input type="number" class="score-input" min="1" max="5" placeholder="—"></td>
+          </tr>
+          <tr>
+            <td>
+              <strong>Beginner-Friendly</strong><br>
+              <span style="color:var(--text-muted);font-size:11px;font-weight:400;">Right level for a new developer?</span>
+            </td>
+            <td><input type="number" class="score-input" min="1" max="5" placeholder="—"></td>
+            <td><input type="number" class="score-input" min="1" max="5" placeholder="—"></td>
+          </tr>
+          <tr>
+            <td>
+              <strong>Right Length</strong><br>
+              <span style="color:var(--text-muted);font-size:11px;font-weight:400;">Not too short or too long for the task?</span>
+            </td>
+            <td><input type="number" class="score-input" min="1" max="5" placeholder="—"></td>
+            <td><input type="number" class="score-input" min="1" max="5" placeholder="—"></td>
+          </tr>
+          <tr>
+            <td>
+              <strong>Efficiency to Value</strong><br>
+              <span style="color:var(--text-muted);font-size:11px;font-weight:400;">Worth the model's cost and speed tradeoff?</span>
+            </td>
+            <td><input type="number" class="score-input" min="1" max="5" placeholder="—"></td>
+            <td><input type="number" class="score-input" min="1" max="5" placeholder="—"></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- STEP 5 - VERDICT -->
+  <div class="step-card">
+    <div class="step-header purple">
+      <div class="step-num">5</div>
+      <h3>Your verdict</h3>
+    </div>
+    <div class="step-body">
+      <p>Based on your scores, which model wins for this task?</p>
+      <div class="radio-grid" style="grid-template-columns: repeat(3, 1fr);">
+        <div class="radio-option">
+          <input type="radio" name="verdict" id="v-haiku">
+          <label for="v-haiku">Haiku</label>
+        </div>
+        <div class="radio-option">
+          <input type="radio" name="verdict" id="v-sonnet">
+          <label for="v-sonnet">Sonnet</label>
+        </div>
+        <div class="radio-option">
+          <input type="radio" name="verdict" id="v-other">
+          <label for="v-other">Other model</label>
+        </div>
+      </div>
+
+      <p style="margin-top:16px;">Did this match your prediction from Step 1? What surprised you?</p>
+      <textarea class="answer-box" rows="4" placeholder="Was your hypothesis right? What did you learn about how these models differ? If you tested another model, how did it compare?"></textarea>
+      <div class="share-badge">Share your verdict and one surprise in the Zoom chat</div>
+    </div>
+  </div>
+
+  <!-- PART 4 -->
+  <div class="section-divider"><h2>Part 4 — Connect to Your Capstone</h2></div>
+
+  <div class="step-card">
+    <div class="step-header">
+      <div class="step-num">6</div>
+      <h3>Think about your app</h3>
+    </div>
+    <div class="step-body">
+      <p>You ran one type of task today — a conceptual explanation for a beginner. But your capstone app (Time-Off Management Agent) will have many different task types happening inside it.</p>
+      <p style="margin-top:4px;">Brainstorm: what are 3 different things your Time-Off Agent might need to do? For each one, which model would you reach for — and why?</p>
+
+      <div style="display:flex;flex-direction:column;gap:16px;margin-top:16px;">
+        <div style="background:rgba(255,255,255,0.04);border-radius:var(--radius-sm);padding:16px;">
+          <p style="font-weight:600;margin-bottom:8px;color:var(--accent-blue);">Task 1: Intent Classification</p>
+          <textarea class="answer-box" rows="2" placeholder="Example: 'Classify if user wants: policy info, check balance, request leave, or list requests'"></textarea>
+          <div class="radio-grid" style="margin-top:10px;grid-template-columns: repeat(3, 1fr);">
+            <div class="radio-option"><input type="radio" name="t1" id="t1h"><label for="t1h">Haiku</label></div>
+            <div class="radio-option"><input type="radio" name="t1" id="t1s"><label for="t1s">Sonnet</label></div>
+            <div class="radio-option"><input type="radio" name="t1" id="t1o"><label for="t1o">Other</label></div>
+          </div>
+          <textarea class="answer-box" rows="2" style="margin-top:8px;" placeholder="Why this model? (e.g., 'Simple 4-category classification, speed matters for every request')"></textarea>
+        </div>
+
+        <div style="background:rgba(255,255,255,0.04);border-radius:var(--radius-sm);padding:16px;">
+          <p style="font-weight:600;margin-bottom:8px;color:var(--accent-green);">Task 2: Policy Q&A with RAG</p>
+          <textarea class="answer-box" rows="2" placeholder="Example: 'Answer country-specific PTO policy questions by retrieving the right policy section'"></textarea>
+          <div class="radio-grid" style="margin-top:10px;grid-template-columns: repeat(3, 1fr);">
+            <div class="radio-option"><input type="radio" name="t2" id="t2h"><label for="t2h">Haiku</label></div>
+            <div class="radio-option"><input type="radio" name="t2" id="t2s"><label for="t2s">Sonnet</label></div>
+            <div class="radio-option"><input type="radio" name="t2" id="t2o"><label for="t2o">Other</label></div>
+          </div>
+          <textarea class="answer-box" rows="2" style="margin-top:8px;" placeholder="Why this model? (e.g., 'Needs good context handling + synthesis, Sonnet is worth it here')"></textarea>
+        </div>
+
+        <div style="background:rgba(255,255,255,0.04);border-radius:var(--radius-sm);padding:16px;">
+          <p style="font-weight:600;margin-bottom:8px;color:var(--accent-purple);">Task 3: Parse & Validate Leave Request</p>
+          <textarea class="answer-box" rows="2" placeholder="Example: 'Extract dates from user input, validate format, check if dates are in future'"></textarea>
+          <div class="radio-grid" style="margin-top:10px;grid-template-columns: repeat(3, 1fr);">
+            <div class="radio-option"><input type="radio" name="t3" id="t3h"><label for="t3h">Haiku</label></div>
+            <div class="radio-option"><input type="radio" name="t3" id="t3s"><label for="t3s">Sonnet</label></div>
+            <div class="radio-option"><input type="radio" name="t3" id="t3o"><label for="t3o">Other</label></div>
+          </div>
+          <textarea class="answer-box" rows="2" style="margin-top:8px;" placeholder="Why this model? (e.g., 'Structured data extraction, simple validation logic, Haiku can handle this')"></textarea>
+        </div>
+      </div>
+
+      <div class="insight" style="margin-top:20px;">
+        <strong>💡 Keep this in mind:</strong> Real production agentic systems often use <em>multiple models</em> for different steps in the same workflow — a fast model for triage (intent classification), a stronger model for complex reasoning (policy RAG). You'll apply this thinking when you architect your capstone.
+      </div>
+    </div>
+  </div>
+
+  <!-- BONUS -->
+  <div class="bonus-banner">Bonus — If you finish early</div>
+
+  <div class="step-card">
+    <div class="step-header orange">
+      <div class="step-num">★</div>
+      <h3>Bonus: Try the prompt in ChatGPT or Gemini</h3>
+    </div>
+    <div class="step-body">
+      <p>Run the same transformer explanation prompt in <strong>ChatGPT (gpt-4o)</strong> or <strong>Google Gemini</strong>. How does it compare to Claude?</p>
+      <p style="margin-top:14px;">Which tool did you use?</p>
+      <textarea class="answer-box" rows="2" placeholder="e.g. ChatGPT with gpt-4o"></textarea>
+      <p style="margin-top:14px;">What was the biggest difference in how it responded?</p>
+      <textarea class="answer-box" rows="4" placeholder="Consider: length, analogy quality, accuracy, tone, format..."></textarea>
+      <p style="margin-top:14px;">Would you use it over Claude for any of your capstone tasks? Why or why not?</p>
+      <textarea class="answer-box" rows="4" placeholder="There's no right answer here — be honest about what you observed."></textarea>
+    </div>
+  </div>
+
+  <!-- GROUP DEBRIEF -->
+  <div class="debrief">
+    <h3>Group Debrief</h3>
+    <ol>
+      <li>Which model won for this task — Haiku or Sonnet? Was it the one you predicted?</li>
+      <li>When would you deliberately choose Haiku over Sonnet, even if Sonnet might be "better"?</li>
+      <li>How are you thinking about model selection for your capstone app differently now?</li>
+    </ol>
+  </div>
+
+  
+<div class="section-divider"><h2>Session Check-In</h2></div>
+<div class="checkin-card">
+  <div class="checkin-header">
+    <span class="checkin-icon">📊</span>
+    <div>
+      <div class="checkin-title">How are you feeling?</div>
+      <div class="checkin-sub">Your instructors review these after every session to shape what comes next.</div>
+    </div>
+  </div>
+  <div class="checkin-body">
+    <p style="font-weight:600;margin-bottom:14px;font-size:13px;color:var(--text-muted);text-transform:uppercase;letter-spacing:1px;">Rate your confidence on each concept ★ = low, ★★★★★ = solid</p>
+    <div class="confidence-grid"><div class="confidence-row">
+      <div class="confidence-label">Claude API Setup<span>Installing Anthropic SDK, connecting to Claude</span></div>
+      <div class="star-group"><input type="radio" name="conf_0" id="conf_0_5" value="5"><label for="conf_0_5" title="5">★</label><input type="radio" name="conf_0" id="conf_0_4" value="4"><label for="conf_0_4" title="4">★</label><input type="radio" name="conf_0" id="conf_0_3" value="3"><label for="conf_0_3" title="3">★</label><input type="radio" name="conf_0" id="conf_0_2" value="2"><label for="conf_0_2" title="2">★</label><input type="radio" name="conf_0" id="conf_0_1" value="1"><label for="conf_0_1" title="1">★</label></div>
+    </div><div class="confidence-row">
+      <div class="confidence-label">Transformers & Attention<span>How they work at a conceptual level</span></div>
+      <div class="star-group"><input type="radio" name="conf_1" id="conf_1_5" value="5"><label for="conf_1_5" title="5">★</label><input type="radio" name="conf_1" id="conf_1_4" value="4"><label for="conf_1_4" title="4">★</label><input type="radio" name="conf_1" id="conf_1_3" value="3"><label for="conf_1_3" title="3">★</label><input type="radio" name="conf_1" id="conf_1_2" value="2"><label for="conf_1_2" title="2">★</label><input type="radio" name="conf_1" id="conf_1_1" value="1"><label for="conf_1_1" title="1">★</label></div>
+    </div><div class="confidence-row">
+      <div class="confidence-label">Model Selection<span>Haiku vs Sonnet tradeoffs</span></div>
+      <div class="star-group"><input type="radio" name="conf_2" id="conf_2_5" value="5"><label for="conf_2_5" title="5">★</label><input type="radio" name="conf_2" id="conf_2_4" value="4"><label for="conf_2_4" title="4">★</label><input type="radio" name="conf_2" id="conf_2_3" value="3"><label for="conf_2_3" title="3">★</label><input type="radio" name="conf_2" id="conf_2_2" value="2"><label for="conf_2_2" title="2">★</label><input type="radio" name="conf_2" id="conf_2_1" value="1"><label for="conf_2_1" title="1">★</label></div>
+    </div><div class="confidence-row">
+      <div class="confidence-label">Applying to Capstone<span>Mapping tasks to models for Time-Off Agent</span></div>
+      <div class="star-group"><input type="radio" name="conf_3" id="conf_3_5" value="5"><label for="conf_3_5" title="5">★</label><input type="radio" name="conf_3" id="conf_3_4" value="4"><label for="conf_3_4" title="4">★</label><input type="radio" name="conf_3" id="conf_3_3" value="3"><label for="conf_3_3" title="3">★</label><input type="radio" name="conf_3" id="conf_3_2" value="2"><label for="conf_3_2" title="2">★</label><input type="radio" name="conf_3" id="conf_3_1" value="1"><label for="conf_3_1" title="1">★</label></div>
+    </div></div>
+    <div style="margin-top:20px;">
+      <p style="font-weight:600;margin-bottom:6px;">What clicked for you today?</p>
+      <textarea class="answer-box" rows="3" placeholder="What made sense, surprised you, or finally 'landed' this session?"></textarea>
+    </div>
+    <div style="margin-top:14px;">
+      <p style="font-weight:600;margin-bottom:6px;">What's still confusing or unclear?</p>
+      <textarea class="answer-box" rows="3" placeholder="Be specific — what concept, step, or topic do you want the instructors to revisit?"></textarea>
+    </div>
+  </div>
+</div>
+
+<div class="section-divider"><h2>Go Deeper — Explore These</h2></div>
+<div class="resource-list">
+  <div class="resource-item">
+    <div class="resource-title">🧠 "Attention Is All You Need" (Original Transformer Paper)</div>
+    <a href="https://arxiv.org/abs/1706.03762" target="_blank" class="resource-link">Read →</a>
+  </div>
+  <div class="resource-item">
+    <div class="resource-title">📊 Anthropic's Model Comparison Chart</div>
+    <a href="https://docs.anthropic.com/en/docs/about-claude/models" target="_blank" class="resource-link">Explore →</a>
+  </div>
+  <div class="resource-item">
+    <div class="resource-title">🎥 "The Illustrated Transformer" by Jay Alammar</div>
+    <a href="https://jalammar.github.io/illustrated-transformer/" target="_blank" class="resource-link">Visualize →</a>
+  </div>
+  <div class="resource-item">
+    <div class="resource-title">⚡ LangChain Model Comparison Guide</div>
+    <a href="https://python.langchain.com/docs/concepts/chat_models/" target="_blank" class="resource-link">Compare →</a>
+  </div>
+</div>
+
+<div class="end-banner">End of Session 2 · Next: Agentic Workflows & LangGraph 🤖</div>
+
+</div>
+</body>
+</html>
