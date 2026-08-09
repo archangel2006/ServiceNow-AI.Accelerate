@@ -5,7 +5,7 @@ into canonical ticker symbols.
 
 from app.agents.llm_client import call_structured
 from app.agents.state import AgentState
-from app.core.ticker_resolver import resolve_tickers
+from app.core.ticker_resolver import resolve_ticker, resolve_tickers
 
 
 ENTITY_SCHEMA = {
@@ -25,7 +25,7 @@ ENTITY_SCHEMA = {
 }
 
 
-def extract_entities(message: str) -> list[str]:
+def extract_entities(message: str) -> tuple[list[str], list[str], list[str]]:
 
     result = call_structured(
         system=(
@@ -42,14 +42,19 @@ def extract_entities(message: str) -> list[str]:
     companies = result.get("companies", [])
     tickers, unavailable = resolve_tickers(companies)
 
-    return tickers, unavailable
+    return companies, tickers, unavailable
 
 
 def extract_entities_node(state: AgentState) -> AgentState:
-    tickers, unavailable = extract_entities(state["message"])
-
+    companies, tickers, unavailable = extract_entities(state["message"])
+    
     state["tickers"] = tickers
     state["unavailable_companies"] = unavailable
+
+    state["company_entities"] = [   
+        {"name": company, "ticker": resolve_ticker(company)}
+        for company in companies
+    ]
 
     state["trace_steps"] = state.get("trace_steps", []) + [
         f"Resolved tickers: {', '.join(tickers) if tickers else 'none'}",

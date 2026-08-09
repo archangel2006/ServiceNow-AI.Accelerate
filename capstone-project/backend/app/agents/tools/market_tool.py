@@ -9,9 +9,6 @@ from app.config import settings
 USE_MOCK = True
 MOCK_PATH = Path(settings.documents_path).parents[2] / "mock_data" / "market_data.json"
 
-print("MOCK PATH:", MOCK_PATH)
-print("EXISTS:", MOCK_PATH.exists())
-
 def _load_mock() -> dict:
     return json.loads(MOCK_PATH.read_text())
 

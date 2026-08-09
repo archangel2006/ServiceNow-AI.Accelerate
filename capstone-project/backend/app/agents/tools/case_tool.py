@@ -10,9 +10,6 @@ from app.config import settings
 
 CASES_PATH = Path(settings.documents_path).parents[2] / "mock_data" / "investment_cases.json"
 
-print("CASES PATH:", CASES_PATH)
-print("EXISTS:", CASES_PATH.exists())
-
 def _load_all() -> list[dict]:
     return json.loads(CASES_PATH.read_text())
 

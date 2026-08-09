@@ -1,0 +1,215 @@
+"""
+LangGraph agent pipeline.
+
+Connects the existing application nodes:
+
+- Role Router
+- Intent Classifier
+- Entity Extractor / Ticker Resolver
+- Tool Planner
+- Tool Executor
+- Synthesizer
+"""
+
+from langgraph import graph
+from langgraph.graph import END, START, StateGraph
+
+from app.agents.state import AgentState
+from app.agents.role_router import role_router_node
+from app.agents.intent_classifier import classify_intent
+from app.agents.entity_extractor import extract_entities_node
+from app.agents.planner import build_tool_plan
+from app.agents.executor import execute_tool_plan
+from app.agents.response_synthesizer import synthesize_response
+
+# Create the fallback response for unsupported requests.
+def out_of_scope_node(state: AgentState) -> AgentState:
+    """Create the fallback response for unsupported requests."""
+
+    state["final_output"] = {
+        "type": "text",
+        "data": {
+            "title": None,
+            "body": (
+                "I’m unable to assist with questions outside the "
+                "supported investment research workflows."
+            ),
+            "citations": [],
+        },
+    }
+
+    state["trace_steps"] = state.get("trace_steps", []) + [
+        "Out-of-scope request handled"
+    ]
+
+    return state
+
+
+# Route completely unsupported requests before entity extraction.
+def route_after_intent(state: AgentState) -> str:
+    """Route unsupported requests before continuing the pipeline."""
+
+    intents = state.get("intents", [])
+
+    if intents == ["out_of_scope"]:
+        return "out_of_scope"
+
+    return "supported"
+
+
+# Route requests with no available company coverage.
+def route_after_entities(state: AgentState) -> str:
+    """Handle unavailable companies before planning tool operations."""
+
+    intents = state.get("intents", [])
+    tickers = state.get("tickers", [])
+    unavailable = state.get("unavailable_companies", [])
+
+    company_intents = {
+        "analyze_company",
+        "compare_companies",
+        "metric_lookup",
+        "generate_memo",
+    }
+
+    needs_company_data = any(
+        intent in company_intents
+        for intent in intents
+    )
+
+    if needs_company_data and unavailable:
+        if tickers:
+            return "mixed_company"
+        return "unsupported_company"
+
+    return "supported"
+
+
+
+# Create a user-facing response when requested companies are unavailable.
+def unsupported_company_node(state: AgentState) -> AgentState:
+    """Explain unavailable company coverage and suggest supported alternatives."""
+
+    unavailable = ", ".join(state.get("unavailable_companies", []))
+
+    state["final_output"] = {
+        "type": "text",
+        "data": {
+            "title": None,
+            "body": (
+                f"I don't currently have data for {unavailable}. "
+                "I currently have coverage for NVIDIA, Microsoft, and Apple. "
+                "Would you like to know more about one of those instead?"
+            ),
+            "citations": [],
+        },
+    }
+
+    state["trace_steps"] = state.get("trace_steps", []) + [
+        "Unsupported company request handled"
+    ]
+
+    return state
+
+# Create a response when some requested companies are supported and others are unavailable.
+def mixed_company_node(state: AgentState) -> AgentState:
+    unavailable = ", ".join(state.get("unavailable_companies", []))
+
+    state["final_output"] = {
+        "type": "text",
+        "data": {
+            "title": None,
+            "body": (
+                f"I don't currently have data for {unavailable}, "
+                "so I can't complete this request as asked. "
+                "I currently have coverage for NVIDIA, Microsoft, and Apple. "
+                "Would you like to continue with the available company data?"
+            ),
+            "citations": [],
+        },
+    }
+
+    state["trace_steps"] = state.get("trace_steps", []) + [
+        "Mixed supported and unsupported company request handled"
+    ]
+
+    return state
+
+def response_synthesizer_node(state: AgentState) -> AgentState:
+    """Generate the final user-facing response from tool results."""
+
+    response = synthesize_response(
+        question=state["message"],
+        tool_results=state.get("tool_results", {}),
+    )
+
+    state["final_output"] = {
+        "type": "text",
+        "data": response,
+    }
+
+    state["trace_steps"] = state.get("trace_steps", []) + [
+        "Generated final user-facing response"
+    ]
+
+    return state
+
+
+# Build and compile the LangGraph workflow.
+def build_graph():
+    """Build and compile the LangGraph agent pipeline."""
+
+    graph = StateGraph(AgentState)
+
+    # Register Application nodes
+    graph.add_node("role_router", role_router_node)
+    graph.add_node("intent_classifier", classify_intent)
+    graph.add_node("entity_extractor", extract_entities_node)
+    graph.add_node("planner", build_tool_plan)
+    graph.add_node("executor", execute_tool_plan)
+    graph.add_node("response_synthesizer", response_synthesizer_node)
+
+
+    # Register Fallback node
+    graph.add_node("out_of_scope", out_of_scope_node)
+    graph.add_node("unsupported_company", unsupported_company_node)
+    graph.add_node("mixed_company", mixed_company_node)
+
+    # Main pipeline
+    graph.add_edge(START, "role_router")
+    graph.add_edge("role_router", "intent_classifier")
+
+    # Intent-based routing
+    graph.add_conditional_edges(
+        "intent_classifier",
+        route_after_intent,
+        {
+            "supported": "entity_extractor",
+            "out_of_scope": "out_of_scope",
+        },
+    )
+
+    # Route unavailable-company requests before tool planning.
+    graph.add_conditional_edges(
+        "entity_extractor",
+        route_after_entities,
+        {
+            "supported": "planner",
+            "unsupported_company": "unsupported_company",
+            "mixed_company": "mixed_company",
+        },
+    )
+
+    # Execute the planned operations and finish the analyst workflow.
+    graph.add_edge("planner", "executor")
+    graph.add_edge("executor", "response_synthesizer")
+    graph.add_edge("response_synthesizer", END)
+
+    graph.add_edge("unsupported_company", END)
+    graph.add_edge("out_of_scope", END)
+    graph.add_edge("mixed_company", END)
+
+    return graph.compile()
+
+
+app_graph = build_graph()

@@ -21,19 +21,6 @@ MANAGER_INTENTS = [
 ]
 
 
-INTENT_DESCRIPTIONS = {
-    "analyze_company": "Analyze company performance, risks, strategy, and outlook",
-    "compare_companies": "Compare multiple companies using financial metrics",
-    "metric_lookup": "Retrieve specific financial metrics or ratios",
-    "generate_memo": "Create an investment memo or investment case",
-    "review_pending_memo": "Review an analyst-submitted investment memo",
-    "ask_followup": "Ask questions about an existing memo or analysis",
-    "approve_reject": "Approve or reject an investment decision",
-    "out_of_scope": "Request is unrelated to supported investment research workflows",
-}
-
-
-
 def get_allowed_intents(role: str) -> list[str]:
     if role == "analyst":
         return ANALYST_INTENTS

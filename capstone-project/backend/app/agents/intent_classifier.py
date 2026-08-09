@@ -1,57 +1,100 @@
 """
-Node 2: Classifies the user's request into one of the intents allowed
-for their role.
+Node 2: Classifies all intents present in the user's request.
 
-The LLM chooses the intent, but role_router.py controls which intents
-are available.
+The user's role determines which intents are allowed.
+The LLM may return multiple intents for a single request.
 """
 
 from app.agents.llm_client import call_structured
-from app.agents.role_router import (
-    get_allowed_intents,
-    INTENT_DESCRIPTIONS,
-)
+from app.agents.role_router import get_allowed_intents
 from app.agents.state import AgentState
+
+
+INTENT_DESCRIPTIONS = {
+    "analyze_company":
+        "Analyze company performance, risks, strategy, and outlook",
+    "compare_companies":
+        "Compare multiple companies using financial metrics",
+    "metric_lookup":
+        "Retrieve specific financial metrics or ratios",
+    "generate_memo":
+        "Create an investment memo or investment case",
+    "review_pending_memo":
+        "Review an analyst-submitted investment memo",
+    "ask_followup":
+        "Ask questions about an existing memo or analysis",
+    "approve_reject":
+        "Approve or reject an investment decision",
+    "out_of_scope":
+        "Request is unrelated to supported investment research workflows",
+}
 
 
 def classify_intent(state: AgentState) -> AgentState:
     allowed = get_allowed_intents(state["role"])
 
     intent_help = "\n".join(
-        f"{intent}: {INTENT_DESCRIPTIONS[intent]}"
+        f"- {intent}: {INTENT_DESCRIPTIONS[intent]}"
         for intent in allowed
     )
 
     schema = {
-        "name": "classify_intent",
-        "description": "Classify what the user is trying to accomplish",
+        "name": "classify_intents",
+        "description": "Identify every distinct intent in the request",
         "input_schema": {
             "type": "object",
             "properties": {
-                "intent": {
-                    "type": "string",
-                    "enum": allowed,
+                "intents": {
+                    "type": "array",
+                    "items": {
+                        "type": "string",
+                        "enum": allowed,
+                    },
+                    "description": (
+                        "All intents present in the request, "
+                        "ordered by task order"
+                    ),
                 }
             },
-            "required": ["intent"],
+            "required": ["intents"],
         },
     }
 
     result = call_structured(
-        system=(
-            "You classify investment research requests.\n"
-            f"The user's role is '{state['role']}'.\n"
-            f"Available intents:\n{intent_help}\n"
-            "Choose exactly one."
-        ),
+        system=f"""
+Classify this investment research request.
+
+User role: {state["role"]}
+
+Allowed intents:
+{intent_help}
+
+Rules:
+- Return every distinct intent present.
+- Return each intent at most once.
+- Preserve the order of the user's tasks.
+- Do not invent tasks.
+- If part of the request is outside the supported workflow,
+  include out_of_scope.
+""",
         user_message=state["message"],
         tool_schema=schema,
     )
 
-    state["intent"] = result["intent"]
+    raw_intents = result.get("intents", [])
+
+    intents = []
+    for intent in raw_intents:
+        if intent in allowed and intent not in intents:
+            intents.append(intent)
+
+    state["intents"] = intents
+
+    # Compatibility with the current graph.
+    state["intent"] = intents[0] if intents else None
 
     state["trace_steps"] = state.get("trace_steps", []) + [
-        f"Classified intent: {result['intent']}"
+        f"Classified intents: {', '.join(intents) if intents else 'none'}"
     ]
 
     return state

@@ -1,6 +1,5 @@
 """
-The actual memo-generation prompt. Assembles RAG grounding + live market data +
-ratios + session chat history into the strict schema the frontend MemoCard expects.
+Generates a structured investment memo from RAG grounding + live market data + ratios + session chat history.
 """
 from app.agents.llm_client import call_structured
 

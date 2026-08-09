@@ -35,10 +35,6 @@ def retrieve(
     top_k: int = 4
 ) -> list[dict]:
 
-    print("\nQUERY:", query)
-    print("COMPANY FILTER:", company)
-    print("DOC TYPE FILTER:", doc_type)
-
     store = _get_store()
 
     fetch_k = top_k * 10 if (company or doc_type) else top_k

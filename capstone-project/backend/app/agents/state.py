@@ -17,17 +17,22 @@ class AgentState(TypedDict):
     author: Optional[str]
 
     # Intent + entities
+    intents: list[str]
     intent: Optional[str]
+    company_entities: list[dict]
     tickers: list[str]
     unavailable_companies: list[str]
 
     # Memory
     memory_hit: bool
     memory_answer: Optional[str]
+    memo: Optional[dict]
 
-    # Tool execution
+    # Tool planning + execution
+    tool_plan: list[dict]
     tool_results: dict
 
     # Final response
+    
     final_output: Optional[dict]
     trace_steps: list[str]

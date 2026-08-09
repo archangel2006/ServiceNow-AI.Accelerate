@@ -23,7 +23,7 @@ SUFFICIENCY_SCHEMA = {
 
 
 def generate_investment_memo(ticker: str, company: str, chat_history: list[dict], author: str) -> dict:
-    grounding = search_docs(f"{company} business overview risks strategy outlook", company=ticker, k=6)
+    grounding = search_docs(f"{company} business overview risks strategy outlook", company=ticker, k=3)
     market = fetch_market_data([ticker])[ticker.upper()]
     ratios = calculate_financial_ratios(ticker)
 
