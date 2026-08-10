@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useRef, useEffect } from "react";
+import ReactMarkdown from "react-markdown";
 import { C } from "@/lib/investment-copilot/constants";
 import { Send, CheckCircle2 } from "@/components/investment-copilot/icons";
 import CollapsibleTrace from "@/components/investment-copilot/ui/CollapsibleTrace";
@@ -64,28 +65,10 @@ export default function ChatPanel({
     const ticker = m.output.data?.ticker || "";
     const q = (m.text || "").toLowerCase();
 
-    let followUps = [];
-    if (ticker === "NVDA" || q.includes("nvda") || q.includes("nvidia")) {
-      followUps = [
-        "Compare NVIDIA and AMD",
-        "Summarize NVIDIA's latest earnings call",
-      ];
-    } else if (ticker === "AMD" || q.includes("amd")) {
-      followUps = [
-        "Compare NVIDIA and AMD",
-        "What's AMD's current P/E vs. the sector average?",
-      ];
-    } else if (ticker === "INTC" || q.includes("intc") || q.includes("intel")) {
-      followUps = [
-        "Is the foundry business showing signs of improvement?",
-        "What would change this from a reject to a hold?",
-      ];
-    } else {
-      followUps = [
-        "Should we invest in NVIDIA for the next 5 years?",
-        "Summarize NVIDIA's latest earnings call",
-      ];
-    }
+    const followUps = m.output.data?.suggestedFollowups || [
+      "Should we invest in NVIDIA for the next 5 years?",
+      "Compare NVIDIA and AMD",
+    ];
 
     const memoId = m.output.data?.id || m.id;
     const isSubmitted = submittedMemos.has(memoId);
@@ -243,6 +226,28 @@ export default function ChatPanel({
                   {m.output.type === "text" && (
                     <div>
                       <TextOutput data={m.output.data} />
+                    </div>
+                  )}
+
+                  {/* Render extra joke / response text below the memo card / table */}
+                  {m.output.data?.disclaimerNote && (
+                    <div
+                      className="mt-3 rounded-lg border p-4 shadow-sm"
+                      style={{ borderColor: C.line, background: C.panel }}
+                    >
+                      <ReactMarkdown
+                        className="text-sm leading-relaxed"
+                        components={{
+                          p: ({ node, ...props }) => (
+                            <p className="text-sm leading-relaxed mb-0" style={{ color: C.text }} {...props} />
+                          ),
+                          em: ({ node, ...props }) => (
+                            <em className="italic" style={{ color: C.text }} {...props} />
+                          ),
+                        }}
+                      >
+                        {m.output.data.disclaimerNote.replace(/^⚠️\s*/, "")}
+                      </ReactMarkdown>
                     </div>
                   )}
 

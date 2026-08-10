@@ -1,6 +1,15 @@
 "use client";
 
+import ReactMarkdown from "react-markdown";
 import { C } from "@/lib/investment-copilot/constants";
+
+function formatMarkdownText(text) {
+  if (!text) return "";
+  let formatted = text;
+  // Convert inline bullet list items " - **" into newlines "\n- **"
+  formatted = formatted.replace(/\s+-\s+\*\*/g, "\n- **");
+  return formatted;
+}
 
 export default function ComparisonOutput({ data }) {
   if (!data) return null;
@@ -17,6 +26,7 @@ export default function ComparisonOutput({ data }) {
 
   // Ensure first header is "Metric"
   const colHeaders = headers[0].toLowerCase() === "metric" ? headers.slice(1) : headers;
+  const formattedNote = formatMarkdownText(data.note);
 
   return (
     <div className="rounded-lg border p-4 overflow-x-auto" style={{ borderColor: C.line, background: C.panel }}>
@@ -59,10 +69,23 @@ export default function ComparisonOutput({ data }) {
             })}
         </tbody>
       </table>
-      {data.note && (
-        <p className="text-xs leading-relaxed mt-2" style={{ color: C.muted }}>
-          {data.note}
-        </p>
+      {formattedNote && (
+        <ReactMarkdown
+          className="text-xs leading-relaxed mt-2"
+          components={{
+            p: ({ node, ...props }) => (
+              <p className="text-xs leading-relaxed mb-1" style={{ color: C.muted }} {...props} />
+            ),
+            strong: ({ node, ...props }) => (
+              <strong className="font-semibold" style={{ color: C.text }} {...props} />
+            ),
+            li: ({ node, ...props }) => (
+              <li className="ml-4 list-disc text-xs leading-relaxed mb-1" style={{ color: C.muted }} {...props} />
+            ),
+          }}
+        >
+          {formattedNote}
+        </ReactMarkdown>
       )}
     </div>
   );

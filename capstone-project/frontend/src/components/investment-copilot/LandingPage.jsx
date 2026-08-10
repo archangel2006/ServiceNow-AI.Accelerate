@@ -16,7 +16,7 @@ export default function LandingPage({ onEnter }) {
     <div className="flex-1 flex flex-col items-center justify-center px-6" style={{ background: C.paper }}>
       <div className="max-w-2xl text-center">
         <div className="inline-flex items-center gap-2 text-xs font-mono px-3 py-1 rounded-md border mb-6" style={{ borderColor: C.line, color: C.muted }}>
-          Prototype, sample data only
+          Your Investment Research Asistant
         </div>
         <h1 className="font-serif text-4xl mb-4" style={{ color: C.text }}>Investment Committee Copilot</h1>
         <p className="text-base mb-10" style={{ color: C.muted }}>

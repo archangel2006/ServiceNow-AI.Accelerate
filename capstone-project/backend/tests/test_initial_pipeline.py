@@ -90,7 +90,7 @@ def test_memo_generation():
         print(f"  Citations: {memo['citations']}")
         print("✅ Memo generation passed")
     except Exception as e:
-        print(f"⚠️  Memo generation skipped/failed: {e}")
+        print(f"Memo generation skipped/failed: {e}")
         print("    (Check ANTHROPIC_API_KEY in .env if this is unexpected)")
 
 if __name__ == "__main__":

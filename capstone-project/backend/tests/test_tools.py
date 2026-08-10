@@ -140,7 +140,7 @@ def test_memo():
     except Exception as e:
 
         print(
-            f"⚠️ Memo skipped: {e}"
+            f" Memo skipped: {e}"
         )
 
 

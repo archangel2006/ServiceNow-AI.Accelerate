@@ -174,33 +174,51 @@ const RECENT_THREADS = [
    by only the extra tool(s) the answer actually needs. */
 const MEMO_FOLLOWUPS = {
   NVDA: [
-    { q: "How would a decline in AI infrastructure spending affect this thesis?", inMemory: false,
+    {
+      q: "How would a decline in AI infrastructure spending affect this thesis?", inMemory: false,
       extraSteps: ["Recalculating sensitivity: capex slowdown scenario"],
-      a: "A meaningful pullback in AI infrastructure capex would slow data center revenue growth and compress the current multiple, but would not change the multi-year thesis given NVIDIA's software moat and backlog visibility. Recommend revisiting position sizing rather than the thesis itself." },
-    { q: "What is the customer concentration risk here?", inMemory: true,
-      a: "The top four hyperscale customers account for a large share of data center revenue. A pull back from any single customer would be noticeable, though order backlogs across the group currently provide some cushion." },
-    { q: "How does this compare with AMD on margins?", inMemory: true,
-      a: "NVIDIA's gross margin near 75% is well above AMD's 53.6%, reflecting NVIDIA's pricing power in high end accelerators and a more mature software stack around CUDA." },
+      a: "A meaningful pullback in AI infrastructure capex would slow data center revenue growth and compress the current multiple, but would not change the multi-year thesis given NVIDIA's software moat and backlog visibility. Recommend revisiting position sizing rather than the thesis itself."
+    },
+    {
+      q: "What is the customer concentration risk here?", inMemory: true,
+      a: "The top four hyperscale customers account for a large share of data center revenue. A pull back from any single customer would be noticeable, though order backlogs across the group currently provide some cushion."
+    },
+    {
+      q: "How does this compare with AMD on margins?", inMemory: true,
+      a: "NVIDIA's gross margin near 75% is well above AMD's 53.6%, reflecting NVIDIA's pricing power in high end accelerators and a more mature software stack around CUDA."
+    },
   ],
   AMD: [
-    { q: "How competitive is AMD's MI300 line against NVIDIA's current generation?", inMemory: false,
+    {
+      q: "How competitive is AMD's MI300 line against NVIDIA's current generation?", inMemory: false,
       extraSteps: ["Retrieving MI300 vs. Blackwell benchmark data (RAG)"],
-      a: "MI300 series accelerators are gaining design wins in select workloads, but NVIDIA still leads on software ecosystem maturity and total available performance per rack." },
-    { q: "What would need to be true for this to become a buy?", inMemory: true,
-      a: "A buy case would need clearer evidence of data center GPU attach rate growth and gross margin expansion toward the mid 60s, alongside continued server CPU share gains." },
-    { q: "How does AMD's valuation compare with the sector?", inMemory: false,
+      a: "MI300 series accelerators are gaining design wins in select workloads, but NVIDIA still leads on software ecosystem maturity and total available performance per rack."
+    },
+    {
+      q: "What would need to be true for this to become a buy?", inMemory: true,
+      a: "A buy case would need clearer evidence of data center GPU attach rate growth and gross margin expansion toward the mid 60s, alongside continued server CPU share gains."
+    },
+    {
+      q: "How does AMD's valuation compare with the sector?", inMemory: false,
       extraSteps: ["Fetching live sector P/E average"],
-      a: "AMD trades at 112.4x trailing earnings versus a semiconductor sector average near 41.8x, pricing in AI accelerator share gains that have not yet fully shown up in reported revenue." },
+      a: "AMD trades at 112.4x trailing earnings versus a semiconductor sector average near 41.8x, pricing in AI accelerator share gains that have not yet fully shown up in reported revenue."
+    },
   ],
   INTC: [
-    { q: "Is the foundry business showing signs of improvement?", inMemory: false,
+    {
+      q: "Is the foundry business showing signs of improvement?", inMemory: false,
       extraSteps: ['search_docs("Intel foundry quarterly revenue trend")'],
-      a: "Foundry revenue is still running below internal targets and the segment remains loss making. External customer commitments disclosed so far are limited relative to the capital being deployed." },
-    { q: "What would change this from a reject to a hold?", inMemory: true,
-      a: "Visible external foundry customer wins at scale, alongside a credible path to segment profitability, would be the clearest signal to revisit this position." },
-    { q: "How does Intel's foundry margin compare with TSMC?", inMemory: false,
+      a: "Foundry revenue is still running below internal targets and the segment remains loss making. External customer commitments disclosed so far are limited relative to the capital being deployed."
+    },
+    {
+      q: "What would change this from a reject to a hold?", inMemory: true,
+      a: "Visible external foundry customer wins at scale, alongside a credible path to segment profitability, would be the clearest signal to revisit this position."
+    },
+    {
+      q: "How does Intel's foundry margin compare with TSMC?", inMemory: false,
       extraSteps: ['search_docs("TSMC foundry gross margin FY2026")'],
-      a: "Intel's foundry margins remain well below TSMC's, reflecting TSMC's scale advantages and more mature process yields." },
+      a: "Intel's foundry margins remain well below TSMC's, reflecting TSMC's scale advantages and more mature process yields."
+    },
   ],
 };
 
@@ -381,15 +399,15 @@ function askManagerFollowUp(setFn, item) {
   const steps = item.inMemory
     ? [...base, "Found in memo context — answering directly, no tools re-invoked"]
     : [
-        ...base,
-        "Not covered in memo context",
-        ...(item.extraSteps && item.extraSteps.length ? item.extraSteps : [
-          `search_docs("${(item.q || item.label || '').replace(/\"/g, '\\"')}")`,
-          "fetch_live_market_data()",
-          "run_sensitivity_and_recalc()",
-        ]),
-        "Synthesizing answer",
-      ];
+      ...base,
+      "Not covered in memo context",
+      ...(item.extraSteps && item.extraSteps.length ? item.extraSteps : [
+        `search_docs("${(item.q || item.label || '').replace(/\"/g, '\\"')}")`,
+        "fetch_live_market_data()",
+        "run_sensitivity_and_recalc()",
+      ]),
+      "Synthesizing answer",
+    ];
 
   const userMsg = { id: Date.now() + Math.random(), role: "user", text: item.q || item.label };
   const agentMsg = {
@@ -1242,7 +1260,7 @@ function LandingPage({ onEnter }) {
     <div className="flex-1 flex flex-col items-center justify-center px-6" style={{ background: C.paper }}>
       <div className="max-w-2xl text-center">
         <div className="inline-flex items-center gap-2 text-xs font-mono px-3 py-1 rounded-md border mb-6" style={{ borderColor: C.line, color: C.muted }}>
-          Prototype, sample data only
+          Your Investment Research Assistant
         </div>
         <h1 className="font-serif text-4xl mb-4" style={{ color: C.text }}>Investment Committee Copilot</h1>
         <p className="text-base mb-10" style={{ color: C.muted }}>

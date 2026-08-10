@@ -9,6 +9,28 @@ import {
 import ConfidencePill from "@/components/investment-copilot/ui/ConfidencePill";
 import StatusBadge from "@/components/investment-copilot/ui/StatusBadge";
 
+function DownloadIcon({ size = 16, className, style }) {
+  return (
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      width={size}
+      height={size}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      className={className}
+      style={style}
+    >
+      <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+      <polyline points="7 10 12 15 17 10" />
+      <line x1="12" x2="12" y1="15" y2="3" />
+    </svg>
+  );
+}
+
 /* ------------------------------------------------------------------ */
 /*  MEMO CARD                                                           */
 /* ------------------------------------------------------------------ */
@@ -21,6 +43,295 @@ export default function MemoCard({ memo, mode, onSubmit }) {
     { key: "risks", label: "Risks", icon: ShieldAlert },
     { key: "citations", label: "Citations", icon: MessageSquare },
   ];
+
+  const sanitizeMemoSummary = (text) => {
+    if (!text) return { body: "", note: "" };
+
+    const bodyParagraphs = [];
+    const noteParagraphs = [];
+
+    // Split text by paragraph blocks
+    const paragraphs = text.split(/\n\s*\n/);
+
+    for (const p of paragraphs) {
+      const trimmed = p.trim();
+      if (!trimmed) continue;
+
+      // Check if paragraph is an out-of-scope warning, joke disclaimer, or meta note
+      const isDisclaimer =
+        trimmed.startsWith("---") ||
+        trimmed.startsWith("⚠️") ||
+        /outside (my|supported) (coverage universe|investment research)/i.test(trimmed) ||
+        /joke/i.test(trimmed) ||
+        /different analyst/i.test(trimmed) ||
+        /keeping the memo professional/i.test(trimmed);
+
+      if (isDisclaimer) {
+        noteParagraphs.push(trimmed.replace(/^---\s*/, ""));
+      } else {
+        bodyParagraphs.push(trimmed);
+      }
+    }
+
+    return {
+      body: bodyParagraphs.join("\n\n").trim(),
+      note: noteParagraphs.join("\n\n").trim(),
+    };
+  };
+
+  const { body: cleanSummary, note: disclaimerNote } = sanitizeMemoSummary(memo.summary);
+
+  const formatMarkdownToHtml = (text) => {
+    if (!text) return "";
+    let html = text;
+    // Replace double asterisks with strong bold tags
+    html = html.replace(/\*\*(.*?)\*\*/g, "<strong>$1</strong>");
+    // Replace markdown lists with list items
+    html = html.replace(/^\s*-\s+(.*?)$/gm, "<li>$1</li>");
+    // Wrap lists nicely in ul containers
+    html = html.replace(/(<li>.*?<\/li>)/gs, "<ul>$1</ul>");
+    // Remove duplicate consecutive ul markers
+    html = html.replace(/<\/ul>\s*<ul>/g, "");
+    // Separate blocks into clean HTML paragraphs
+    html = html.split("\n\n").map(p => {
+      const trimmed = p.trim();
+      if (trimmed.startsWith("<ul") || trimmed.startsWith("<li") || trimmed.startsWith("<h")) {
+        return p;
+      }
+      return `<p>${p}</p>`;
+    }).join("");
+    return html;
+  };
+
+  const handleDownloadPDF = () => {
+    const printWindow = window.open("", "_blank");
+    if (!printWindow) return;
+
+    const formattedSummary = formatMarkdownToHtml(cleanSummary);
+
+    const html = `
+      <html>
+        <head>
+          <title>Investment Memo - ${memo.company} (${memo.ticker})</title>
+          <style>
+            body {
+              font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+              color: #1D2739;
+              line-height: 1.6;
+              padding: 40px;
+              background: #FFFFFF;
+            }
+            .header {
+              border-bottom: 2px solid #E3E0D4;
+              padding-bottom: 20px;
+              margin-bottom: 25px;
+              display: flex;
+              justify-content: space-between;
+              align-items: flex-start;
+            }
+            .company-title {
+              font-size: 24px;
+              font-weight: 700;
+              margin: 0 0 5px 0;
+              color: #14213B;
+            }
+            .ticker {
+              font-family: monospace;
+              font-size: 14px;
+              color: #94A0B2;
+              margin-left: 8px;
+            }
+            .meta-row {
+              margin-top: 10px;
+              font-size: 14px;
+              color: #5E6A80;
+            }
+            .confidence {
+              border: 1px solid #22794F;
+              color: #22794F;
+              padding: 2px 6px;
+              border-radius: 4px;
+              font-size: 12px;
+              font-family: monospace;
+              margin-left: 10px;
+              font-weight: bold;
+            }
+            .section {
+              margin-bottom: 35px;
+            }
+            .section-title {
+              font-size: 14px;
+              font-weight: 600;
+              color: #0F7A6E;
+              border-bottom: 1px solid #EDEAE0;
+              padding-bottom: 5px;
+              margin-bottom: 15px;
+              text-transform: uppercase;
+              letter-spacing: 0.5px;
+            }
+            .summary-text {
+              font-size: 14px;
+            }
+            .summary-text p {
+              margin-bottom: 15px;
+            }
+            .summary-text ul {
+              margin-bottom: 15px;
+              padding-left: 20px;
+            }
+            .summary-text li {
+              margin-bottom: 8px;
+            }
+            .grid {
+              display: grid;
+              grid-template-columns: repeat(2, 1fr);
+              gap: 15px;
+            }
+            .financial-card {
+              border: 1px solid #EDEAE0;
+              padding: 10px 15px;
+              border-radius: 6px;
+            }
+            .financial-label {
+              font-size: 12px;
+              color: #94A0B2;
+            }
+            .financial-value {
+              font-size: 16px;
+              font-weight: 600;
+              font-family: monospace;
+              margin-top: 4px;
+            }
+            table {
+              width: 100%;
+              border-collapse: collapse;
+              font-size: 14px;
+            }
+            th {
+              text-align: left;
+              font-weight: 500;
+              color: #94A0B2;
+              padding: 8px;
+              border-bottom: 1px solid #E3E0D4;
+            }
+            td {
+              padding: 10px 8px;
+              border-bottom: 1px solid #EDEAE0;
+            }
+            .risk-list {
+              padding-left: 20px;
+              margin: 0;
+            }
+            .risk-item {
+              font-size: 14px;
+              margin-bottom: 8px;
+            }
+            .citation-tag {
+              display: inline-block;
+              font-family: monospace;
+              font-size: 12px;
+              padding: 4px 8px;
+              background: #F3F1E9;
+              border-radius: 4px;
+              margin-right: 8px;
+              margin-bottom: 8px;
+              color: #5E6A80;
+              border: 1px solid #E3E0D4;
+            }
+            @media print {
+              body { padding: 0; }
+              button { display: none; }
+            }
+          </style>
+        </head>
+        <body>
+          <div class="header">
+            <div>
+              <h1 class="company-title">${memo.company}<span class="ticker">${memo.ticker}</span></h1>
+              <div class="meta-row">
+                <strong>Thesis:</strong> ${memo.thesis}
+                <span class="confidence">${memo.confidence}% Confidence</span>
+              </div>
+            </div>
+            <div style="text-align: right; font-size: 13px; color: #94A0B2;">
+              <div>Status: <strong>${memo.status}</strong></div>
+              <div>Author: ${memo.author || "Priya Shah"}</div>
+              <div>Date: ${new Date().toLocaleDateString()}</div>
+            </div>
+          </div>
+
+          <div class="section">
+            <div class="section-title">Executive Summary</div>
+            <div class="summary-text">${formattedSummary}</div>
+          </div>
+
+          <div class="section">
+            <div class="section-title">Key Financials</div>
+            <div class="grid">
+              ${memo.financials.map(f => `
+                <div class="financial-card">
+                  <div class="financial-label">${f.label}</div>
+                  <div class="financial-value">${f.value}</div>
+                </div>
+              `).join("")}
+            </div>
+          </div>
+
+          <div class="section">
+            <div class="section-title">Peer Comparison</div>
+            <table>
+              <thead>
+                <tr>
+                  <th>Metric</th>
+                  <th>NVDA</th>
+                  <th>AMD</th>
+                  <th>INTC</th>
+                </tr>
+              </thead>
+              <tbody style="font-family: monospace;">
+                ${memo.comparison.map(r => `
+                  <tr>
+                    <td style="font-family: sans-serif; color: #5E6A80;">${r.metric}</td>
+                    <td>${r.nvda}</td>
+                    <td>${r.amd}</td>
+                    <td>${r.intc}</td>
+                  </tr>
+                `).join("")}
+              </tbody>
+            </table>
+          </div>
+
+          <div class="section">
+            <div class="section-title">Risk Assessment</div>
+            <ul class="risk-list">
+              ${memo.risks.map(r => `
+                <li class="risk-item">${r}</li>
+              `).join("")}
+            </ul>
+          </div>
+
+          <div class="section">
+            <div class="section-title">Supporting Citations</div>
+            <div>
+              ${memo.citations.map(c => `
+                <span class="citation-tag">${c}</span>
+              `).join("")}
+            </div>
+          </div>
+
+          <script>
+            window.onload = function() {
+              window.print();
+              setTimeout(function() { window.close(); }, 500);
+            };
+          </script>
+        </body>
+      </html>
+    `;
+
+    printWindow.document.write(html);
+    printWindow.document.close();
+  };
 
   return (
     <div className="rounded-lg border overflow-hidden" style={{ borderColor: C.line, background: C.panel }}>
@@ -35,9 +346,27 @@ export default function MemoCard({ memo, mode, onSubmit }) {
             <ConfidencePill value={memo.confidence} />
           </div>
         </div>
-        <div className="text-right">
-          <StatusBadge status={memo.status} decision={memo.decision} />
-          <div className="text-xs mt-1" style={{ color: C.faint }}>{memo.author}</div>
+        <div className="flex items-start gap-3">
+          <button
+            onClick={handleDownloadPDF}
+            title="Download PDF"
+            className="p-1.5 rounded-md border transition-all duration-150 flex items-center justify-center cursor-pointer"
+            style={{ borderColor: C.success, background: C.successDim, color: C.success }}
+            onMouseEnter={(e) => {
+              e.currentTarget.style.background = C.success;
+              e.currentTarget.style.color = "#FAF9F5";
+            }}
+            onMouseLeave={(e) => {
+              e.currentTarget.style.background = C.successDim;
+              e.currentTarget.style.color = C.success;
+            }}
+          >
+            <DownloadIcon size={14} />
+          </button>
+          <div className="text-right">
+            <StatusBadge status={memo.status} decision={memo.decision} />
+            <div className="text-xs mt-1" style={{ color: C.faint }}>{memo.author}</div>
+          </div>
         </div>
       </div>
 
@@ -52,7 +381,7 @@ export default function MemoCard({ memo, mode, onSubmit }) {
       </div>
 
       <div className="p-5">
-        {tab === "summary" && memo.summary ? (
+        {tab === "summary" && cleanSummary ? (
           <ReactMarkdown
             className="text-sm leading-relaxed"
             components={{
@@ -85,7 +414,7 @@ export default function MemoCard({ memo, mode, onSubmit }) {
               ),
             }}
           >
-            {memo.summary}
+            {cleanSummary}
           </ReactMarkdown>
         ) : null}
         {tab === "financials" && (
@@ -138,22 +467,6 @@ export default function MemoCard({ memo, mode, onSubmit }) {
           </div>
         )}
       </div>
-
-      {mode === "analyst" && memo.status === "Pending Review" && !memo.submitted && (
-        <div className="px-5 pb-4 flex justify-end">
-          <button onClick={() => onSubmit(memo.id)} className="px-3 py-1.5 rounded-md text-xs font-medium border transition-colors hover:opacity-90"
-            style={{ background: C.successDim, borderColor: C.success, color: C.success }}>
-            Submit for manager review
-          </button>
-        </div>
-      )}
-      {mode === "analyst" && memo.submitted && (
-        <div className="px-5 pb-4 flex justify-end">
-          <div className="px-3 py-1.5 rounded-md text-xs font-medium text-center border" style={{ background: C.successDim, color: C.success, borderColor: C.success }}>
-            Submitted for manager review
-          </div>
-        </div>
-      )}
     </div>
   );
 }

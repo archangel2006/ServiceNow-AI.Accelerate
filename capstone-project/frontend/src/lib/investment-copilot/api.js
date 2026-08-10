@@ -223,6 +223,8 @@ export function parseBackendResponse(backendRes, userQuery) {
       { metric: "Market Cap", nvda: "$3.47T", amd: "$226B", intc: "$98B", msft: "$3.12T", aapl: "$3.35T", tsm: "$980B" },
     ];
 
+    const suggestedFollowups = generateContextualFollowUps(intent, ticker, userQuery);
+
     return {
       type: "comparison",
       data: {
@@ -230,6 +232,7 @@ export function parseBackendResponse(backendRes, userQuery) {
         headers: headers,
         rows: defaultRows,
         note: cleanAnswerText(answer) || "Comparison metrics derived from latest reported financial results and live market data.",
+        suggestedFollowups: suggestedFollowups,
       },
     };
   }
@@ -238,6 +241,7 @@ export function parseBackendResponse(backendRes, userQuery) {
   const isMetricQuery = intent === "metric_lookup" || (q.includes("ratio") && !q.includes("analyze")) || q.includes("p/e") || q.includes("margin");
   if (isMetricQuery && ticker) {
     const compName = COMPANY_NAMES[ticker] || ticker;
+    const suggestedFollowups = generateContextualFollowUps(intent, ticker, userQuery);
     return {
       type: "metric",
       data: {
@@ -246,6 +250,7 @@ export function parseBackendResponse(backendRes, userQuery) {
         sub: "Sector average (semis): 41.8x",
         tone: ticker === "AMD" ? "amber" : "teal",
         note: cleanAnswerText(answer) || `${compName} valuation and profitability ratios derived from live market feeds.`,
+        suggestedFollowups: suggestedFollowups,
       },
     };
   }
@@ -267,6 +272,8 @@ export function parseBackendResponse(backendRes, userQuery) {
     }
 
     const summaryText = parsedObj?.summary || cleanAnswerText(answer);
+    const { body: cleanMemoSummary, note: disclaimerNote } = sanitizeMemoSummary(summaryText);
+    const suggestedFollowups = generateContextualFollowUps(intent, ticker, userQuery);
 
     return {
       type: "memo",
@@ -279,7 +286,8 @@ export function parseBackendResponse(backendRes, userQuery) {
         author: "Priya Shah",
         status: "Pending Review",
         question: userQuery,
-        summary: summaryText,
+        summary: cleanMemoSummary,
+        disclaimerNote: disclaimerNote,
         financials: [
           { label: "Price", value: ticker === "NVDA" ? "$141.22" : ticker === "AMD" ? "$168.90" : ticker === "INTC" ? "$22.47" : "$189.60" },
           { label: "Market Cap", value: ticker === "NVDA" ? "$3.47T" : ticker === "AMD" ? "$226B" : ticker === "INTC" ? "$98B" : "$980B" },
@@ -305,19 +313,61 @@ export function parseBackendResponse(backendRes, userQuery) {
           `Q1 FY2027 Earnings Call Transcript`,
           `Investor Relations Financial Statements`,
         ],
+        suggestedFollowups: suggestedFollowups,
       },
     };
   }
 
   // 4. DEFAULT TEXT OUTPUT WITH CITATIONS
+  const suggestedFollowups = generateContextualFollowUps(intent, ticker, userQuery);
   return {
     type: "text",
     data: {
       title: null,
       body: cleanAnswerText(answer),
       citations: citations,
+      suggestedFollowups: suggestedFollowups,
     },
   };
+}
+
+export function generateContextualFollowUps(intent, ticker, userQuery) {
+  const q = (userQuery || "").toLowerCase();
+  const followUps = [];
+
+  if (intent === "company_deep_dive" || q.includes("analyze") || q.includes("invest") || q.includes("doing")) {
+    if (ticker === "NVDA") {
+      followUps.push("Compare NVIDIA and AMD");
+      followUps.push("Summarize NVIDIA's latest earnings call");
+      followUps.push("How would a decline in AI infrastructure capex affect NVIDIA?");
+    } else if (ticker === "AMD") {
+      followUps.push("Compare NVIDIA and AMD");
+      followUps.push("What's AMD's current P/E vs. the sector average?");
+      followUps.push("How competitive is AMD's MI300 line against NVIDIA?");
+    } else if (ticker === "INTC") {
+      followUps.push("Is the Intel foundry business showing signs of improvement?");
+      followUps.push("What would change Intel from a reject to a hold?");
+      followUps.push("How does Intel's foundry margin compare with TSMC?");
+    } else if (ticker === "MSFT" || ticker === "AAPL") {
+      followUps.push(`Analyze ${ticker === "MSFT" ? "Microsoft" : "Apple"}, then compare it with NVIDIA`);
+      followUps.push(`What are ${ticker === "MSFT" ? "Microsoft" : "Apple"}'s financial ratios?`);
+    } else {
+      followUps.push(`Compare ${ticker || "target company"} with sector peers`);
+      followUps.push(`What are ${ticker || "company"}'s key financial ratios?`);
+    }
+  } else if (intent === "compare_companies" || q.includes("compare") || q.includes(" vs")) {
+    followUps.push("Should we invest in NVIDIA for the next 5 years?");
+    followUps.push("What's AMD's current P/E vs. the sector average?");
+    followUps.push("Summarize NVIDIA's latest earnings call");
+  } else if (intent === "metric_lookup" || q.includes("ratio") || q.includes("p/e")) {
+    followUps.push(`Compare ${ticker || "NVIDIA"} and AMD`);
+    followUps.push(`Should we invest in ${ticker || "NVIDIA"} for the next 5 years?`);
+  } else {
+    followUps.push("Should we invest in NVIDIA for the next 5 years?");
+    followUps.push("Compare NVIDIA and AMD");
+  }
+
+  return followUps.slice(0, 3);
 }
 
 // Utility to clean raw backend python dict strings if present
@@ -338,4 +388,37 @@ function cleanAnswerText(raw) {
   }
 
   return raw;
+}
+
+export function sanitizeMemoSummary(text) {
+  if (!text) return { body: "", note: "" };
+
+  const bodyParagraphs = [];
+  const noteParagraphs = [];
+
+  const paragraphs = text.split(/\n\s*\n/);
+
+  for (const p of paragraphs) {
+    const trimmed = p.trim();
+    if (!trimmed) continue;
+
+    const isDisclaimer =
+      trimmed.startsWith("---") ||
+      trimmed.startsWith("⚠️") ||
+      /outside (my|supported) (coverage universe|investment research)/i.test(trimmed) ||
+      /joke/i.test(trimmed) ||
+      /different analyst/i.test(trimmed) ||
+      /keeping the memo professional/i.test(trimmed);
+
+    if (isDisclaimer) {
+      noteParagraphs.push(trimmed.replace(/^---\s*/, ""));
+    } else {
+      bodyParagraphs.push(trimmed);
+    }
+  }
+
+  return {
+    body: bodyParagraphs.join("\n\n").trim(),
+    note: noteParagraphs.join("\n\n").trim(),
+  };
 }
