@@ -33,7 +33,7 @@ def chat_research(payload: ChatRequest):
             trace.append(step)
 
     return ChatResponse(
-        trace=result.get("trace", []),
+        trace=trace,
         answer=final_data.get("body", ""),
         citations=final_data.get("citations", []),
         memo_id=result.get("case_id"),

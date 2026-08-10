@@ -112,48 +112,73 @@ export function generateLiveSteps(userQuery) {
 }
 
 /**
- * Format raw backend trace into concise, clean completed steps for the summary status indicator.
- * Filters out raw implementation details like internal IDs, raw tools args, LangGraph state, etc.
+ * Format the real backend trace into clean human-readable steps.
+ * Reads whatever the backend actually executed — no hardcoding or query keyword inference.
+ * Each item in rawTrace has: { tool: string, input: {}, output: {} }
  */
 export function formatCompletedTrace(rawTrace) {
   if (!rawTrace || !Array.isArray(rawTrace) || rawTrace.length === 0) {
     return [];
   }
 
+  // Map backend tool names → clean display labels
+  const TOOL_LABELS = {
+    classify_intent:           "Classifying intent",
+    extract_entities:          "Extracting company / ticker",
+    entity_extractor:          "Extracting company / ticker",
+    build_tool_plan:           "Planning research steps",
+    planner:                   "Planning research steps",
+    fetch_market_data:         "Fetching live market data",
+    calculate_financial_ratios:"Calculating valuation and profitability ratios",
+    search_docs:               "Retrieving 10-K, 10-Q and earnings transcripts (RAG)",
+    compare_companies:         "Comparing sector peers",
+    synthesize_memo:           "Drafting investment memo",
+    generate_investment_memo:  "Drafting investment memo",
+    generate_memo:             "Drafting investment memo",
+    synthesize_response:       "Synthesizing research response",
+    response_synthesizer:      "Synthesizing research response",
+    // pipeline = string trace_steps the backend appended as text
+    pipeline:                  null,
+  };
+
   const steps = [];
   const seen = new Set();
 
   for (const item of rawTrace) {
     const tool = item.tool || "";
-    if (tool === "classify_intent" && !seen.has("intent")) {
-      steps.push("Intent classified");
-      seen.add("intent");
-    } else if ((tool === "extract_tickers" || tool === "entity_extraction") && !seen.has("ticker")) {
-      steps.push("Target company identified");
-      seen.add("ticker");
-    } else if (tool === "fetch_market_data" && !seen.has("market")) {
-      steps.push("Live market data fetched");
-      seen.add("market");
-    } else if (tool === "calculate_financial_ratios" && !seen.has("ratios")) {
-      steps.push("Financial ratios calculated");
-      seen.add("ratios");
-    } else if (tool === "compare_companies" && !seen.has("compare")) {
-      steps.push("Peer comparison executed");
-      seen.add("compare");
-    } else if (tool === "search_docs" && !seen.has("docs")) {
-      steps.push("Research documents searched");
-      seen.add("docs");
-    } else if ((tool === "synthesize_memo" || tool === "generate_memo") && !seen.has("memo")) {
-      steps.push("Investment memo synthesized");
-      seen.add("memo");
-    } else if (tool === "check_memo" && !seen.has("check")) {
-      steps.push("Memo context checked");
-      seen.add("check");
-    }
-  }
 
-  if (steps.length === 0) {
-    steps.push("Research processed");
+    // pipeline entries are raw string messages from the backend
+    if (tool === "pipeline") {
+      const msg = item.output?.message;
+      if (msg && !seen.has(msg)) {
+        steps.push(msg);
+        seen.add(msg);
+      }
+      continue;
+    }
+
+    // For known tools, use the label; for unknown tools, humanize the key
+    const label =
+      tool in TOOL_LABELS
+        ? TOOL_LABELS[tool]
+        : tool.replace(/_/g, " ");
+
+    // Enrich intent label with the actual intent value returned by the backend
+    let displayLabel = label;
+    if (tool === "classify_intent") {
+      const intentVal =
+        typeof item.output === "string"
+          ? item.output
+          : item.output?.intent || item.output?.message || "";
+      if (intentVal) {
+        displayLabel = `Classifying intent: ${intentVal.replace(/_/g, " ")}`;
+      }
+    }
+
+    if (displayLabel && !seen.has(displayLabel)) {
+      steps.push(displayLabel);
+      seen.add(displayLabel);
+    }
   }
 
   return steps;
@@ -335,36 +360,35 @@ export function generateContextualFollowUps(intent, ticker, userQuery) {
   const q = (userQuery || "").toLowerCase();
   const followUps = [];
 
-  if (intent === "company_deep_dive" || q.includes("analyze") || q.includes("invest") || q.includes("doing")) {
-    if (ticker === "NVDA") {
-      followUps.push("Compare NVIDIA and AMD");
-      followUps.push("Summarize NVIDIA's latest earnings call");
-      followUps.push("How would a decline in AI infrastructure capex affect NVIDIA?");
-    } else if (ticker === "AMD") {
-      followUps.push("Compare NVIDIA and AMD");
-      followUps.push("What's AMD's current P/E vs. the sector average?");
-      followUps.push("How competitive is AMD's MI300 line against NVIDIA?");
-    } else if (ticker === "INTC") {
-      followUps.push("Is the Intel foundry business showing signs of improvement?");
-      followUps.push("What would change Intel from a reject to a hold?");
-      followUps.push("How does Intel's foundry margin compare with TSMC?");
-    } else if (ticker === "MSFT" || ticker === "AAPL") {
-      followUps.push(`Analyze ${ticker === "MSFT" ? "Microsoft" : "Apple"}, then compare it with NVIDIA`);
-      followUps.push(`What are ${ticker === "MSFT" ? "Microsoft" : "Apple"}'s financial ratios?`);
-    } else {
-      followUps.push(`Compare ${ticker || "target company"} with sector peers`);
-      followUps.push(`What are ${ticker || "company"}'s key financial ratios?`);
-    }
-  } else if (intent === "compare_companies" || q.includes("compare") || q.includes(" vs")) {
+  // Detect target ticker from parameter or query text
+  let targetTicker = ticker;
+  if (!targetTicker) {
+    if (q.includes("apple") || q.includes("aapl")) targetTicker = "AAPL";
+    else if (q.includes("microsoft") || q.includes("msft")) targetTicker = "MSFT";
+    else if (q.includes("nvidia") || q.includes("nvda")) targetTicker = "NVDA";
+  }
+
+  if (targetTicker === "AAPL") {
+    followUps.push("Summarize Apple's latest earnings call");
+    followUps.push("What are Apple's main growth drivers and key risk factors?");
+    followUps.push("Compare Apple and Microsoft");
+  } else if (targetTicker === "MSFT") {
+    followUps.push("Summarize Microsoft's latest earnings call");
+    followUps.push("How is Azure AI revenue growing for Microsoft?");
+    followUps.push("Compare Microsoft and NVIDIA");
+  } else if (targetTicker === "NVDA") {
     followUps.push("Should we invest in NVIDIA for the next 5 years?");
-    followUps.push("What's AMD's current P/E vs. the sector average?");
     followUps.push("Summarize NVIDIA's latest earnings call");
-  } else if (intent === "metric_lookup" || q.includes("ratio") || q.includes("p/e")) {
-    followUps.push(`Compare ${ticker || "NVIDIA"} and AMD`);
-    followUps.push(`Should we invest in ${ticker || "NVIDIA"} for the next 5 years?`);
-  } else {
+    followUps.push("Compare NVIDIA and Microsoft");
+  } else if (q.includes("compare") || q.includes(" vs") || intent === "compare_companies") {
+    followUps.push("Compare NVIDIA, Apple, and Microsoft");
     followUps.push("Should we invest in NVIDIA for the next 5 years?");
-    followUps.push("Compare NVIDIA and AMD");
+    followUps.push("Summarize Apple's latest earnings call");
+  } else {
+    // Default fallback strictly within NVDA, AAPL, and MSFT scope
+    followUps.push("Should we invest in NVIDIA for the next 5 years?");
+    followUps.push("Summarize Apple's latest earnings call");
+    followUps.push("Compare Microsoft and NVIDIA");
   }
 
   return followUps.slice(0, 3);

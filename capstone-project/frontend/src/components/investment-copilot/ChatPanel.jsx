@@ -13,11 +13,11 @@ import Toast from "@/components/investment-copilot/ui/Toast";
 
 const SUGGESTED_QUESTIONS = [
   "Should we invest in NVIDIA for the next 5 years?",
-  "Compare NVIDIA and AMD",
-  "What's AMD's current P/E vs. the sector average?",
-  "Summarize NVIDIA's latest earnings call",
-  "Analyze NVIDIA, then compare it with Microsoft and Apple",
-  "What are NVIDIA's financial ratios?",
+  "Analyze Apple and summarize its key investment thesis",
+  "Summarize Microsoft's latest earnings call",
+  "Compare NVIDIA, Apple, and Microsoft",
+  "What is Apple's current valuation and financial ratios?",
+  "How is Microsoft's Azure AI revenue growing?",
 ];
 
 /* ------------------------------------------------------------------ */
@@ -99,7 +99,7 @@ export default function ChatPanel({
           ))}
 
           {/* Submit button rendered inline next to follow-up chips */}
-          {(m.output.type === "memo" || m.output.type === "comparison") && (
+          {m.output.type === "memo" && (
             <button
               onClick={() => handleMemoSubmit(memoId)}
               disabled={isSubmitted}

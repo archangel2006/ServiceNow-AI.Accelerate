@@ -1,5 +1,297 @@
 [
   {
+    "id": "d1cd51c5-1995-488d-a325-3184485832bc",
+    "ticker": "NVDA",
+    "company": "nvidia",
+    "thesis": "Long-Term Buy",
+    "confidence": 74,
+    "summary": "NVIDIA Corporation is the dominant merchant supplier of AI accelerators, with its data center segment now the primary revenue driver underpinned by hyperscale cloud and enterprise AI infrastructure buildout. The CUDA software ecosystem provides a deep competitive moat through significant developer switching costs, reinforcing hardware lock-in. At a trailing P/E of 64.2x on trailing EPS of $2.94, the valuation is premium but arguably supported by 114% revenue growth and a 75% gross margin. Key near-term risks center on customer concentration, export control tightening, and the emerging threat from cloud-provider custom silicon, any of which could materially disrupt the current demand trajectory.",
+    "financials": [
+      {
+        "label": "Stock Price (as of 2026-08-07)",
+        "value": "$141.22"
+      },
+      {
+        "label": "Market Capitalization",
+        "value": "$3.47 trillion"
+      },
+      {
+        "label": "Trailing P/E Ratio",
+        "value": "64.2x"
+      },
+      {
+        "label": "Trailing EPS",
+        "value": "$2.94"
+      },
+      {
+        "label": "Revenue Growth (YoY)",
+        "value": "114%"
+      },
+      {
+        "label": "Gross Margin",
+        "value": "75.0%"
+      },
+      {
+        "label": "Return on Equity (ROE)",
+        "value": "91.5%"
+      },
+      {
+        "label": "Debt-to-Equity Ratio",
+        "value": "17.2x"
+      },
+      {
+        "label": "52-Week High / Low",
+        "value": "$152.89 / $86.62"
+      },
+      {
+        "label": "Average Daily Volume",
+        "value": "210.45 million shares"
+      }
+    ],
+    "risks": [
+      "Customer concentration: a small number of hyperscale cloud and infrastructure customers account for a substantial and growing share of data center revenue; loss of or material reduction in orders from any one could materially affect results. [NVDA 10-K Annual Report, Item 1A. Risk Factors]",
+      "Export controls and geopolitical risk: U.S. government restrictions on exports of advanced AI accelerators to certain countries, including China, have already reduced addressable revenue and may be expanded or tightened further. [NVDA 10-K Annual Report, Item 1A. Risk Factors]",
+      "Custom silicon competition: large cloud customers are investing in internally designed AI accelerators (ASICs \u2014 e.g., Google TPU, Amazon Trainium/Inferentia), which could reduce long-term reliance on merchant GPU suppliers including NVIDIA. [NVDA 10-K Annual Report, Item 1A. Risk Factors; NVDA 10-K Annual Report, Competitive Landscape]",
+      "Supply chain concentration: dependence on a limited number of external foundry and advanced packaging partners, with particular geographic concentration risk in Taiwan, creates exposure to capacity constraints. [NVDA 10-K Annual Report, Item 1A. Risk Factors]",
+      "Valuation and demand-cycle sensitivity: at 64.2x trailing P/E and $3.47T market cap, the stock reflects expectations of sustained multi-year AI infrastructure investment; a slowdown in hyperscaler capex could disproportionately affect results and share price. [NVDA 10-K Annual Report, Item 1A. Risk Factors; Live Market Data]",
+      "Product transition risk: revenue depends on successful, well-timed transitions to new GPU architectures (e.g., the Blackwell family); delays in manufacturing yield or design validation could shift revenue between fiscal periods. [NVDA 10-K Annual Report, Item 1A. Risk Factors]",
+      "IP and litigation risk: the Company is periodically subject to patent infringement claims and export-control enforcement inquiries, which can result in costly litigation or operational restrictions. [NVDA 10-K Annual Report, Item 1A. Risk Factors]"
+    ],
+    "citations": [
+      "NVDA 10-K Annual Report, Item 1A. Risk Factors",
+      "NVDA 10-K Annual Report, Item 1. Business Overview",
+      "NVDA 10-K Annual Report, Competitive Landscape",
+      "Live Market Data (as of 2026-08-07)",
+      "Calculated Ratios"
+    ],
+    "status": "Draft",
+    "author": "frontend",
+    "decision": null
+  },
+  {
+    "id": "81cf00fe-017c-46e4-936a-9440fd744cf5",
+    "ticker": "AAPL",
+    "company": "apple",
+    "thesis": "Long-Term Buy",
+    "confidence": 72,
+    "summary": "Apple Inc. (AAPL) continues to execute on its Services-led growth strategy, with the CFO citing gross margin expansion driven by Services mix \u2014 a segment that carries meaningfully higher gross margins than Products and has grown to represent a substantial share of total revenue. The Company is actively rolling out Apple Intelligence across its device ecosystem, with adoption tracking in line with internal expectations per CEO commentary, representing a potential long-term catalyst for upgrade cycles and platform stickiness. At a trailing P/E of 32.4x against modest 3% revenue growth, the market is pricing in durable earnings power and capital return discipline, supported by an ongoing commitment to dividends and buybacks. Key risks include heavy iPhone revenue concentration, significant Greater China exposure on both the revenue and supply chain fronts, and mounting regulatory threats to the App Store commission structures that underpin Services profitability.",
+    "financials": [
+      {
+        "label": "Share Price (as of 2026-08-07)",
+        "value": "$228.40"
+      },
+      {
+        "label": "Market Capitalization",
+        "value": "$3.45T"
+      },
+      {
+        "label": "Trailing P/E Ratio",
+        "value": "32.4x"
+      },
+      {
+        "label": "EPS (Trailing)",
+        "value": "$6.71"
+      },
+      {
+        "label": "Gross Margin",
+        "value": "45.7%"
+      },
+      {
+        "label": "Revenue Growth (YoY)",
+        "value": "3.0%"
+      },
+      {
+        "label": "Return on Equity (ROE)",
+        "value": "146.2%"
+      },
+      {
+        "label": "Debt-to-Equity Ratio",
+        "value": "154.3"
+      },
+      {
+        "label": "Dividend Yield",
+        "value": "0.44%"
+      },
+      {
+        "label": "52-Week High / Low",
+        "value": "$245.10 / $165.30"
+      },
+      {
+        "label": "Trading Volume",
+        "value": "48.9M shares"
+      },
+      {
+        "label": "Full-Time Employees (FY2025)",
+        "value": "~164,000"
+      }
+    ],
+    "risks": [
+      "iPhone concentration risk: a substantial portion of total net sales is derived from iPhone; a decline in demand or lengthening of the replacement cycle would have an outsized effect on total revenue. [AAPL 10-K Annual Report, Item 1A. Risk Factors]",
+      "Greater China exposure: Greater China represents a significant share of both revenue and manufacturing capacity, concentrating geopolitical, regulatory, and currency risk in a single region. [AAPL 10-K Annual Report, Item 1A. Risk Factors]",
+      "Regulatory risk to Services revenue: ongoing antitrust and digital-market regulatory actions in the U.S., EU, and other jurisdictions target App Store commission structures and platform practices that are central to Services revenue and margin. [AAPL 10-K Annual Report, Item 1A. Risk Factors]",
+      "Apple Intelligence competitive risk: results depend on continued consumer demand for new features, including the pace and market reception of Apple Intelligence relative to competitors. [AAPL 10-K Annual Report, Item 1A. Risk Factors]",
+      "Manufacturing concentration risk: a significant portion of products are assembled by a limited number of contract manufacturers in a small number of countries, creating exposure to labor, trade policy, and operational disruption. [AAPL 10-K Annual Report, Item 1A. Risk Factors]",
+      "Foreign exchange exposure: a majority of net sales are generated outside the United States, exposing reported results to currency translation risk. [AAPL 10-K Annual Report, Item 1A. Risk Factors]",
+      "Valuation premium risk: at 32.4x trailing earnings against only 3% revenue growth, the stock leaves limited margin of safety if Services growth decelerates or regulatory headwinds materially compress App Store economics. [LIVE MARKET DATA; CALCULATED RATIOS]"
+    ],
+    "citations": [
+      "AAPL Earnings Call Transcript, Prepared Remarks (Condensed)",
+      "AAPL 10-K Annual Report, Item 1A. Risk Factors",
+      "AAPL 10-K Annual Report, Item 1. Business Overview",
+      "LIVE MARKET DATA (as of 2026-08-07)",
+      "CALCULATED RATIOS"
+    ],
+    "status": "Draft",
+    "author": "frontend",
+    "decision": null
+  },
+  {
+    "id": "10f47c70-d15d-4066-b8c8-c53a2f5cff5d",
+    "ticker": "AAPL",
+    "company": "apple",
+    "thesis": "Long-Term Buy",
+    "confidence": 72,
+    "summary": "Apple Inc. (AAPL) continues to leverage its high-margin Services segment \u2014 comprising the App Store, Apple Music, iCloud, AppleCare, and licensing \u2014 as an increasingly central growth driver, with management citing gross margin expansion from Services mix on the most recent earnings call. The Company is actively rolling out Apple Intelligence, a generative AI feature set integrated across its core operating systems, which management noted is tracking in line with internal adoption expectations. At a trailing P/E of 32.4x on EPS of $6.71 and a market cap of $3.45 trillion, the stock commands a premium valuation that is supported by exceptional capital returns discipline and a 145.8% ROE, but leaves limited margin of safety against execution or regulatory missteps. Revenue growth of 3% year-over-year and meaningful concentration risks \u2014 particularly in iPhone and Greater China \u2014 warrant a measured, long-term constructive stance rather than aggressive accumulation at current levels.",
+    "financials": [
+      {
+        "label": "Share Price (as of 2026-08-07)",
+        "value": "$228.40"
+      },
+      {
+        "label": "Market Capitalization",
+        "value": "$3.45 trillion"
+      },
+      {
+        "label": "Trailing P/E Ratio",
+        "value": "32.4x"
+      },
+      {
+        "label": "Earnings Per Share (EPS)",
+        "value": "$6.71"
+      },
+      {
+        "label": "Gross Margin",
+        "value": "45.7%"
+      },
+      {
+        "label": "Revenue Growth (YoY)",
+        "value": "3.0%"
+      },
+      {
+        "label": "Return on Equity (ROE)",
+        "value": "146.2%"
+      },
+      {
+        "label": "Debt-to-Equity Ratio",
+        "value": "154.3"
+      },
+      {
+        "label": "Dividend Yield",
+        "value": "0.44%"
+      },
+      {
+        "label": "52-Week High / Low",
+        "value": "$245.10 / $165.30"
+      },
+      {
+        "label": "Trading Volume",
+        "value": "48.9 million shares"
+      }
+    ],
+    "risks": [
+      "iPhone concentration risk: A substantial portion of total net sales is derived from iPhone; any decline in demand or lengthening of replacement cycles would have an outsized negative effect on total revenue. [AAPL 10-K Annual Report, Item 1A. Risk Factors]",
+      "Greater China exposure: Greater China represents a significant share of both revenue and manufacturing capacity, creating concentrated geopolitical, regulatory, and currency risk. [AAPL 10-K Annual Report, Item 1A. Risk Factors]",
+      "Regulatory risk to Services revenue: Ongoing antitrust and digital-market regulatory actions in the U.S., EU, and other jurisdictions directly target App Store commission structures and platform practices that are central to Services revenue and margin \u2014 the Company's primary growth engine. [AAPL 10-K Annual Report, Item 1A. Risk Factors]",
+      "Apple Intelligence competitive and adoption risk: Results depend on continued consumer demand for new features, including the pace and market reception of Apple Intelligence relative to competitors. Management noted adoption is tracking in line with internal expectations, but competitive dynamics remain a key uncertainty. [AAPL 10-K Annual Report, Item 1A. Risk Factors; AAPL Earnings Call Transcript, Prepared Remarks]",
+      "Foreign exchange exposure: A majority of net sales are generated outside the United States, exposing reported results to currency translation risk. [AAPL 10-K Annual Report, Item 1A. Risk Factors]",
+      "Manufacturing concentration risk: A significant portion of products are assembled by a limited number of contract manufacturers concentrated in a small number of countries, creating exposure to labor disruptions, trade policy shifts, and operational risk. [AAPL 10-K Annual Report, Item 1A. Risk Factors]",
+      "Valuation risk: At 32.4x trailing earnings and a $3.45 trillion market cap, the stock is priced for near-perfection; 3% revenue growth leaves limited buffer against negative surprises. [Live Market Data; Calculated Ratios]"
+    ],
+    "citations": [
+      "AAPL Earnings Call Transcript, Prepared Remarks (Condensed)",
+      "AAPL 10-K Annual Report, Item 1A. Risk Factors",
+      "AAPL 10-K Annual Report, Item 1. Business Overview",
+      "Live Market Data (as of 2026-08-07)",
+      "Calculated Ratios"
+    ],
+    "status": "Draft",
+    "author": "frontend",
+    "decision": null
+  },
+  {
+    "id": "9a2f72e9-53b8-4545-87f5-c3431dd9da8b",
+    "ticker": "AAPL",
+    "company": "apple",
+    "thesis": "Long-Term Buy",
+    "confidence": 72,
+    "summary": "Apple Inc. (AAPL) continues to demonstrate durable business quality, anchored by a high-margin and growing Services segment \u2014 comprising the App Store, Apple Music, iCloud, AppleCare, and licensing \u2014 that is increasingly central to the Company's growth story, as highlighted by management on the most recent earnings call. Gross margin expansion driven by Services mix (reported gross margin of 45.7%) supports the investment case, though revenue growth remains modest at 3% trailing. The Company's rollout of Apple Intelligence across iOS, iPadOS, and macOS represents a meaningful product catalyst, with adoption tracking in line with internal expectations per management commentary, though competitive execution risk remains. At a trailing P/E of 32.4x and a market cap of ~$3.45 trillion, the stock is priced for quality; the risk/reward is attractive for long-term holders who can tolerate near-term concentration and regulatory headwinds.",
+    "financials": [
+      {
+        "label": "Price (as of 2026-08-07)",
+        "value": "$228.40"
+      },
+      {
+        "label": "Market Capitalization",
+        "value": "~$3.45 trillion"
+      },
+      {
+        "label": "Trailing P/E Ratio",
+        "value": "32.4x"
+      },
+      {
+        "label": "EPS (Trailing)",
+        "value": "$6.71"
+      },
+      {
+        "label": "Gross Margin",
+        "value": "45.7%"
+      },
+      {
+        "label": "Revenue Growth (Trailing)",
+        "value": "3.0%"
+      },
+      {
+        "label": "Return on Equity",
+        "value": "146.2%"
+      },
+      {
+        "label": "Debt-to-Equity Ratio",
+        "value": "154.3"
+      },
+      {
+        "label": "Dividend Yield",
+        "value": "0.44%"
+      },
+      {
+        "label": "52-Week High / Low",
+        "value": "$245.10 / $165.30"
+      },
+      {
+        "label": "Employees (FY2025)",
+        "value": "~164,000 FTEs"
+      }
+    ],
+    "risks": [
+      "iPhone concentration risk: A substantial portion of total net sales is derived from iPhone; any decline in demand or lengthening of the replacement cycle would have an outsized negative effect on total revenue. [AAPL 10-K Annual Report, Item 1A. Risk Factors]",
+      "China market and supply chain exposure: Greater China represents a significant share of both revenue and manufacturing capacity, concentrating geopolitical, regulatory, and currency risk in a single region. [AAPL 10-K Annual Report, Item 1A. Risk Factors]",
+      "Regulatory risk to Services revenue: Ongoing antitrust and digital-market regulatory actions in the U.S., EU, and other jurisdictions directly target App Store commission structures and platform practices that are central to Services revenue and margin \u2014 the Company's key growth driver. [AAPL 10-K Annual Report, Item 1A. Risk Factors]",
+      "Apple Intelligence competitive and innovation risk: Financial results depend on continued consumer demand for new product and feature introductions, including the pace and reception of Apple Intelligence features relative to competitors. [AAPL 10-K Annual Report, Item 1A. Risk Factors]",
+      "Foreign exchange exposure: A majority of net sales are generated outside the United States, exposing reported results to currency translation risk. [AAPL 10-K Annual Report, Item 1A. Risk Factors]",
+      "Manufacturing concentration risk: A significant portion of products are assembled by a limited number of contract manufacturers in a small number of countries, creating exposure to labor, trade policy, and operational disruption risk. [AAPL 10-K Annual Report, Item 1A. Risk Factors]",
+      "Elevated valuation: At 32.4x trailing earnings and a ~$3.45T market cap, the stock offers limited margin of safety if revenue growth (currently 3.0% trailing) disappoints or Services faces regulatory compression. [LIVE MARKET DATA]"
+    ],
+    "citations": [
+      "AAPL Earnings Call Transcript, Prepared Remarks (Condensed)",
+      "AAPL 10-K Annual Report, Item 1A. Risk Factors",
+      "AAPL 10-K Annual Report, Item 1. Business Overview",
+      "LIVE MARKET DATA (as of 2026-08-07)",
+      "CALCULATED RATIOS"
+    ],
+    "status": "Draft",
+    "author": "frontend",
+    "decision": null
+  },
+  {
     "id": "1a540724-40ff-49f2-862d-4803d7efae47",
     "ticker": "AAPL",
     "company": "Apple",
