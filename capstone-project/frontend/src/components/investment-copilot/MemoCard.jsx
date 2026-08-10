@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import ReactMarkdown from "react-markdown";
 import { C } from "@/lib/investment-copilot/constants";
 import {
   FileText, TrendingUp, TrendingDown, ShieldAlert, MessageSquare,
@@ -51,7 +52,42 @@ export default function MemoCard({ memo, mode, onSubmit }) {
       </div>
 
       <div className="p-5">
-        {tab === "summary" && <p className="text-sm leading-relaxed" style={{ color: C.text }}>{memo.summary}</p>}
+        {tab === "summary" && memo.summary ? (
+          <ReactMarkdown
+            className="text-sm leading-relaxed"
+            components={{
+              p: ({ node, ...props }) => (
+                <p className="text-sm leading-relaxed mb-3" style={{ color: C.text }} {...props} />
+              ),
+              strong: ({ node, ...props }) => (
+                <strong className="font-semibold" style={{ color: C.text }} {...props} />
+              ),
+              em: ({ node, ...props }) => (
+                <em className="italic" style={{ color: C.text }} {...props} />
+              ),
+              li: ({ node, ...props }) => (
+                <li className="ml-4 list-disc text-sm leading-relaxed mb-2" style={{ color: C.text }} {...props} />
+              ),
+              ul: ({ node, ...props }) => (
+                <ul className="mb-3" {...props} />
+              ),
+              ol: ({ node, ...props }) => (
+                <ol className="ml-4 list-decimal mb-3" {...props} />
+              ),
+              h1: ({ node, ...props }) => (
+                <h1 className="text-base font-semibold mt-4 mb-2" style={{ color: C.text }} {...props} />
+              ),
+              h2: ({ node, ...props }) => (
+                <h2 className="text-sm font-semibold mt-4 mb-2" style={{ color: C.text }} {...props} />
+              ),
+              h3: ({ node, ...props }) => (
+                <h3 className="text-sm font-semibold mt-4 mb-2" style={{ color: C.text }} {...props} />
+              ),
+            }}
+          >
+            {memo.summary}
+          </ReactMarkdown>
+        ) : null}
         {tab === "financials" && (
           <div className="grid grid-cols-2 gap-3">
             {memo.financials.map((f, i) => (
@@ -104,16 +140,16 @@ export default function MemoCard({ memo, mode, onSubmit }) {
       </div>
 
       {mode === "analyst" && memo.status === "Pending Review" && !memo.submitted && (
-        <div className="px-5 pb-5">
-          <button onClick={() => onSubmit(memo.id)} className="w-full py-2.5 rounded-md text-sm font-medium transition-colors"
-            style={{ background: C.teal, color: "#FAF9F5" }}>
+        <div className="px-5 pb-4 flex justify-end">
+          <button onClick={() => onSubmit(memo.id)} className="px-3 py-1.5 rounded-md text-xs font-medium border transition-colors hover:opacity-90"
+            style={{ background: C.successDim, borderColor: C.success, color: C.success }}>
             Submit for manager review
           </button>
         </div>
       )}
       {mode === "analyst" && memo.submitted && (
-        <div className="px-5 pb-5">
-          <div className="w-full py-2.5 rounded-md text-sm font-medium text-center" style={{ background: C.successDim, color: C.success }}>
+        <div className="px-5 pb-4 flex justify-end">
+          <div className="px-3 py-1.5 rounded-md text-xs font-medium text-center border" style={{ background: C.successDim, color: C.success, borderColor: C.success }}>
             Submitted for manager review
           </div>
         </div>

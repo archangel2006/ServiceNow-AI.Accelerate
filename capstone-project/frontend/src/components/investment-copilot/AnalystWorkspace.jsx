@@ -16,9 +16,10 @@ export default function AnalystWorkspace({ submitMemo }) {
   const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
 
   // askInto is now async — fire-and-forget; state updates happen inside it
-  function ask(text) {
-    askInto(setMessages, text, null);
+  function ask(text, clearFirst = false) {
+    askInto(setMessages, text, null, clearFirst);
   }
+
 
   function loadThread(t) {
     setActiveThread(t.id);

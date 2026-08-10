@@ -1,5 +1,225 @@
 [
   {
+    "id": "371d104b-99b5-4079-991d-2bbf89476990",
+    "ticker": "NVDA",
+    "company": "NVIDIA",
+    "thesis": "Long-Term Buy",
+    "confidence": 74,
+    "summary": "NVIDIA Corporation is the dominant merchant supplier of AI accelerators, with its data center segment emerging as the primary revenue engine driven by hyperscale cloud and enterprise AI infrastructure buildout. The CUDA software ecosystem provides a meaningful and durable competitive moat by locking developer and enterprise workloads into NVIDIA's hardware platform. At a trailing P/E of 64.2x on trailing EPS of $2.94, the valuation is demanding and fully reflects expectations of sustained multi-year AI infrastructure investment, leaving the stock sensitive to any deceleration in hyperscaler capital expenditure. Revenue growth of 114% year-over-year and a gross margin of 75% underscore the exceptional near-term business momentum, though concentration, export control, and custom-silicon risks warrant a disciplined position size.",
+    "financials": [
+      {
+        "label": "Share Price (as of 2026-08-07)",
+        "value": "$141.22"
+      },
+      {
+        "label": "Market Capitalization",
+        "value": "$3.47 trillion"
+      },
+      {
+        "label": "Trailing P/E Ratio",
+        "value": "64.2x"
+      },
+      {
+        "label": "Trailing EPS",
+        "value": "$2.94"
+      },
+      {
+        "label": "Revenue Growth (YoY)",
+        "value": "114%"
+      },
+      {
+        "label": "Gross Margin",
+        "value": "75.0%"
+      },
+      {
+        "label": "Return on Equity (ROE)",
+        "value": "91.5%"
+      },
+      {
+        "label": "Debt-to-Equity Ratio",
+        "value": "17.2x"
+      },
+      {
+        "label": "52-Week High",
+        "value": "$152.89"
+      },
+      {
+        "label": "52-Week Low",
+        "value": "$86.62"
+      },
+      {
+        "label": "Trading Volume",
+        "value": "210.45 million shares"
+      },
+      {
+        "label": "Dividend Yield",
+        "value": "None"
+      }
+    ],
+    "risks": [
+      "Customer concentration: A small number of hyperscale cloud and infrastructure customers account for a substantial and growing share of data center revenue; the loss of or material reduction in orders from any one customer could materially affect results. [NVDA 10-K Annual Report, Item 1A. Risk Factors]",
+      "Export controls and geopolitical risk: U.S. government restrictions on the export of advanced AI accelerators to certain countries, including China, have already reduced addressable revenue and may be expanded or tightened further. [NVDA 10-K Annual Report, Item 1A. Risk Factors]",
+      "Custom silicon competition: Several large cloud customers are investing in internally designed AI accelerators (ASICs \u2014 including Google's TPU and Amazon's Trainium and Inferentia), which could reduce their reliance on NVIDIA over time. [NVDA 10-K Annual Report, Item 1A. Risk Factors; NVDA 10-K Annual Report, Competitive Landscape]",
+      "Supply chain concentration: The company depends on a limited number of external foundry and advanced packaging partners for leading-edge manufacturing, with particular geographic concentration risk in Taiwan. [NVDA 10-K Annual Report, Item 1A. Risk Factors]",
+      "Valuation and demand-cycle sensitivity: At a trailing P/E of 64.2x, the market valuation reflects expectations of sustained, multi-year AI infrastructure investment; a slowdown in hyperscaler capital expenditure could disproportionately affect results and the stock price. [NVDA 10-K Annual Report, Item 1A. Risk Factors; Live Market Data]",
+      "Product transition risk: Revenue depends on successful, well-timed transitions to new GPU architectures (e.g., the Blackwell family); delays in manufacturing yield or design validation could shift revenue between fiscal periods. [NVDA 10-K Annual Report, Item 1A. Risk Factors; NVDA 10-K Annual Report, Item 1. Business Overview]",
+      "Intellectual property and litigation risk: The company is periodically subject to patent infringement claims and export-control enforcement inquiries, which can result in costly litigation or operational restrictions. [NVDA 10-K Annual Report, Item 1A. Risk Factors]"
+    ],
+    "citations": [
+      "NVDA 10-K Annual Report, Item 1A. Risk Factors",
+      "NVDA 10-K Annual Report, Item 1. Business Overview",
+      "NVDA 10-K Annual Report, Competitive Landscape",
+      "Live Market Data (as of 2026-08-07)",
+      "Calculated Ratios"
+    ],
+    "status": "Draft",
+    "author": "frontend",
+    "decision": null
+  },
+  {
+    "id": "f40d381d-814c-4ba5-932f-837c9d366687",
+    "ticker": "MSFT",
+    "company": "microsoft",
+    "thesis": "Long-Term Buy",
+    "confidence": 82,
+    "summary": "Microsoft (MSFT) operates across three reportable segments \u2014 Productivity and Business Processes, Intelligent Cloud, and More Personal Computing \u2014 with Azure and cloud services serving as the fastest-growing revenue driver, underpinned by enterprise cloud migration and AI infrastructure demand tied to the Company's strategic partnership with OpenAI. Margin expansion in the Productivity and Business Processes segment reflects operating leverage in Microsoft 365 commercial subscriptions and disciplined cost management, partially offset by ongoing Copilot feature investment. Commercial bookings growth is reinforced by large, long-term Azure commitments and multi-year AI infrastructure agreements, with early-stage Copilot-driven seat expansion within existing Microsoft 365 enterprise agreements representing a nascent but emerging incremental monetization layer. At a trailing P/E of 38.1x and a market cap of ~$3.81 trillion, the market is pricing in continued execution on the Company's multi-year generative AI monetization opportunity.",
+    "financials": [
+      {
+        "label": "Stock Price (as of 2026-08-07)",
+        "value": "$512.30"
+      },
+      {
+        "label": "Market Capitalization",
+        "value": "~$3.81 trillion"
+      },
+      {
+        "label": "Trailing P/E Ratio",
+        "value": "38.1x"
+      },
+      {
+        "label": "EPS (Trailing)",
+        "value": "$12.22"
+      },
+      {
+        "label": "Revenue Growth (YoY)",
+        "value": "9%"
+      },
+      {
+        "label": "Gross Margin",
+        "value": "67.7%"
+      },
+      {
+        "label": "Return on Equity (ROE)",
+        "value": "35.2%"
+      },
+      {
+        "label": "Debt-to-Equity Ratio",
+        "value": "41.8"
+      },
+      {
+        "label": "Dividend Yield",
+        "value": "0.68%"
+      },
+      {
+        "label": "52-Week High / Low",
+        "value": "$530.10 / $385.20"
+      },
+      {
+        "label": "Average Volume",
+        "value": "22.1 million shares"
+      }
+    ],
+    "risks": [
+      "Copilot monetization remains nascent: management explicitly characterized Copilot-driven seat expansion within Microsoft 365 enterprise agreements as 'emerging' and 'still nascent,' introducing execution risk around the timeline and scale of AI-layer revenue contribution. [MSFT 10-Q Quarterly Report, Management Commentary]",
+      "Continued investment drag on margins: margin expansion in Productivity and Business Processes is 'partially offset by continued investment in Copilot feature development,' which may compress segment margins if AI-related R&D spending accelerates ahead of revenue realization. [MSFT Earnings Call Transcript, Analyst, Delacroix & Sto Capital]",
+      "Valuation premium leaves limited room for error: at a trailing P/E of 38.1x and a market cap of ~$3.81 trillion, the stock is priced for sustained high execution; any deceleration in Azure growth or Copilot adoption could pressure the multiple. [LIVE MARKET DATA]",
+      "Revenue growth moderation: reported revenue growth of 9% YoY, while healthy, signals a potential slowdown relative to the growth rates implied by the current premium valuation, warranting monitoring of future booking and billings trends. [CALCULATED RATIOS]",
+      "Concentration in enterprise cloud commitments: commercial bookings growth is tied to 'large, long-term Azure commitments' and 'multi-year AI infrastructure agreements,' meaning a slowdown in enterprise capex or AI spending could disproportionately impact forward revenue visibility. [MSFT 10-Q Quarterly Report, Management Commentary]",
+      "Competitive and partnership risk: Azure's AI infrastructure advantage is partly dependent on the Company's 'strategic partnership with OpenAI'; any disruption, renegotiation, or competitive displacement in the foundation model layer could affect Azure's AI differentiation. [MSFT 10-K Annual Report, Item 1. Business Overview]"
+    ],
+    "citations": [
+      "MSFT Earnings Call Transcript, Analyst, Delacroix & Sto Capital \u2014 Q3 FY2025 Earnings Call, Page 2",
+      "MSFT 10-Q Quarterly Report, Management Commentary \u2014 Q3 FY2025 10-Q, Page 2",
+      "MSFT 10-K Annual Report, Item 1. Business Overview \u2014 FY Annual Report",
+      "LIVE MARKET DATA \u2014 as of 2026-08-07T16:00:00Z",
+      "CALCULATED RATIOS \u2014 derived from live market data"
+    ],
+    "status": "Draft",
+    "author": "frontend",
+    "decision": null
+  },
+  {
+    "id": "77ca6970-0a63-4633-9080-ca3c07709065",
+    "ticker": "MSFT",
+    "company": "microsoft",
+    "thesis": "Long-Term Buy",
+    "confidence": 82,
+    "summary": "Microsoft (MSFT) is a diversified enterprise software and cloud platform company operating across three segments \u2014 Productivity and Business Processes, Intelligent Cloud, and More Personal Computing \u2014 with Azure and cloud services serving as the fastest-growing revenue driver, fueled by enterprise cloud migration and AI infrastructure demand. The company is executing a multi-year Copilot monetization strategy layered atop its existing enterprise installed base, with early signs of seat expansion within Microsoft 365 enterprise agreements, though this remains a nascent revenue contributor. Margin expansion in Productivity and Business Processes reflects operating leverage in Microsoft 365 commercial subscriptions alongside disciplined cost management, partially offset by ongoing Copilot investment. At a trailing P/E of 38.1x and a market cap of ~$3.81T, the valuation is premium but supported by 9% revenue growth, a 67.7% gross margin, and a 35.2% return on equity.",
+    "financials": [
+      {
+        "label": "Share Price (as of 2026-08-07)",
+        "value": "$512.30"
+      },
+      {
+        "label": "Market Capitalization",
+        "value": "~$3.81 trillion"
+      },
+      {
+        "label": "Trailing P/E Ratio",
+        "value": "38.1x"
+      },
+      {
+        "label": "Earnings Per Share (EPS)",
+        "value": "$12.22"
+      },
+      {
+        "label": "Revenue Growth (YoY)",
+        "value": "9%"
+      },
+      {
+        "label": "Gross Margin",
+        "value": "67.7%"
+      },
+      {
+        "label": "Return on Equity (ROE)",
+        "value": "35.2%"
+      },
+      {
+        "label": "Debt-to-Equity Ratio",
+        "value": "41.8"
+      },
+      {
+        "label": "Dividend Yield",
+        "value": "0.68%"
+      },
+      {
+        "label": "52-Week High / Low",
+        "value": "$530.10 / $385.20"
+      },
+      {
+        "label": "Volume (latest session)",
+        "value": "22.1 million shares"
+      }
+    ],
+    "risks": [
+      "Copilot monetization remains nascent: Management explicitly described Copilot-driven seat expansion as an 'emerging, though still nascent, monetization layer,' meaning near-term revenue contribution may not yet justify the segment's valuation premium. [MSFT 10-Q Quarterly Report, Management Commentary]",
+      "Ongoing Copilot investment is a margin headwind: Margin expansion in Productivity and Business Processes was only 'partially offset by continued investment in Copilot feature development,' introducing cost pressure that could intensify as the product scales. [MSFT Earnings Call Transcript, Analyst, Delacroix & Sto Capital]",
+      "Premium valuation leaves limited margin of safety: At a trailing P/E of 38.1x and a market cap of ~$3.81T, the stock is trading near the upper end of its 52-week range ($530.10 high vs. $512.30 current), with limited room for execution shortfalls. [LIVE MARKET DATA]",
+      "Concentration risk in Azure growth narrative: Commercial bookings growth is heavily dependent on large, long-term Azure commitments and multi-year AI infrastructure agreements from enterprise customers; any slowdown in enterprise cloud migration or AI spend could disproportionately impact results. [MSFT 10-Q Quarterly Report, Management Commentary]",
+      "Debt-to-equity of 41.8 warrants monitoring: While not extreme for a company of MSFT's scale and cash generation, the leverage level is a risk factor in a rising-rate environment or if free cash flow generation were to slow. [CALCULATED RATIOS]"
+    ],
+    "citations": [
+      "MSFT Earnings Call Transcript, Analyst, Delacroix & Sto Capital \u2014 Q3 FY2025 Earnings Call, Page 2",
+      "MSFT 10-Q Quarterly Report, Management Commentary \u2014 Q3 FY2025 10-Q, Page 2",
+      "MSFT 10-K Annual Report, Item 1. Business Overview",
+      "Live Market Data \u2014 as of 2026-08-07T16:00:00Z",
+      "Calculated Ratios \u2014 derived from live market data"
+    ],
+    "status": "Draft",
+    "author": "frontend",
+    "decision": null
+  },
+  {
     "id": "e5a24057-31ee-4f49-b206-1d16a7129a44",
     "ticker": "AAPL",
     "company": "Apple",
