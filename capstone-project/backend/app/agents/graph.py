@@ -135,7 +135,7 @@ def mixed_company_node(state: AgentState) -> AgentState:
 
     return state
 
-```python
+
 # Convert executed operations into frontend-friendly trace steps.
 def build_tool_trace(state: AgentState) -> list[dict]:
     trace = []
