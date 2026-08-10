@@ -135,9 +135,74 @@ def mixed_company_node(state: AgentState) -> AgentState:
 
     return state
 
-def response_synthesizer_node(state: AgentState) -> AgentState:
-    """Generate the final user-facing response from tool results."""
+```python
+# Convert executed operations into frontend-friendly trace steps.
+def build_tool_trace(state: AgentState) -> list[dict]:
+    trace = []
 
+    for step in state.get("tool_results", {}).values():
+        operation = step.get("operation", "")
+        result = step.get("result", {})
+
+        if operation == "analyze_company":
+            ticker = result.get("ticker", "")
+            trace.append({
+                "tool": "fetch_market_data",
+                "input": {"ticker": ticker},
+                "output": result.get("market", {}),
+            })
+            trace.append({
+                "tool": "calculate_financial_ratios",
+                "input": {"ticker": ticker},
+                "output": result.get("ratios", {}),
+            })
+            trace.append({
+                "tool": "search_docs",
+                "input": {"ticker": ticker},
+                "output": result.get("documents", []),
+            })
+
+        elif operation == "financial_ratios":
+            ticker = result.get("ticker", "")
+            trace.append({
+                "tool": "calculate_financial_ratios",
+                "input": {"ticker": ticker},
+                "output": result.get("ratios", {}),
+            })
+            trace.append({
+                "tool": "fetch_market_data",
+                "input": {"ticker": ticker},
+                "output": result.get("market", {}),
+            })
+
+        elif operation == "compare_companies":
+            trace.append({
+                "tool": "compare_companies",
+                "input": {
+                    "tickers": state.get("tickers", [])
+                },
+                "output": result,
+            })
+
+        elif operation == "search_docs":
+            trace.append({
+                "tool": "search_docs",
+                "input": {},
+                "output": result,
+            })
+
+        elif operation:
+            trace.append({
+                "tool": operation,
+                "input": {},
+                "output": result,
+            })
+
+    return trace
+
+
+# Generate the final user-facing response and preserve tool-level trace data.
+def response_synthesizer_node(state: AgentState) -> AgentState:
     response = synthesize_response(
         question=state["message"],
         tool_results=state.get("tool_results", {}),
@@ -148,12 +213,14 @@ def response_synthesizer_node(state: AgentState) -> AgentState:
         "data": response,
     }
 
+    # Keep the high-level pipeline trace, then append actual tool execution steps.
+    state["trace_steps"] = state.get("trace_steps", []) + build_tool_trace(state)
+
     state["trace_steps"] = state.get("trace_steps", []) + [
         "Generated final user-facing response"
     ]
 
     return state
-
 
 # Build and compile the LangGraph workflow.
 def build_graph():

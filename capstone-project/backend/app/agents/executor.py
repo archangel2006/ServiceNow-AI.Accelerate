@@ -151,21 +151,32 @@ def _execute_operation(operation: dict, state: AgentState):
 
 
 # Execute all operations in the planner's sequence and store their results.
+
 def execute_tool_plan(state: AgentState) -> AgentState:
     plan = state.get("tool_plan", [])
 
     results = {}
+    trace = state.get("trace", [])
 
     # Preserve the order of planned operations in the execution results.
     for index, operation in enumerate(plan):
         result = _execute_operation(operation, state)
+        operation_name = operation["operation"]
+        args = operation.get("args", {})
 
         results[f"step_{index + 1}"] = {
-            "operation": operation["operation"],
+            "operation": operation_name,
             "result": result,
         }
 
+        trace.append({
+            "tool": operation_name,
+            "input": args,
+            "output": result,
+        })
+
     state["tool_results"] = results
+    state["trace"] = trace
 
     state["trace_steps"] = state.get("trace_steps", []) + [
         f"Executed {len(plan)} tool operation(s)"

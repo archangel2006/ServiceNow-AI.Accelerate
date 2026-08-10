@@ -33,6 +33,10 @@ class AgentState(TypedDict):
     tool_results: dict
 
     # Final response
-    
     final_output: Optional[dict]
+
+    # Internal display trace
     trace_steps: list[str]
+
+    # Structured API trace
+    trace: list[dict]

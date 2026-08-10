@@ -1,21 +1,40 @@
-from fastapi import APIRouter, Depends
+from fastapi import APIRouter
+
 from app.models.schemas import ChatRequest, ChatResponse
-from app.agents.orchestrator import run_agent, run_memo_aware_agent
-from app.dependencies import get_current_user, get_db
-from app.db.crud import log_message
+from app.agents.graph import app_graph
 
 router = APIRouter()
 
-# route: analyst research chat, or manager general research (full agent) -----
+
 @router.post("/research", response_model=ChatResponse)
-def chat_research(payload: ChatRequest, user=Depends(get_current_user)):
-    state = run_agent(payload.message)
-    return ChatResponse(trace=state["trace"], answer=str(state["result"]), memo_id=state.get("memo_id"))
+def chat_research(payload: ChatRequest):
+    state = {
+        "role": "analyst",
+        "message": payload.message,
+        "session_history": [],
+        "case_id": payload.session_id,
+        "author": "frontend",
+    }
 
+    result = app_graph.invoke(state)
 
-# route: manager follow-up on a specific memo (memo-aware, tool-gated) --------
-@router.post("/memo/{memo_id}/ask", response_model=ChatResponse)
-def chat_on_memo(memo_id: str, payload: ChatRequest, user=Depends(get_current_user), db=Depends(get_db)):
-    memo = db.query.__self__  # fetch memo by id in real implementation
-    state = run_memo_aware_agent(memo, payload.message)
-    return ChatResponse(trace=state["trace"], answer=str(state["result"]), memo_id=memo_id)
+    final_output = result.get("final_output", {})
+    final_data = final_output.get("data", {})
+
+    trace = []  
+    for step in result.get("trace_steps", []):
+        if isinstance(step, str):
+            trace.append({
+                "tool": "pipeline",
+                "input": {},
+                "output": {"message": step},
+            })
+        else:
+            trace.append(step)
+
+    return ChatResponse(
+        trace=result.get("trace", []),
+        answer=final_data.get("body", ""),
+        citations=final_data.get("citations", []),
+        memo_id=result.get("case_id"),
+    )
