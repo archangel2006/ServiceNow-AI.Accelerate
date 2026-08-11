@@ -1,5 +1,172 @@
 [
   {
+    "id": "4809a7f4-dd30-456b-a2b9-e27a1010b5df",
+    "ticker": "AAPL",
+    "company": "apple",
+    "thesis": "Long-Term Buy",
+    "confidence": 72,
+    "summary": "Apple's investment case rests on the continued expansion of its high-margin Services segment \u2014 comprising the App Store, iCloud, Apple Music, AppleCare, and licensing \u2014 which management identified as an increasingly central driver of growth on the most recent earnings call. The Services mix shift is supporting gross margin expansion even as the broader Products category faces a more modest near-term growth profile, and the Company's strong capital return commitment via dividends and buybacks underpins shareholder value. Apple trades at a discount to mega-cap software peers on a price-to-earnings basis, which appears broadly justified given its relatively slower revenue growth rate versus those peers, though the Company's exceptionally strong return on equity distinguishes it favorably within the group. The ongoing rollout of Apple Intelligence across iOS, iPadOS, and macOS represents a credible but still-unproven catalyst for re-accelerating iPhone upgrade cycles and deepening platform engagement.",
+    "risks": [
+      "iPhone concentration risk: As disclosed in the 10-K Risk Factors, a substantial portion of total net sales derives from a single product \u2014 iPhone. A slowdown in consumer upgrade activity or a lengthening of replacement cycles would have an outsized negative effect on total revenue, a risk that Apple Intelligence adoption trends (still described as tracking internal expectations, not exceeding them) have not yet demonstrably resolved.",
+      "China revenue and supply chain concentration: The 10-K explicitly identifies Greater China as representing a significant share of both revenue and manufacturing capacity. This dual exposure \u2014 demand-side and supply-side \u2014 creates concentrated geopolitical, regulatory, and currency risk that is difficult to hedge and could materially affect reported results if U.S.-China trade tensions or regional regulatory actions escalate.",
+      "Regulatory threat to Services margin: Antitrust and digital-market regulatory actions in the U.S., EU, and other jurisdictions directly target App Store commission structures and platform practices that are central to Services revenue and its premium margin profile, as disclosed in the 10-K Risk Factors. Any forced reduction in take rates or distribution restrictions would impair the very segment driving the margin expansion thesis.",
+      "Apple Intelligence competitive and execution risk: The 10-K Risk Factors note that results depend on the pace and reception of Apple Intelligence features relative to competitors. As of fiscal year-end the rollout was ongoing and management characterized adoption as in line with \u2014 not ahead of \u2014 expectations, leaving execution risk material at this stage.",
+      "Foreign exchange headwinds: The 10-K discloses that a majority of net sales are generated outside the United States, creating meaningful currency translation exposure. Given the Company's global footprint across Americas, Europe, Greater China, Japan, and Rest of Asia Pacific segments, sustained U.S. dollar strength could compress reported revenue growth beyond what underlying demand trends would imply.",
+      "Manufacturing concentration: The 10-K Risk Factors highlight that a significant portion of products are assembled by a limited number of contract manufacturers in a small number of countries, creating vulnerability to labor disputes, trade policy changes, and operational disruptions \u2014 a risk made more acute by the Company's heavy reliance on Greater China-based assembly."
+    ],
+    "financials": [
+      {
+        "label": "Price",
+        "value": "$228.40"
+      },
+      {
+        "label": "Market Cap",
+        "value": "$3.45T"
+      },
+      {
+        "label": "P/E (TTM)",
+        "value": "32.4x"
+      },
+      {
+        "label": "Revenue Growth (YoY)",
+        "value": "3.0%"
+      },
+      {
+        "label": "Gross Margin",
+        "value": "45.7%"
+      },
+      {
+        "label": "ROE",
+        "value": "146.2%"
+      }
+    ],
+    "comparison": {
+      "columns": [
+        "NVIDIA",
+        "Microsoft",
+        "Apple"
+      ],
+      "rows": [
+        {
+          "metric": "P/E (TTM)",
+          "NVIDIA": "64.2x",
+          "Microsoft": "38.1x",
+          "Apple": "32.4x"
+        },
+        {
+          "metric": "Revenue Growth",
+          "NVIDIA": "114.0%",
+          "Microsoft": "9.0%",
+          "Apple": "3.0%"
+        },
+        {
+          "metric": "Gross Margin",
+          "NVIDIA": "75.0%",
+          "Microsoft": "67.7%",
+          "Apple": "45.7%"
+        },
+        {
+          "metric": "ROE",
+          "NVIDIA": "91.5%",
+          "Microsoft": "35.2%",
+          "Apple": "146.2%"
+        }
+      ]
+    },
+    "citations": [
+      "AAPL Earnings Call Transcript, Prepared Remarks (Condensed)",
+      "AAPL 10-K Annual Report, Item 1A. Risk Factors",
+      "AAPL 10-K Annual Report, Item 1. Business Overview"
+    ],
+    "author": "Priya Shah",
+    "status": "Draft",
+    "decision": null
+  },
+  {
+    "id": "7066730d-067f-4fbf-9846-e77f6519c0a0",
+    "ticker": "NVDA",
+    "company": "nvdia",
+    "thesis": "Long-Term Buy",
+    "confidence": 74,
+    "summary": "NVIDIA occupies a structurally dominant position in AI accelerator infrastructure, with revenue growth that is exceptional relative to large-cap technology peers and a gross margin profile that reflects strong pricing power and product differentiation. The company's return on equity is among the highest in its peer set, underscoring capital-efficient operations. However, the stock trades at a meaningful premium to both MSFT and AAPL on an earnings multiple basis, reflecting elevated market expectations for sustained multi-year AI infrastructure investment \u2014 a dynamic explicitly flagged in NVDA's own 10-K risk disclosures. The investment case rests on continued hyperscaler capital expenditure intensity and NVIDIA's ability to maintain architectural leadership through successive GPU generations.",
+    "risks": [
+      "Customer concentration risk: As disclosed in NVDA's 10-K (Item 1A), a small number of hyperscale cloud and infrastructure customers account for a substantial and growing share of data center revenue. Any material reduction in orders from these customers could disproportionately impact results.",
+      "Export controls and geopolitical risk: NVDA's 10-K explicitly identifies U.S. government restrictions on the export of advanced AI accelerators to certain countries, including China, as a current and potentially expanding constraint on addressable revenue.",
+      "Custom silicon / competitive displacement risk: Per NVDA's 10-K disclosures, several large cloud customers are actively investing in internally designed AI accelerators (ASICs), which could over time reduce their dependence on merchant GPU suppliers such as NVIDIA.",
+      "Supply chain concentration risk: NVDA's 10-K identifies dependence on a limited number of external foundry and advanced packaging partners, with particular geographic concentration in Taiwan, creating exposure to capacity constraints and geopolitical disruption.",
+      "Valuation and demand-cycle sensitivity: NVDA's own 10-K risk factors caution that the company's market valuation reflects expectations of sustained, multi-year AI infrastructure investment \u2014 a slowdown in hyperscaler capital expenditure could disproportionately affect results and the stock price. This risk is amplified by the stock's significant premium to large-cap peers on a trailing earnings basis.",
+      "Product transition risk: As disclosed in NVDA's 10-K, revenue is dependent on successful and well-timed transitions to new GPU architectures; delays in manufacturing yield or design validation could shift revenue between fiscal periods and disappoint consensus expectations.",
+      "Intellectual property and litigation risk: NVDA's 10-K notes the company is periodically subject to patent infringement claims and export-control enforcement inquiries, which may result in costly litigation or operational restrictions."
+    ],
+    "financials": [
+      {
+        "label": "Price",
+        "value": "$141.22"
+      },
+      {
+        "label": "Market Cap",
+        "value": "$3.47T"
+      },
+      {
+        "label": "P/E (TTM)",
+        "value": "64.2x"
+      },
+      {
+        "label": "Revenue Growth (YoY)",
+        "value": "114.0%"
+      },
+      {
+        "label": "Gross Margin",
+        "value": "75.0%"
+      },
+      {
+        "label": "ROE",
+        "value": "91.5%"
+      }
+    ],
+    "comparison": {
+      "columns": [
+        "NVIDIA",
+        "Microsoft",
+        "Apple"
+      ],
+      "rows": [
+        {
+          "metric": "P/E (TTM)",
+          "NVIDIA": "64.2x",
+          "Microsoft": "38.1x",
+          "Apple": "32.4x"
+        },
+        {
+          "metric": "Revenue Growth",
+          "NVIDIA": "114.0%",
+          "Microsoft": "9.0%",
+          "Apple": "3.0%"
+        },
+        {
+          "metric": "Gross Margin",
+          "NVIDIA": "75.0%",
+          "Microsoft": "67.7%",
+          "Apple": "45.7%"
+        },
+        {
+          "metric": "ROE",
+          "NVIDIA": "91.5%",
+          "Microsoft": "35.2%",
+          "Apple": "146.2%"
+        }
+      ]
+    },
+    "citations": [
+      "NVDA 10-Q Quarterly Report, NVIDIA Corporation",
+      "NVDA 10-K Annual Report, Item 1A. Risk Factors",
+      "NVDA 10-K Annual Report, NVIDIA Corporation"
+    ],
+    "author": "Priya Shah",
+    "status": "Draft",
+    "decision": null
+  },
+  {
     "id": "f3d79c39-6d6e-40ce-b9f0-a62ae259fb40",
     "ticker": "NVDA",
     "company": "NVIDIA",
