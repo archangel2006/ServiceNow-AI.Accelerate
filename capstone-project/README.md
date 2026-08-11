@@ -92,8 +92,10 @@ backend/
 └─ Dockerfile
 ```
 
-Setup & run (backend)
-1. Create and activate virtualenv and install dependencies:
+Setup & run
+
+Backend
+1. Create and activate a Python virtual environment and install dependencies:
 
 ```powershell
 python -m venv .venv
@@ -101,14 +103,39 @@ python -m venv .venv
 pip install -r backend/requirements.txt
 ```
 
-2. Run the API (from project root):
+2. Create the environment file from the example template:
+
+```powershell
+cd backend
+Copy-Item .env.example .env
+```
+
+3. Edit `.env` and fill in any optional values you want to use. The current project runs with the built-in mock data by default, so no API keys are required for local setup.
+
+4. Run the API from the project root:
 
 ```powershell
 cd backend
 uvicorn app.main:app --reload --port 8000
 ```
 
-3. Toggle live data: edit `backend/app/agents/tools/market_tool.py` and `ratios_tool.py` to set `USE_MOCK = False` and provide API keys in `.env` (see `backend/app/config.py`).
+5. Optional: if you want to use live market data instead of the current mock data, set `USE_MOCK = False` in `backend/app/agents/tools/market_tool.py` and `backend/app/agents/tools/ratios_tool.py`, then add any required API keys such as `FINNHUB_API_KEY` or `FMP_API_KEY` in `.env`.
+
+Frontend
+1. Install frontend dependencies:
+
+```powershell
+cd frontend
+npm install
+```
+
+2. Start the Next.js app:
+
+```powershell
+npm run dev
+```
+
+3. Open the local frontend in your browser at `http://localhost:3000`.
 
 Examples (user queries → expected behaviors)
 - Comparison & memo: "Compare NVIDIA and AMD and draft an investment memo for NVIDIA." → intents: `compare_companies`, `generate_memo` → planner creates compare + memo operations → executor fetches tools → memo assembled and persisted.
