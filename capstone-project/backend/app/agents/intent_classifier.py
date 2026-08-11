@@ -27,6 +27,8 @@ INTENT_DESCRIPTIONS = {
         "Approve or reject an investment decision",
     "out_of_scope":
         "Request is unrelated to supported investment research workflows",
+    "agent_capability": 
+        "Questions about the agent, its identity, capabilities, supported companies, or how it works",
 }
 
 
@@ -74,8 +76,10 @@ Rules:
 - Return each intent at most once.
 - Preserve the order of the user's tasks.
 - Do not invent tasks.
-- If part of the request is outside the supported workflow,
-  include out_of_scope.
+- Use agent_capability for questions about what the agent is,
+  what it can do, or which companies it can analyze.
+- Use out_of_scope only when the user's requested task itself
+  is unrelated to investment research.
 """,
         user_message=state["message"],
         tool_schema=schema,

@@ -22,6 +22,33 @@ from app.agents.planner import build_tool_plan
 from app.agents.executor import execute_tool_plan
 from app.agents.response_synthesizer import synthesize_response
 
+# Agent capabilities node
+def agent_capability_node(state: AgentState) -> AgentState:
+    """Answer questions about the agent's capabilities."""
+
+    state["final_output"] = {
+        "type": "text",
+        "data": {
+            "title": None,
+            "body": (
+                "I'm an investment research copilot focused on "
+                "company-level financial analysis. I can analyze "
+                "NVIDIA, Microsoft, and Apple, including financial "
+                "metrics, company performance, comparisons, risks, "
+                "strategy, and investment-focused research. "
+                "What would you like me to analyze?"
+            ),
+            "citations": [],
+        },
+    }
+
+    state["trace_steps"] = state.get("trace_steps", []) + [
+        "Agent capability request handled"
+    ]
+
+    return state
+
+
 # Create the fallback response for unsupported requests.
 def out_of_scope_node(state: AgentState) -> AgentState:
     """Create the fallback response for unsupported requests."""
@@ -47,9 +74,12 @@ def out_of_scope_node(state: AgentState) -> AgentState:
 
 # Route completely unsupported requests before entity extraction.
 def route_after_intent(state: AgentState) -> str:
-    """Route unsupported requests before continuing the pipeline."""
+    """Route capability and unsupported requests."""
 
     intents = state.get("intents", [])
+
+    if intents == ["agent_capability"]:
+        return "agent_capability"
 
     if intents == ["out_of_scope"]:
         return "out_of_scope"
@@ -229,6 +259,7 @@ def build_graph():
     graph = StateGraph(AgentState)
 
     # Register Application nodes
+    graph.add_node("agent_capability", agent_capability_node)
     graph.add_node("role_router", role_router_node)
     graph.add_node("intent_classifier", classify_intent)
     graph.add_node("entity_extractor", extract_entities_node)
@@ -251,6 +282,7 @@ def build_graph():
         "intent_classifier",
         route_after_intent,
         {
+            "agent_capability": "agent_capability",
             "supported": "entity_extractor",
             "out_of_scope": "out_of_scope",
         },
@@ -272,6 +304,7 @@ def build_graph():
     graph.add_edge("executor", "response_synthesizer")
     graph.add_edge("response_synthesizer", END)
 
+    graph.add_edge("agent_capability", END)
     graph.add_edge("unsupported_company", END)
     graph.add_edge("out_of_scope", END)
     graph.add_edge("mixed_company", END)

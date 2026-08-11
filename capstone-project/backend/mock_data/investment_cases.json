@@ -1,5 +1,299 @@
 [
   {
+    "id": "3e6a4f1b-9f69-4553-b619-91a437cb7b63",
+    "ticker": "MSFT",
+    "company": "microsoft",
+    "thesis": "Long-Term Buy",
+    "confidence": 82,
+    "summary": "Microsoft (MSFT) is a diversified enterprise software and cloud infrastructure company operating across three segments \u2014 Productivity and Business Processes, Intelligent Cloud, and More Personal Computing \u2014 with Azure and cloud services representing the fastest-growing revenue driver, fueled by enterprise cloud migration and AI infrastructure demand. Margin expansion in the Productivity and Business Processes segment is being supported by operating leverage in Microsoft 365 commercial subscriptions and disciplined cost management, partially offset by ongoing Copilot feature investment. Commercial bookings growth is underpinned by large, long-term Azure commitments and multi-year AI infrastructure agreements, while Copilot-driven seat expansion within existing enterprise agreements represents an emerging, though still nascent, incremental monetization layer. At a trailing P/E of 38.1x and a market cap of ~$3.81 trillion, the stock reflects a premium valuation consistent with MSFT's durable competitive positioning and multi-year AI monetization runway.",
+    "financials": [
+      {
+        "label": "Share Price (as of 2026-08-07)",
+        "value": "$512.30"
+      },
+      {
+        "label": "Market Capitalization",
+        "value": "~$3.81 trillion"
+      },
+      {
+        "label": "Trailing P/E Ratio",
+        "value": "38.1x"
+      },
+      {
+        "label": "EPS (Trailing)",
+        "value": "$12.22"
+      },
+      {
+        "label": "Revenue Growth (YoY)",
+        "value": "9%"
+      },
+      {
+        "label": "Gross Margin",
+        "value": "67.7%"
+      },
+      {
+        "label": "Return on Equity (ROE)",
+        "value": "35.2%"
+      },
+      {
+        "label": "Debt-to-Equity Ratio",
+        "value": "41.8"
+      },
+      {
+        "label": "Dividend Yield",
+        "value": "0.68%"
+      },
+      {
+        "label": "52-Week High / Low",
+        "value": "$530.10 / $385.20"
+      },
+      {
+        "label": "Volume (Latest Session)",
+        "value": "22.1 million shares"
+      }
+    ],
+    "risks": [
+      "Copilot monetization remains nascent: Management explicitly described Copilot-driven seat expansion as 'emerging' and 'still nascent,' indicating near-term revenue contribution from this initiative may be limited and uncertain. [MSFT 10-Q Quarterly Report, Management Commentary]",
+      "Margin pressure from AI investment: Margin expansion in Productivity and Business Processes is being 'partially offset by continued investment in Copilot feature development,' which could compress margins if monetization lags investment spend. [MSFT Earnings Call Transcript, Analyst, Delacroix & Sto Capital]",
+      "Premium valuation leaves limited room for error: At a trailing P/E of 38.1x and a market cap of ~$3.81 trillion, the stock is priced for sustained execution; any deceleration in Azure growth or Copilot adoption could result in meaningful multiple compression. [LIVE MARKET DATA]",
+      "Revenue growth moderation: Trailing revenue growth of 9% YoY, while solid, suggests the law of large numbers may be tempering headline growth rates at the current scale. [CALCULATED RATIOS]",
+      "Concentration in enterprise AI commitments: Commercial bookings growth is partly reliant on 'large, long-term Azure commitments' and 'multi-year AI infrastructure agreements'; failure to renew or expand these agreements could materially impact the Intelligent Cloud segment outlook. [MSFT 10-Q Quarterly Report, Management Commentary]",
+      "Competitive and partnership risk: Microsoft's AI infrastructure and services strategy is built on a 'strategic partnership with OpenAI'; any deterioration in this partnership or intensifying competition in cloud AI could undermine a key growth pillar. [MSFT 10-K Annual Report, Item 1. Business Overview]"
+    ],
+    "citations": [
+      "MSFT Earnings Call Transcript, Analyst, Delacroix & Sto Capital \u2014 Q3 FY2025 Earnings Call, Page 2",
+      "MSFT 10-Q Quarterly Report, Management Commentary \u2014 Q3 FY2025 10-Q, Page 2",
+      "MSFT 10-K Annual Report, Item 1. Business Overview \u2014 FY2025 Annual Report",
+      "Live Market Data \u2014 as of 2026-08-07T16:00:00Z",
+      "Calculated Ratios \u2014 derived from Live Market Data"
+    ],
+    "status": "Draft",
+    "author": "frontend",
+    "decision": null
+  },
+  {
+    "id": "0c47d3a3-b4fd-4538-ba43-a683e23af0ca",
+    "ticker": "MSFT",
+    "company": "Microsoft",
+    "thesis": "Long-Term Buy",
+    "confidence": 82,
+    "summary": "Microsoft (MSFT) presents a compelling long-term buy case anchored by durable enterprise cloud adoption, an expanding AI monetization layer, and disciplined cost management. Azure and other cloud services represent the Company's fastest-growing revenue driver, benefiting from large, long-term enterprise commitments including multi-year AI infrastructure agreements. The integration of generative AI capabilities under the Copilot brand across productivity, developer, and cloud product lines represents a multi-year monetization opportunity layered on top of an existing enterprise software installed base. Margin expansion in the Productivity and Business Processes segment reflects continued operating leverage in Microsoft 365 commercial subscriptions, though Copilot monetization remains nascent and its contribution to seat expansion is still emerging.",
+    "financials": [
+      {
+        "label": "Share Price (as of 2026-08-07)",
+        "value": "$512.30"
+      },
+      {
+        "label": "Market Capitalization",
+        "value": "$3.81 Trillion"
+      },
+      {
+        "label": "Trailing P/E Ratio",
+        "value": "38.1x"
+      },
+      {
+        "label": "EPS (Trailing)",
+        "value": "$12.22"
+      },
+      {
+        "label": "52-Week High / Low",
+        "value": "$530.10 / $385.20"
+      },
+      {
+        "label": "Revenue Growth (YoY)",
+        "value": "9%"
+      },
+      {
+        "label": "Gross Margin",
+        "value": "67.7%"
+      },
+      {
+        "label": "Return on Equity (ROE)",
+        "value": "35.2%"
+      },
+      {
+        "label": "Debt-to-Equity Ratio",
+        "value": "41.8"
+      },
+      {
+        "label": "Dividend Yield",
+        "value": "0.68%"
+      },
+      {
+        "label": "Trading Volume",
+        "value": "22.1 Million Shares"
+      }
+    ],
+    "risks": [
+      "Copilot monetization is explicitly described as 'nascent,' meaning AI-driven revenue uplift from seat expansion within Microsoft 365 enterprise agreements may take longer to materialize than currently priced in by the market [MSFT 10-Q Quarterly Report, Management Commentary].",
+      "Continued investment in Copilot feature development is a partial offset to margin expansion in the Productivity and Business Processes segment, creating ongoing OpEx pressure if AI adoption ramps more slowly than anticipated [MSFT Earnings Call Transcript, Analyst, Delacroix & Sto Capital].",
+      "At a trailing P/E of 38.1x on 9% revenue growth, the valuation embeds significant execution expectations; any deceleration in Azure commitments or enterprise cloud migration could compress multiples materially [Live Market Data; Calculated Ratios].",
+      "The Company's AI strategy is built on a strategic partnership with OpenAI [MSFT 10-K Annual Report, Item 1. Business Overview]; concentration of AI capability on a single external partner introduces technological, competitive, and contractual dependency risk.",
+      "With approximately 228,000 employees worldwide [MSFT 10-K Annual Report, Item 1. Business Overview], sustaining disciplined cost management at scale while simultaneously investing in AI infrastructure and Copilot development poses an ongoing operational balancing challenge.",
+      "The stock is trading approximately 3.4% below its 52-week high of $530.10, suggesting limited near-term upside buffer if macro conditions or enterprise IT spending soften [Live Market Data]."
+    ],
+    "citations": [
+      "MSFT Earnings Call Transcript, Analyst, Delacroix & Sto Capital \u2014 Q3 FY2025 Earnings Call, Page 2",
+      "MSFT 10-Q Quarterly Report, Management Commentary \u2014 Q3 FY2025 10-Q, Page 2",
+      "MSFT 10-K Annual Report, Item 1. Business Overview",
+      "Live Market Data (as of 2026-08-07T16:00:00Z)",
+      "Calculated Ratios (derived from Live Market Data)"
+    ],
+    "status": "Draft",
+    "author": "Unknown",
+    "decision": null
+  },
+  {
+    "id": "07befeb0-bc77-4658-b690-6b14b508e11a",
+    "ticker": "AAPL",
+    "company": "Apple",
+    "thesis": "Long-Term Buy",
+    "confidence": 72,
+    "summary": "Apple (AAPL) presents a compelling long-term investment case anchored by its expanding, high-margin Services segment \u2014 comprising the App Store, Apple Music, iCloud, AppleCare, and licensing \u2014 which the CFO identified as an increasingly central part of the Company's growth story, driving gross margin expansion. The Company is actively rolling out Apple Intelligence, a generative AI suite integrated across its platforms, with adoption tracking in line with internal expectations per the CEO. At a $3.45T market cap and trailing P/E of 32.4x, the valuation reflects premium quality but leaves limited margin of safety, particularly given modest 3% revenue growth and meaningful concentration risks in iPhone and Greater China. The Company's capital return commitment via dividends and buybacks provides a degree of downside support for long-term holders.",
+    "financials": [
+      {
+        "label": "Share Price (as of 2026-08-07)",
+        "value": "$228.40"
+      },
+      {
+        "label": "Market Capitalization",
+        "value": "$3.45T"
+      },
+      {
+        "label": "Trailing P/E Ratio",
+        "value": "32.4x"
+      },
+      {
+        "label": "Earnings Per Share (EPS)",
+        "value": "$6.71"
+      },
+      {
+        "label": "Gross Margin",
+        "value": "45.7%"
+      },
+      {
+        "label": "Revenue Growth (TTM)",
+        "value": "3.0%"
+      },
+      {
+        "label": "Return on Equity (ROE)",
+        "value": "146.2%"
+      },
+      {
+        "label": "Debt-to-Equity Ratio",
+        "value": "154.3"
+      },
+      {
+        "label": "Dividend Yield",
+        "value": "0.44%"
+      },
+      {
+        "label": "52-Week High / Low",
+        "value": "$245.10 / $165.30"
+      },
+      {
+        "label": "Trading Volume",
+        "value": "48.9M shares"
+      }
+    ],
+    "risks": [
+      "iPhone concentration risk: A substantial portion of total net sales is derived from iPhone; a decline in demand or lengthening of the replacement cycle would have an outsized effect on total revenue. [AAPL 10-K Annual Report, Item 1A. Risk Factors]",
+      "Greater China exposure: Greater China represents a significant share of both revenue and manufacturing capacity, creating concentrated geopolitical, regulatory, and currency risk. [AAPL 10-K Annual Report, Item 1A. Risk Factors]",
+      "Regulatory risk to Services revenue: Ongoing antitrust and digital-market regulatory actions in the U.S., EU, and other jurisdictions directly target App Store commission structures and platform practices that are central to Services revenue and margin. [AAPL 10-K Annual Report, Item 1A. Risk Factors]",
+      "Competitive and innovation risk: Results depend on continued consumer demand for new product and feature introductions, including the pace and reception of Apple Intelligence features relative to competitors. [AAPL 10-K Annual Report, Item 1A. Risk Factors]",
+      "Foreign exchange exposure: A majority of net sales are generated outside the United States, exposing reported results to currency translation risk. [AAPL 10-K Annual Report, Item 1A. Risk Factors]",
+      "Manufacturing concentration: A significant portion of products are assembled by a limited number of contract manufacturers concentrated in a small number of countries, creating labor, trade policy, and operational disruption risk. [AAPL 10-K Annual Report, Item 1A. Risk Factors]",
+      "Valuation risk: At 32.4x trailing earnings and only 3% revenue growth, the stock offers limited margin of safety if Services growth decelerates or iPhone demand disappoints. [Live Market Data; Calculated Ratios]"
+    ],
+    "citations": [
+      "AAPL Earnings Call Transcript, Prepared Remarks (Condensed)",
+      "AAPL 10-K Annual Report, Item 1A. Risk Factors",
+      "AAPL 10-K Annual Report, Item 1. Business Overview",
+      "Live Market Data (as of 2026-08-07)",
+      "Calculated Ratios"
+    ],
+    "status": "Draft",
+    "author": "Unknown",
+    "decision": null
+  },
+  {
+    "id": "02e1cf69-7409-4703-8cfc-bd0cb417beda",
+    "ticker": "NVDA",
+    "company": "NVIDIA",
+    "thesis": "Long-Term Buy",
+    "confidence": 72,
+    "summary": "NVIDIA Corporation is the dominant provider of AI accelerator GPUs and networking infrastructure, with its data center segment now the primary revenue driver fueled by hyperscale cloud and enterprise demand for generative AI infrastructure. The company's CUDA software ecosystem represents a formidable and durable competitive moat, creating meaningful switching costs that entrench customer workloads on NVIDIA hardware. With 114% trailing revenue growth, a 75% gross margin, and a 91.5% return on equity, the financial profile is exceptional, though the current trailing P/E of 64.2x reflects elevated expectations for sustained multi-year AI capital expenditure that introduce meaningful valuation risk. Investors must weigh this compelling growth narrative against material risks including customer concentration, export control headwinds in China, competitive pressure from custom silicon, and supply chain concentration in Taiwan.",
+    "financials": [
+      {
+        "label": "Share Price (as of 2026-08-07)",
+        "value": "$141.22"
+      },
+      {
+        "label": "Market Capitalization",
+        "value": "$3.47 trillion"
+      },
+      {
+        "label": "Trailing P/E Ratio",
+        "value": "64.2x"
+      },
+      {
+        "label": "EPS (Trailing)",
+        "value": "$2.94"
+      },
+      {
+        "label": "Revenue Growth (YoY)",
+        "value": "114%"
+      },
+      {
+        "label": "Gross Margin",
+        "value": "75.0%"
+      },
+      {
+        "label": "Return on Equity (ROE)",
+        "value": "91.5%"
+      },
+      {
+        "label": "Debt-to-Equity Ratio",
+        "value": "17.2x"
+      },
+      {
+        "label": "52-Week High",
+        "value": "$152.89"
+      },
+      {
+        "label": "52-Week Low",
+        "value": "$86.62"
+      },
+      {
+        "label": "Trading Volume (as of data date)",
+        "value": "210.45 million shares"
+      },
+      {
+        "label": "Dividend Yield",
+        "value": "None"
+      }
+    ],
+    "risks": [
+      "Customer concentration: A small number of hyperscale cloud and infrastructure customers account for a substantial and growing share of data center revenue; the loss of any one could materially affect results. [NVDA 10-K Annual Report, Item 1A. Risk Factors]",
+      "Export controls and geopolitical risk: U.S. government restrictions on exports of advanced AI accelerators to China and potentially other markets have already reduced addressable revenue and may be tightened further. [NVDA 10-K Annual Report, Item 1A. Risk Factors]",
+      "Custom silicon / competitive risk: Large cloud customers \u2014 including Google (TPU) and Amazon (Trainium/Inferentia) \u2014 are investing in internally designed AI accelerators that could reduce reliance on merchant GPU suppliers such as NVIDIA over time. [NVDA 10-K Annual Report, Item 1A. Risk Factors; NVDA 10-K Annual Report, Competitive Landscape]",
+      "Supply chain concentration: NVIDIA depends on a limited number of external foundry and advanced packaging partners, with particular geographic concentration risk in Taiwan, creating exposure to capacity constraints. [NVDA 10-K Annual Report, Item 1A. Risk Factors]",
+      "Valuation and demand-cycle sensitivity: The current market capitalization of ~$3.47 trillion and trailing P/E of 64.2x reflects expectations of sustained multi-year AI infrastructure investment; a slowdown in hyperscaler capital expenditure could disproportionately impact results and the stock price. [NVDA 10-K Annual Report, Item 1A. Risk Factors; Live Market Data]",
+      "Product transition risk: Revenue depends on successful, well-timed GPU architecture transitions; manufacturing yield delays or design validation issues could shift revenue between fiscal periods. [NVDA 10-K Annual Report, Item 1A. Risk Factors]",
+      "Intellectual property and litigation risk: NVIDIA is periodically subject to patent infringement claims and export-control enforcement inquiries, which can result in costly litigation or operational restrictions. [NVDA 10-K Annual Report, Item 1A. Risk Factors]"
+    ],
+    "citations": [
+      "NVDA 10-K Annual Report, Item 1A. Risk Factors",
+      "NVDA 10-K Annual Report, Item 1. Business Overview",
+      "NVDA 10-K Annual Report, Competitive Landscape",
+      "Live Market Data (as of 2026-08-07)",
+      "Calculated Ratios (derived from Live Market Data)"
+    ],
+    "status": "Draft",
+    "author": "Unknown",
+    "decision": null
+  },
+  {
     "id": "d1cd51c5-1995-488d-a325-3184485832bc",
     "ticker": "NVDA",
     "company": "nvidia",
