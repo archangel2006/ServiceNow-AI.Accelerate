@@ -63,7 +63,7 @@ export async function askInto(setFn, text, _key, clearFirst = false) {
     const completedTrace = formatCompletedTrace(data.trace);
 
     // Parse response into rich UI component data (memo, comparison, metric, or text)
-    const output = parseBackendResponse(data, text);
+    const output = parseBackendResponse(data);
 
     // Update message state once response arrives
     setFn((prev) =>

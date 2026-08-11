@@ -21,6 +21,7 @@ from app.agents.entity_extractor import extract_entities_node
 from app.agents.planner import build_tool_plan
 from app.agents.executor import execute_tool_plan
 from app.agents.response_synthesizer import synthesize_response
+from app.agents.tools.memo_tool import _normalize_comparison
 
 # Agent capabilities node
 def agent_capability_node(state: AgentState) -> AgentState:
@@ -233,19 +234,74 @@ def build_tool_trace(state: AgentState) -> list[dict]:
 
 # Generate the final user-facing response and preserve tool-level trace data.
 def response_synthesizer_node(state: AgentState) -> AgentState:
-    response = synthesize_response(
-        question=state["message"],
-        tool_results=state.get("tool_results", {}),
-    )
+    tool_results = state.get("tool_results", {})
 
-    state["final_output"] = {
-        "type": "text",
-        "data": response,
-    }
+    # Detect which operations ran — using verified executor structure:
+    # tool_results = {"step_1": {"operation": "...", "result": {...}}, ...}
+    operations = {v.get("operation") for v in tool_results.values()}
+
+    if "generate_memo" in operations:
+        # memo_tool already assembled the complete canonical memo — use directly
+        memo_result = next(
+            v["result"] for v in tool_results.values()
+            if v.get("operation") == "generate_memo"
+        )
+        state["final_output"] = {"type": "memo", "data": memo_result}
+
+    elif "compare_companies" in operations:
+        compare_raw = next(
+            v["result"] for v in tool_results.values()
+            if v.get("operation") == "compare_companies"
+        )
+        # Normalize comparison for standalone compare queries (same as memo path)
+        normalized = _normalize_comparison(compare_raw)
+        explanation = synthesize_response(
+            question=state["message"],
+            tool_results=tool_results,
+        ).get("body", "")
+        state["final_output"] = {
+            "type": "comparison",
+            "data": normalized,
+            "answer": explanation,
+        }
+
+    elif "financial_ratios" in operations:
+        # Verified shape: {"ticker": "...", "ratios": {...}, "market": {...}}
+        ratios_result = next(
+            v["result"] for v in tool_results.values()
+            if v.get("operation") == "financial_ratios"
+        )
+        ticker = ratios_result.get("ticker", "")
+        ratios = ratios_result.get("ratios", {})
+        pe = ratios.get("pe_ratio")
+        # Explicit None check — preserves valid zero values
+        pe_str = f"{pe:.1f}x" if pe is not None else "n/a"
+        explanation = synthesize_response(
+            question=state["message"],
+            tool_results=tool_results,
+        ).get("body", "")
+        state["final_output"] = {
+            "type": "metric",
+            "data": {
+                "ticker": ticker,
+                "label": f"{ticker} Key Metrics",
+                "value": pe_str,
+                "ratios": ratios,
+                "market": ratios_result.get("market", {}),
+            },
+            "answer": explanation,
+        }
+
+    else:
+        # General Q&A — existing LLM text synthesis path, unchanged
+        response = synthesize_response(
+            question=state["message"],
+            tool_results=tool_results,
+        )
+        state["final_output"] = {"type": "text", "data": response}
 
     # Keep the high-level pipeline trace, then append actual tool execution steps.
     state["trace_steps"] = state.get("trace_steps", []) + build_tool_trace(state)
-
     state["trace_steps"] = state.get("trace_steps", []) + [
         "Generated final user-facing response"
     ]

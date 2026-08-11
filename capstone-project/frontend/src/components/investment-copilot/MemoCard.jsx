@@ -428,26 +428,34 @@ export default function MemoCard({ memo, mode, onSubmit }) {
           </div>
         )}
         {tab === "comparison" && (
-          <table className="w-full text-sm">
-            <thead>
-              <tr style={{ color: C.faint }}>
-                <th className="text-left font-normal py-1">Metric</th>
-                <th className="text-left font-normal py-1">NVDA</th>
-                <th className="text-left font-normal py-1">AMD</th>
-                <th className="text-left font-normal py-1">INTC</th>
-              </tr>
-            </thead>
-            <tbody className="font-mono">
-              {memo.comparison.map((r, i) => (
-                <tr key={i} style={{ borderTop: `1px solid ${C.lineSoft}` }}>
-                  <td className="py-1.5" style={{ color: C.muted, fontFamily: "inherit" }}>{r.metric}</td>
-                  <td className="py-1.5" style={{ color: C.text }}>{r.nvda}</td>
-                  <td className="py-1.5" style={{ color: C.text }}>{r.amd}</td>
-                  <td className="py-1.5" style={{ color: C.text }}>{r.intc}</td>
+          memo.comparison && memo.comparison.columns?.length > 0 ? (
+            <table className="w-full text-sm">
+              <thead>
+                <tr style={{ color: C.faint }}>
+                  <th className="text-left font-normal py-1">Metric</th>
+                  {memo.comparison.columns.map((col) => (
+                    <th key={col} className="text-left font-normal py-1">{col}</th>
+                  ))}
                 </tr>
-              ))}
-            </tbody>
-          </table>
+              </thead>
+              <tbody className="font-mono">
+                {memo.comparison.rows.map((r, i) => (
+                  <tr key={i} style={{ borderTop: `1px solid ${C.lineSoft}` }}>
+                    <td className="py-1.5" style={{ color: C.muted, fontFamily: "inherit" }}>{r.metric}</td>
+                    {memo.comparison.columns.map((col) => (
+                      <td key={col} className="py-1.5" style={{ color: C.text }}>
+                        {r[col] ?? "n/a"}
+                      </td>
+                    ))}
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          ) : (
+            <div className="text-sm" style={{ color: C.muted }}>
+              Comparison data unavailable for this memo.
+            </div>
+          )
         )}
         {tab === "risks" && (
           <ul className="space-y-2">

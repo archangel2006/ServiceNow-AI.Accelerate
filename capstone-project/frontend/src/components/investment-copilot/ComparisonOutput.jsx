@@ -14,18 +14,23 @@ function formatMarkdownText(text) {
 export default function ComparisonOutput({ data }) {
   if (!data) return null;
 
-  // Determine headers dynamically if present, or infer from rows
-  let headers = data.headers;
+  // Prefer data.columns (new backend format: display names like "NVIDIA", "Microsoft")
+  // Fall back to data.headers for legacy shape, then infer from row keys.
+  let headers = data.columns || data.headers;
   if (!headers && data.rows && data.rows.length > 0) {
-    const keys = Object.keys(data.rows[0]);
+    const keys = Object.keys(data.rows[0]).filter((k) => k !== "metric" && k !== "label");
     headers = keys.map((k) => k.toUpperCase());
   }
   if (!headers || headers.length === 0) {
-    headers = ["Metric", "NVDA", "AMD", "INTC"];
+    return (
+      <div className="rounded-lg border p-4" style={{ borderColor: C.line, background: C.panel }}>
+        <div className="text-sm" style={{ color: C.muted }}>Comparison data unavailable.</div>
+      </div>
+    );
   }
 
-  // Ensure first header is "Metric"
-  const colHeaders = headers[0].toLowerCase() === "metric" ? headers.slice(1) : headers;
+  // Ensure first header is "Metric" label
+  const colHeaders = headers[0]?.toLowerCase() === "metric" ? headers.slice(1) : headers;
   const formattedNote = formatMarkdownText(data.note);
 
   return (

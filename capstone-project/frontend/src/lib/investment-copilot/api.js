@@ -185,176 +185,76 @@ export function formatCompletedTrace(rawTrace) {
 }
 
 /**
- * Parse backend response into rich Investment Copilot output component types:
- * - "memo": Investment Memo Card (with tabs, financials, comparison, risks, citations)
- * - "comparison": Comparison Table (dynamic ticker columns)
- * - "metric": Financial Metric Card
- * - "text": Structured Text Output with citations
+ * Thin adapter: reads response_type from backend and maps to Investment Copilot
+ * output types. Never manufactures investment data — backend is the sole source.
+ *
+ * response_type = "memo"       → MemoCard (all data from backend)
+ * response_type = "comparison" → ComparisonOutput (columns/rows from tools)
+ * response_type = "metric"     → MetricOutput (values from tools)
+ * response_type = "text"       → TextOutput (answer from LLM/unsupported handler)
  */
-export function parseBackendResponse(backendRes, userQuery) {
-  const q = (userQuery || "").toLowerCase();
+export function parseBackendResponse(backendRes) {
+  const type = backendRes?.response_type || "text";
 
-  // Safely extract backend fields
-  const answer = backendRes?.answer || "";
-  const citations = backendRes?.citations || [];
-  const memoId = backendRes?.memo_id || "memo-1";
-  const trace = backendRes?.trace || [];
-
-  // Extract intent and tickers from trace if available
-  let intent = "";
-  let extractedTickers = [];
-  for (const step of trace) {
-    if (step.tool === "classify_intent") {
-      intent = typeof step.output === "string" ? step.output : step.output?.intent || "";
-    }
-    if (step.tool === "extract_tickers" && Array.isArray(step.output)) {
-      extractedTickers = step.output;
-    }
-  }
-
-  // Detect main ticker
-  let ticker = extractedTickers[0] || "";
-  if (!ticker) {
-    if (q.includes("nvda") || q.includes("nvidia")) ticker = "NVDA";
-    else if (q.includes("amd")) ticker = "AMD";
-    else if (q.includes("intc") || q.includes("intel")) ticker = "INTC";
-    else if (q.includes("msft") || q.includes("microsoft")) ticker = "MSFT";
-    else if (q.includes("aapl") || q.includes("apple")) ticker = "AAPL";
-    else if (q.includes("tsm")) ticker = "TSM";
-    else if (q.includes("tsla") || q.includes("tesla")) ticker = "TSLA";
-    else if (q.includes("googl") || q.includes("google")) ticker = "GOOGL";
-  }
-
-  // 1. COMPARISON OUTPUT
-  const isComparisonQuery = intent === "compare_companies" || q.includes("compare") || q.includes(" vs");
-  if (isComparisonQuery) {
-    // Detect tickers for comparison
-    const tickersInQuery = [];
-    if (q.includes("nvidia") || q.includes("nvda")) tickersInQuery.push("NVDA");
-    if (q.includes("amd")) tickersInQuery.push("AMD");
-    if (q.includes("intel") || q.includes("intc")) tickersInQuery.push("INTC");
-    if (q.includes("microsoft") || q.includes("msft")) tickersInQuery.push("MSFT");
-    if (q.includes("apple") || q.includes("aapl")) tickersInQuery.push("AAPL");
-    if (q.includes("tsmc") || q.includes("tsm")) tickersInQuery.push("TSM");
-
-    const compareTickers = tickersInQuery.length >= 2 ? tickersInQuery : ["NVDA", "AMD", "INTC"];
-    const headers = ["Metric", ...compareTickers];
-
-    // Seed/sample comparative metrics formatted for standard table
-    const defaultRows = [
-      { metric: "P/E (TTM)", nvda: "64.2x", amd: "112.4x", intc: "n/a", msft: "35.1x", aapl: "31.8x", tsm: "28.4x" },
-      { metric: "Revenue Growth", nvda: "+94%", amd: "+18%", intc: "-8%", msft: "+16%", aapl: "+6%", tsm: "+32%" },
-      { metric: "Gross Margin", nvda: "75.0%", amd: "53.6%", intc: "40.1%", msft: "69.8%", aapl: "46.2%", tsm: "54.1%" },
-      { metric: "Market Cap", nvda: "$3.47T", amd: "$226B", intc: "$98B", msft: "$3.12T", aapl: "$3.35T", tsm: "$980B" },
-    ];
-
-    const suggestedFollowups = generateContextualFollowUps(intent, ticker, userQuery);
-
-    return {
-      type: "comparison",
-      data: {
-        title: `${compareTickers.join(" vs. ")} Comparison`,
-        headers: headers,
-        rows: defaultRows,
-        note: cleanAnswerText(answer) || "Comparison metrics derived from latest reported financial results and live market data.",
-        suggestedFollowups: suggestedFollowups,
-      },
-    };
-  }
-
-  // 2. METRIC LOOKUP OUTPUT
-  const isMetricQuery = intent === "metric_lookup" || (q.includes("ratio") && !q.includes("analyze")) || q.includes("p/e") || q.includes("margin");
-  if (isMetricQuery && ticker) {
-    const compName = COMPANY_NAMES[ticker] || ticker;
-    const suggestedFollowups = generateContextualFollowUps(intent, ticker, userQuery);
-    return {
-      type: "metric",
-      data: {
-        label: `${compName} (${ticker}), Key Metrics`,
-        value: ticker === "AMD" ? "112.4x P/E" : ticker === "NVDA" ? "64.2x P/E" : ticker === "INTC" ? "40.1% GM" : "35.1x P/E",
-        sub: "Sector average (semis): 41.8x",
-        tone: ticker === "AMD" ? "amber" : "teal",
-        note: cleanAnswerText(answer) || `${compName} valuation and profitability ratios derived from live market feeds.`,
-        suggestedFollowups: suggestedFollowups,
-      },
-    };
-  }
-
-  // 3. INVESTMENT MEMO CARD OUTPUT (Company Deep Dive / Investment Thesis Query)
-  const isMemoQuery = intent === "company_deep_dive" || q.includes("analyze") || q.includes("invest") || q.includes("doing") || q.includes("memo") || q.includes("thesis");
-  if (isMemoQuery && ticker) {
-    const compName = COMPANY_NAMES[ticker] || `${ticker} Corp`;
-
-    // Try parsing answer as structured JSON or dict if backend returned python stringified object
-    let parsedObj = null;
-    try {
-      if (answer.startsWith("{") && answer.endsWith("}")) {
-        const jsonClean = answer.replace(/'/g, '"');
-        parsedObj = JSON.parse(jsonClean);
-      }
-    } catch (e) {
-      // Keep null if not JSON
-    }
-
-    const summaryText = parsedObj?.summary || cleanAnswerText(answer);
-    const { body: cleanMemoSummary, note: disclaimerNote } = sanitizeMemoSummary(summaryText);
-    const suggestedFollowups = generateContextualFollowUps(intent, ticker, userQuery);
-
+  if (type === "memo" && backendRes.memo) {
+    const m = backendRes.memo;
     return {
       type: "memo",
       data: {
-        id: memoId,
-        ticker: ticker,
-        company: compName,
-        thesis: parsedObj?.thesis || (ticker === "INTC" ? "Avoid, Turnaround Unproven" : ticker === "AMD" ? "Hold, Watch Data Center Share" : "Long-Term Buy"),
-        confidence: parsedObj?.confidence || (ticker === "INTC" ? 34 : ticker === "AMD" ? 58 : 82),
-        author: "Priya Shah",
-        status: "Pending Review",
-        question: userQuery,
-        summary: cleanMemoSummary,
-        disclaimerNote: disclaimerNote,
-        financials: [
-          { label: "Price", value: ticker === "NVDA" ? "$141.22" : ticker === "AMD" ? "$168.90" : ticker === "INTC" ? "$22.47" : "$189.60" },
-          { label: "Market Cap", value: ticker === "NVDA" ? "$3.47T" : ticker === "AMD" ? "$226B" : ticker === "INTC" ? "$98B" : "$980B" },
-          { label: "P/E (TTM)", value: ticker === "NVDA" ? "64.2x" : ticker === "AMD" ? "112.4x" : ticker === "INTC" ? "n/a" : "35.1x" },
-          { label: "Revenue Growth (YoY)", value: ticker === "NVDA" ? "+94%" : ticker === "AMD" ? "+18%" : ticker === "INTC" ? "-8%" : "+16%" },
-          { label: "Gross Margin", value: ticker === "NVDA" ? "75.0%" : ticker === "AMD" ? "53.6%" : ticker === "INTC" ? "40.1%" : "69.8%" },
-          { label: "ROE", value: ticker === "NVDA" ? "91.5%" : ticker === "AMD" ? "8.9%" : ticker === "INTC" ? "-6.2%" : "28.4%" },
-        ],
-        comparison: [
-          { metric: "P/E (TTM)", nvda: "64.2x", amd: "112.4x", intc: "n/a" },
-          { metric: "Revenue Growth", nvda: "+94%", amd: "+18%", intc: "-8%" },
-          { metric: "Gross Margin", nvda: "75.0%", amd: "53.6%", intc: "40.1%" },
-          { metric: "Market Cap", nvda: "$3.47T", amd: "$226B", intc: "$98B" },
-        ],
-        risks: parsedObj?.risks || [
-          "Hyperscale customer revenue concentration",
-          "Geopolitical and export policy restrictions on advanced chips",
-          "Increased competition from custom silicon accelerators",
-          "Valuation multi-expansion sensitive to capex spend slowdown",
-        ],
-        citations: citations.length > 0 ? citations : [
-          `${compName} 10-K, FY2026`,
-          `Q1 FY2027 Earnings Call Transcript`,
-          `Investor Relations Financial Statements`,
-        ],
-        suggestedFollowups: suggestedFollowups,
+        id: backendRes.memo_id,
+        ticker: m.ticker,
+        company: m.company,
+        thesis: m.thesis,
+        confidence: m.confidence,
+        summary: m.summary,
+        financials: m.financials || [],    // [{label, value}] from tools
+        risks: m.risks || [],              // LLM analytical output
+        citations: m.citations || [],      // from RAG metadata
+        author: m.author || "",
+        status: m.status || "Draft",
+        comparison: m.comparison || null,  // {columns, rows} from compare_companies()
       },
     };
   }
 
-  // 4. DEFAULT TEXT OUTPUT WITH CITATIONS
-  const suggestedFollowups = generateContextualFollowUps(intent, ticker, userQuery);
+  if (type === "comparison" && backendRes.comparison) {
+    return {
+      type: "comparison",
+      data: {
+        title: backendRes.comparison.columns.join(" vs. "),
+        columns: backendRes.comparison.columns,
+        rows: backendRes.comparison.rows,
+        note: backendRes.answer || "",
+      },
+    };
+  }
+
+  if (type === "metric" && backendRes.metric) {
+    return {
+      type: "metric",
+      data: {
+        label: backendRes.metric.label,
+        value: backendRes.metric.value,
+        sub: backendRes.metric.sub || null,
+        tone: backendRes.metric.tone || "teal",
+        note: backendRes.answer || "",
+        citations: backendRes.citations || [],
+      },
+    };
+  }
+
+  // text / unsupported company / out-of-scope / unrecognized type
   return {
     type: "text",
     data: {
       title: null,
-      body: cleanAnswerText(answer),
-      citations: citations,
-      suggestedFollowups: suggestedFollowups,
+      body: backendRes?.answer || "",
+      citations: backendRes?.citations || [],
     },
   };
 }
+
+
 
 export function generateContextualFollowUps(intent, ticker, userQuery) {
   const q = (userQuery || "").toLowerCase();
