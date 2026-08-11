@@ -63,7 +63,11 @@ def synthesize_memo(ticker: str, company: str, grounding: list[dict], market_dat
     relative positioning qualitatively, but must NOT reproduce the table.
     """
     grounding_text = "\n\n".join(f"[{g['citation']}]\n{g['text']}" for g in grounding)
-    history_text = "\n".join(f"{m['role']}: {m['text']}" for m in chat_history) if chat_history else "(none)"
+
+    history_text = "\n".join(
+        f"{m.get('role', 'unknown')}: {m.get('content', m.get('text', ''))}"
+        for m in chat_history
+    ) if chat_history else "(none)"
 
     user_message = f"""Company: {company} ({ticker})
 

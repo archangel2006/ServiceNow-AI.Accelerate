@@ -29,6 +29,8 @@ INTENT_DESCRIPTIONS = {
         "Request is unrelated to supported investment research workflows",
     "agent_capability": 
         "Questions about the agent, its identity, capabilities, supported companies, or how it works",
+    "casual_conversation":
+    "Brief greetings, gratitude, acknowledgements, confirmations, or farewells",
 }
 
 
@@ -72,14 +74,31 @@ Allowed intents:
 {intent_help}
 
 Rules:
+
 - Return every distinct intent present.
 - Return each intent at most once.
 - Preserve the order of the user's tasks.
 - Do not invent tasks.
+
 - Use agent_capability for questions about what the agent is,
   what it can do, or which companies it can analyze.
+
+- Use casual_conversation ONLY for brief conversational messages
+  such as "hi", "hello", "thanks", "thank you", "okay", "ok",
+  "got it", "sounds good", "great", "perfect", or "bye".
+
+- Do NOT use casual_conversation for open-ended social conversation,
+  personal questions, life advice, entertainment, or general chat.
+  Those should be classified as out_of_scope unless they are clearly
+  related to investment research.
+
+- Do not use casual_conversation when the user is asking an
+  investment-related question, even if the message contains
+  conversational language.
+
 - Use out_of_scope only when the user's requested task itself
-  is unrelated to investment research.
+  is unrelated to investment research or the supported agent
+  capabilities.
 """,
         user_message=state["message"],
         tool_schema=schema,

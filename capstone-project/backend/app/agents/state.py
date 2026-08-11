@@ -24,8 +24,6 @@ class AgentState(TypedDict):
     unavailable_companies: list[str]
 
     # Memory
-    memory_hit: bool
-    memory_answer: Optional[str]
     memo: Optional[dict]
 
     # Tool planning + execution

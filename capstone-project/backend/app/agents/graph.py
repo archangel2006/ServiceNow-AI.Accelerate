@@ -23,6 +23,7 @@ from app.agents.executor import execute_tool_plan
 from app.agents.response_synthesizer import synthesize_response
 from app.agents.tools.memo_tool import _normalize_comparison
 
+
 # Agent capabilities node
 def agent_capability_node(state: AgentState) -> AgentState:
     """Answer questions about the agent's capabilities."""
@@ -45,6 +46,42 @@ def agent_capability_node(state: AgentState) -> AgentState:
 
     state["trace_steps"] = state.get("trace_steps", []) + [
         "Agent capability request handled"
+    ]
+
+    return state
+
+# Casual conversation node
+def casual_conversation_node(state: AgentState) -> AgentState:
+    """Handle brief conversational acknowledgements without using tools."""
+
+    message = state["message"].strip().lower()
+
+    if message in {"hi", "hello", "hey"}:
+        response = "Hi! What would you like me to analyze?"
+
+    elif message in {"thanks", "thank you", "thx"}:
+        response = "You're welcome! Happy to help."
+
+    elif message in {"okay", "ok", "got it", "sounds good", "great", "perfect"}:
+        response = "Sounds good. Let me know what you'd like to analyze next."
+
+    elif message in {"bye", "goodbye", "see you"}:
+        response = "Goodbye! I'm here whenever you need investment research."
+
+    else:
+        response = "Happy to help. What would you like to analyze?"
+
+    state["final_output"] = {
+        "type": "text",
+        "data": {
+            "title": None,
+            "body": response,
+            "citations": [],
+        },
+    }
+
+    state["trace_steps"] = state.get("trace_steps", []) + [
+        "Casual conversation handled"
     ]
 
     return state
@@ -84,6 +121,9 @@ def route_after_intent(state: AgentState) -> str:
 
     if intents == ["out_of_scope"]:
         return "out_of_scope"
+
+    if intents == ["casual_conversation"]:
+        return "casual_conversation"
 
     return "supported"
 
@@ -315,6 +355,7 @@ def build_graph():
     graph = StateGraph(AgentState)
 
     # Register Application nodes
+    graph.add_node("casual_conversation", casual_conversation_node)
     graph.add_node("agent_capability", agent_capability_node)
     graph.add_node("role_router", role_router_node)
     graph.add_node("intent_classifier", classify_intent)
@@ -333,12 +374,14 @@ def build_graph():
     graph.add_edge(START, "role_router")
     graph.add_edge("role_router", "intent_classifier")
 
+
     # Intent-based routing
     graph.add_conditional_edges(
         "intent_classifier",
         route_after_intent,
         {
             "agent_capability": "agent_capability",
+            "casual_conversation": "casual_conversation",
             "supported": "entity_extractor",
             "out_of_scope": "out_of_scope",
         },
@@ -360,6 +403,7 @@ def build_graph():
     graph.add_edge("executor", "response_synthesizer")
     graph.add_edge("response_synthesizer", END)
 
+    graph.add_edge("casual_conversation", END)
     graph.add_edge("agent_capability", END)
     graph.add_edge("unsupported_company", END)
     graph.add_edge("out_of_scope", END)

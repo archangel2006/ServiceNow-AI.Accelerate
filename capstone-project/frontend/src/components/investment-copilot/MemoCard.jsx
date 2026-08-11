@@ -108,6 +108,37 @@ export default function MemoCard({ memo, mode, onSubmit }) {
     if (!printWindow) return;
 
     const formattedSummary = formatMarkdownToHtml(cleanSummary);
+    const comparisonColumns = memo.comparison?.columns || [];
+    const comparisonRows = memo.comparison?.rows || [];
+
+    const comparisonSection = comparisonRows.length > 0 && comparisonColumns.length > 0
+      ? `
+          <div class="section">
+            <div class="section-title">Peer Comparison</div>
+            <table>
+              <thead>
+                <tr>
+                  <th>Metric</th>
+                  ${comparisonColumns.map((col) => `<th>${col}</th>`).join("")}
+                </tr>
+              </thead>
+              <tbody style="font-family: monospace;">
+                ${comparisonRows.map((row) => `
+                  <tr>
+                    <td style="font-family: sans-serif; color: #5E6A80;">${row.metric}</td>
+                    ${comparisonColumns.map((col) => `<td>${row[col] ?? "n/a"}</td>`).join("")}
+                  </tr>
+                `).join("")}
+              </tbody>
+            </table>
+          </div>
+        `
+      : `
+          <div class="section">
+            <div class="section-title">Peer Comparison</div>
+            <div style="color: #5E6A80; font-size: 14px;">Comparison data is unavailable.</div>
+          </div>
+        `;
 
     const html = `
       <html>
@@ -277,29 +308,7 @@ export default function MemoCard({ memo, mode, onSubmit }) {
             </div>
           </div>
 
-          <div class="section">
-            <div class="section-title">Peer Comparison</div>
-            <table>
-              <thead>
-                <tr>
-                  <th>Metric</th>
-                  <th>NVDA</th>
-                  <th>AMD</th>
-                  <th>INTC</th>
-                </tr>
-              </thead>
-              <tbody style="font-family: monospace;">
-                ${memo.comparison.map(r => `
-                  <tr>
-                    <td style="font-family: sans-serif; color: #5E6A80;">${r.metric}</td>
-                    <td>${r.nvda}</td>
-                    <td>${r.amd}</td>
-                    <td>${r.intc}</td>
-                  </tr>
-                `).join("")}
-              </tbody>
-            </table>
-          </div>
+          ${comparisonSection}
 
           <div class="section">
             <div class="section-title">Risk Assessment</div>

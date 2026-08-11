@@ -1,4 +1,5 @@
 from fastapi import APIRouter
+from app.memory.chat_memory import get_history, add_turn
 
 from app.models.schemas import (
     ChatRequest, ChatResponse,
@@ -8,18 +9,21 @@ from app.agents.graph import app_graph
 
 router = APIRouter()
 
-
 @router.post("/research", response_model=ChatResponse)
 def chat_research(payload: ChatRequest):
+    session_id = payload.session_id
+
     state = {
         "role": "analyst",
         "message": payload.message,
-        "session_history": [],
-        "case_id": payload.session_id,
+        "session_history": get_history(session_id),
+        "case_id": session_id,
         "author": "Priya Shah",
     }
 
     result = app_graph.invoke(state)
+
+    response_text = ""
 
     final_output = result.get("final_output", {})
     output_type = final_output.get("type", "text")
@@ -37,6 +41,20 @@ def chat_research(payload: ChatRequest):
         else:
             trace.append(step)
 
+    assistant_text = data.get("body", "") or final_output.get("answer", "")
+
+    add_turn(
+        session_id,
+        "user",
+        payload.message,
+    )
+
+    add_turn(
+        session_id,
+        "assistant",
+        assistant_text,
+    )
+
     if output_type == "memo":
         comp = data.get("comparison", {})
         return ChatResponse(
@@ -50,7 +68,10 @@ def chat_research(payload: ChatRequest):
                 thesis=data.get("thesis", ""),
                 confidence=data.get("confidence", 0),
                 summary=data.get("summary", ""),
-                financials=[FinancialItem(**f) for f in data.get("financials", [])],
+                financials=[
+                    FinancialItem(**f)
+                    for f in data.get("financials", [])
+                ],
                 risks=data.get("risks", []),
                 citations=data.get("citations", []),
                 author=data.get("author", ""),
@@ -86,7 +107,6 @@ def chat_research(payload: ChatRequest):
             ),
         )
 
-    # text / unsupported / out-of-scope — existing behavior preserved
     return ChatResponse(
         response_type="text",
         trace=trace,

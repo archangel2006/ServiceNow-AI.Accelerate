@@ -10,6 +10,8 @@ ANALYST_INTENTS = [
     "metric_lookup",
     "generate_memo",
     "out_of_scope",
+    "agent_capability",
+    "casual_conversation", 
 ]
 
 
@@ -18,6 +20,8 @@ MANAGER_INTENTS = [
     "ask_followup",
     "approve_reject",
     "out_of_scope",
+    "agent_capability",
+    "casual_conversation",
 ]
 
 
