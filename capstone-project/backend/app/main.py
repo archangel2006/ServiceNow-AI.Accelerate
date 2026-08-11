@@ -1,7 +1,7 @@
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from app.config import settings
-from app.api import routes_chat, routes_memos, routes_auth
+from app.api import routes_chat
 
 # app: FastAPI entrypoint, wires up routers + CORS for the Next.js frontend --
 
@@ -15,9 +15,7 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
-app.include_router(routes_auth.router, prefix="/auth", tags=["auth"])
 app.include_router(routes_chat.router, prefix="/chat", tags=["chat"])
-app.include_router(routes_memos.router, prefix="/memos", tags=["memos"])
 
 
 # route: simple health check for uptime monitoring ------------------------

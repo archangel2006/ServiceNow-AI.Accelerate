@@ -1,5 +1,88 @@
 [
   {
+    "id": "ec94892d-4509-4c0e-a751-671775df2706",
+    "ticker": "AAPL",
+    "company": "apple",
+    "thesis": "Long-Term Buy",
+    "confidence": 72,
+    "summary": "Apple presents a compelling long-term investment case anchored by its expanding, high-margin Services segment \u2014 which management explicitly identified as an increasingly central growth driver \u2014 and a demonstrated commitment to shareholder capital returns through dividends and buybacks. Gross margin expansion, driven by favorable Services mix, supports a structurally improving profitability profile despite modest near-term top-line growth relative to megacap peers. The stock trades at a discount to its large-cap technology peers on a price-to-earnings basis, which may reflect the market's cautious stance on muted near-term revenue growth, yet Apple's dominant ecosystem positioning and early-stage Apple Intelligence rollout provide credible medium-term catalysts. The combination of a durable brand moat, strong return on equity, and an ongoing AI integration narrative underpins the long-term buy thesis, though execution risks and regulatory headwinds temper conviction.",
+    "risks": [
+      "iPhone concentration risk: As disclosed in the 10-K Risk Factors, a substantial portion of Apple's total net sales derives from a single product category. Any sustained decline in iPhone demand or elongation of consumer replacement cycles would exert outsized pressure on total revenue, a risk that appears more acute given the currently modest pace of top-line growth observed in market data.",
+      "China geopolitical and supply chain risk: The 10-K explicitly identifies Greater China as a significant contributor to both revenue and manufacturing capacity, creating a dual-sided concentration risk. Escalating trade policy tensions, regulatory actions within China, or currency volatility in the region could materially impair both the cost structure and the demand outlook simultaneously.",
+      "Regulatory risk to Services margin: The 10-K cites active antitrust and digital-market regulatory proceedings across the United States, European Union, and other jurisdictions directly targeting App Store commission structures and platform practices \u2014 the very mechanisms underpinning Services revenue and its premium margin profile. An adverse regulatory outcome could structurally reduce the margin advantage that management highlighted as a key growth driver.",
+      "Apple Intelligence competitive and adoption risk: Management noted Apple Intelligence adoption trends are tracking in line with internal expectations, but the 10-K warns that results depend on continued consumer demand for new features and the pace and reception of Apple Intelligence relative to competitors. Given the rapidly evolving generative AI landscape, any perception of feature lag could weigh on upgrade cycle momentum.",
+      "Manufacturing concentration risk: The 10-K flags that a significant portion of products are assembled by a limited number of contract manufacturers in a small number of countries, creating meaningful exposure to labor disruption, trade policy shifts, and operational risk \u2014 a concern that intersects with the broader China supply chain exposure noted above.",
+      "Foreign exchange translation risk: With a majority of net sales generated outside the United States, as noted in the 10-K Risk Factors, reported financial results remain sensitive to currency translation headwinds, which can obscure underlying business performance particularly during periods of U.S. dollar strength."
+    ],
+    "financials": [
+      {
+        "label": "Price",
+        "value": "$228.40"
+      },
+      {
+        "label": "Market Cap",
+        "value": "$3.45T"
+      },
+      {
+        "label": "P/E (TTM)",
+        "value": "32.4x"
+      },
+      {
+        "label": "Revenue Growth (YoY)",
+        "value": "3.0%"
+      },
+      {
+        "label": "Gross Margin",
+        "value": "45.7%"
+      },
+      {
+        "label": "ROE",
+        "value": "146.2%"
+      }
+    ],
+    "comparison": {
+      "columns": [
+        "NVIDIA",
+        "Microsoft",
+        "Apple"
+      ],
+      "rows": [
+        {
+          "metric": "P/E (TTM)",
+          "NVIDIA": "64.2x",
+          "Microsoft": "38.1x",
+          "Apple": "32.4x"
+        },
+        {
+          "metric": "Revenue Growth",
+          "NVIDIA": "114.0%",
+          "Microsoft": "9.0%",
+          "Apple": "3.0%"
+        },
+        {
+          "metric": "Gross Margin",
+          "NVIDIA": "75.0%",
+          "Microsoft": "67.7%",
+          "Apple": "45.7%"
+        },
+        {
+          "metric": "ROE",
+          "NVIDIA": "91.5%",
+          "Microsoft": "35.2%",
+          "Apple": "146.2%"
+        }
+      ]
+    },
+    "citations": [
+      "AAPL Earnings Call Transcript, Prepared Remarks (Condensed)",
+      "AAPL 10-K Annual Report, Item 1A. Risk Factors",
+      "AAPL 10-K Annual Report, Item 1. Business Overview"
+    ],
+    "author": "Priya Shah",
+    "status": "Draft",
+    "decision": null
+  },
+  {
     "id": "4809a7f4-dd30-456b-a2b9-e27a1010b5df",
     "ticker": "AAPL",
     "company": "apple",
