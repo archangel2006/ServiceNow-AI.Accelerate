@@ -184,17 +184,33 @@ export function formatCompletedTrace(rawTrace) {
   return steps;
 }
 
+function extractTickerFromBackendResponse(backendRes) {
+  if (backendRes?.memo?.ticker) return backendRes.memo.ticker;
+  if (backendRes?.metric?.ticker) return backendRes.metric.ticker;
+  if (Array.isArray(backendRes?.trace)) {
+    for (const step of backendRes.trace) {
+      if (step.input?.ticker) return step.input.ticker;
+      if (Array.isArray(step.input?.tickers) && step.input.tickers[0]) return step.input.tickers[0];
+      if (step.output?.ticker) return step.output.ticker;
+    }
+  }
+  const text = (backendRes?.answer || "") + (backendRes?.memo?.company || "");
+  const lower = text.toLowerCase();
+  if (lower.includes("nvidia") || lower.includes("nvda")) return "NVDA";
+  if (lower.includes("microsoft") || lower.includes("msft")) return "MSFT";
+  if (lower.includes("apple") || lower.includes("aapl")) return "AAPL";
+  return "";
+}
+
 /**
  * Thin adapter: reads response_type from backend and maps to Investment Copilot
  * output types. Never manufactures investment data — backend is the sole source.
- *
- * response_type = "memo"       → MemoCard (all data from backend)
- * response_type = "comparison" → ComparisonOutput (columns/rows from tools)
- * response_type = "metric"     → MetricOutput (values from tools)
- * response_type = "text"       → TextOutput (answer from LLM/unsupported handler)
+ * Generates 2-3 contextual follow-up chips strictly on the frontend.
  */
 export function parseBackendResponse(backendRes) {
   const type = backendRes?.response_type || "text";
+  const ticker = extractTickerFromBackendResponse(backendRes);
+  const suggestedFollowups = generateContextualFollowUps(type, ticker, backendRes?.answer || "");
 
   if (type === "memo" && backendRes.memo) {
     const m = backendRes.memo;
@@ -213,6 +229,7 @@ export function parseBackendResponse(backendRes) {
         author: m.author || "",
         status: m.status || "Draft",
         comparison: m.comparison || null,  // {columns, rows} from compare_companies()
+        suggestedFollowups: suggestedFollowups,
       },
     };
   }
@@ -225,6 +242,7 @@ export function parseBackendResponse(backendRes) {
         columns: backendRes.comparison.columns,
         rows: backendRes.comparison.rows,
         note: backendRes.answer || "",
+        suggestedFollowups: suggestedFollowups,
       },
     };
   }
@@ -239,6 +257,7 @@ export function parseBackendResponse(backendRes) {
         tone: backendRes.metric.tone || "teal",
         note: backendRes.answer || "",
         citations: backendRes.citations || [],
+        suggestedFollowups: suggestedFollowups,
       },
     };
   }
@@ -250,11 +269,10 @@ export function parseBackendResponse(backendRes) {
       title: null,
       body: backendRes?.answer || "",
       citations: backendRes?.citations || [],
+      suggestedFollowups: suggestedFollowups,
     },
   };
 }
-
-
 
 export function generateContextualFollowUps(intent, ticker, userQuery) {
   const q = (userQuery || "").toLowerCase();
@@ -280,7 +298,7 @@ export function generateContextualFollowUps(intent, ticker, userQuery) {
     followUps.push("Should we invest in NVIDIA for the next 5 years?");
     followUps.push("Summarize NVIDIA's latest earnings call");
     followUps.push("Compare NVIDIA and Microsoft");
-  } else if (q.includes("compare") || q.includes(" vs") || intent === "compare_companies") {
+  } else if (q.includes("compare") || q.includes(" vs") || intent === "comparison" || intent === "compare_companies") {
     followUps.push("Compare NVIDIA, Apple, and Microsoft");
     followUps.push("Should we invest in NVIDIA for the next 5 years?");
     followUps.push("Summarize Apple's latest earnings call");
