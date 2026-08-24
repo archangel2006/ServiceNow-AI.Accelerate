@@ -1,179 +1,298 @@
-# Investment Committee Copilot — Capstone Project
+# 💼 Investment Committee Copilot
 
-Strong, backend-first agentic research assistant for company-level investment analysis.
+> An agentic research assistant that turns a plain-language investment question into a grounded, structured answer — backed by retrieved filings, live market data, and deterministic tools, never by the model's own memory.
 
-This repository implements an agentic AI pipeline that grounds language-model analysis in retrieved evidence and factual market data to produce structured investment research outputs (comparisons, metric lookups, and investment memos). The README strictly summarizes the code in the `backend/` service and documents the agent workflow, research tool layer, RAG layer, memory, guardrails, example queries, and deployment notes.
+---
 
-**About**:
-- **Problem & Motivation:** Investment research requires combining quantitative market data, extracted evidence from documents, and human-quality analytical synthesis. This project demonstrates a safe, tool-backed agent architecture that separates deterministic data retrieval/execution from LLM-based analysis so factual values are never hallucinated and memos remain grounded.
+## The Problem
 
-**Key Features** (one-line explanations):
-- **Company analysis:** Deep-dive company research grounded in RAG + market data.
-- **Company comparison:** Structured peer comparisons using market and ratio tools.
-- **Metric lookup:** Single-metric retrieval (P/E, ROE, revenue growth) with formatted output.
-- **Reference resolution:** Conversational reference resolution using recent session history.
-- **Investment memo generation:** Generates canonical memos combining factual tools + LLM analytical fields.
-- **Conversational context:** Session-aware interactions (chat memory used to resolve references and follow-ups).
-- **RAG research:** FAISS-backed retrieval of filings and documents for grounding LLM output.
-- **Tool-based research:** Deterministic tool planner + executor ensures authoritative data sources provide facts.
-- **Structured responses:** Responses returned as typed schemas (memo, comparison, metric, text).
-- **Agent capability handling:** Explicit `agent_capability` and friendly casual conversation handling.
-- **Scoped guardrails:** Out-of-scope routing, unsupported-company handling, sufficiency checks for follow-ups.
-- **Gradual conversation handling:** Supports multi-intent requests and incremental planning/execution.
+Investment research means bouncing between three places that do not naturally connect:
 
-**System architecture (textual, backend-focused)**
-- API layer: `backend/app/main.py` + `backend/app/api/routes_chat.py` — FastAPI endpoint `/chat/research`.
-- Orchestrator (LangGraph-style): `backend/app/agents/graph.py` — wires nodes into a pipeline (role routing → intent classification → entity extraction → routing checks → planner → executor → synthesizers).
-- Routing & role control: `backend/app/agents/role_router.py` — maps `analyst` / `manager` to allowed intents.
-- Intent classifier: `backend/app/agents/intent_classifier.py` — calls the structured LLM to return one or more intents.
-- Entity resolver: `backend/app/agents/entity_extractor.py` + `backend/app/core/ticker_resolver.py` — extracts company mentions and resolves tickers, using recent `session_history` to resolve pronouns/refs.
-- Planner: `backend/app/agents/planner.py` — deterministic conversion of intents+entities → tool plan (no LLM).
-- Executor: `backend/app/agents/executor.py` — dispatches planned operations to application tools and collects `tool_results` + `trace`.
-- Synthesizers: `backend/app/agents/response_synthesizer.py` + `backend/app/agents/memo_synthesizer.py` — LLM used only for analytical/synthesis fields; factual fields come from tools.
-- Tools / Research layer: `backend/app/agents/tools/` (see below).
-- RAG & vector store: `backend/app/rag/retriever.py` + FAISS index + HuggingFace embeddings (embedding model used: `all-MiniLM-L6-v2`).
-- Persistence & memory: `backend/app/agents/tools/case_tool.py` (JSON-backed `investment_cases.json`) and `backend/app/memory/chat_memory.py` for session history.
+| Need | Usually lives in |
+|---|---|
+| Quantitative market data | A terminal or spreadsheet |
+| Evidence from filings | A PDF reader |
+| Analytical synthesis | A blank document |
 
-Agentic workflow (LangGraph / node sequence):
-1. Role routing (`role_router_node`) — determine allowed intents by role (`analyst` vs `manager`).
-2. Intent classification (`classify_intent`) — structured LLM returns ordered intents (multi-intent supported).
-3. Entity extraction & reference resolution (`extract_entities_node`) — resolves company names/tickers using session history.
-4. Routing checks — `route_after_intent`, `route_after_entities` handle capability, out-of-scope, and unsupported-company cases.
-5. Tool planning (`build_tool_plan`) — deterministic planner converts intents → ordered tool operations.
-6. Tool execution (`execute_tool_plan`) — executes operations (RAG retrieval, market fetch, ratios, comparison, memo generation) and builds `trace` + `tool_results`.
-7. Response synthesis (`response_synthesizer_node` / `memo_synthesizer`) — LLM synthesizes concise answers or analytical memo fields; memo assembly is performed in `memo_tool.py` combining LLM outputs + factual tool outputs.
-8. Persist & return — memos persisted via `case_tool.create_case`, chat turns appended to session memory.
+This project puts all three behind a single agent while keeping them structurally separate internally. Numbers come from tools. Evidence comes from retrieval. The language model only reasons over what it is handed and does not rely on unsupported memory.
 
-Research tool layer (separates retrieval/metrics from generation):
-- `rag_tool.search_docs()` — FAISS-backed retrieval (wrapper for `backend/app/rag/retriever.py`). Returns grounding documents with citations.
-- `market_tool.fetch_market_data()` — returns mock or live market data (mock JSON in `mock_data/market_data.json`; can switch to yfinance or API keys via config).
-- `ratios_tool.calculate_financial_ratios()` — calculates/returns ratios (P/E, ROE, revenue growth) from mock or live sources.
-- `comparison_tool.compare_companies()` — builds a comparison table combining market + ratio outputs.
-- `memo_tool.generate_investment_memo()` — orchestrates RAG + market + ratios + comparison + LLM synthesis and persists the canonical memo.
-- `case_tool` — persistence for memos (`investment_cases.json`) and utilities to list/load/update.
+---
 
-RAG & data sources
-- Vector store: FAISS index created from `backend/app/rag/ingest.py` (documents live under `backend/app/rag/documents/` in this repo). Embeddings use `all-MiniLM-L6-v2`.
-- Mock data: `mock_data/market_data.json` and `mock_data/investment_cases.json` provide local stand-ins for market/DB state; configuration uses `backend/app/config.py` to set `documents_path` and `vector_store_path`.
-- External APIs (pluggable): Finnhub, FMP, `yfinance` are supported in tool toggles — set API keys in `.env` and flip `USE_MOCK = False` in the tool modules to fetch live data.
+## What It Does
 
-Memory & context
-- Session chat memory: `backend/app/memory/chat_memory.py` (append + retrieve session-level conversation history used to resolve references).
-- Case storage: `mock_data/investment_cases.json` (persisted via `case_tool.create_case`).
-- Memo sufficiency checks: `memo_tool.check_memo()` uses LLM to determine whether a follow-up can be answered from an existing memo without new external calls.
+- **Company deep-dives** — grounded analysis combining filings and market data.
+- **Peer comparisons** — structured tables across market and ratio tools.
+- **Metric lookups** — single-value answers such as P/E, ROE, and revenue growth.
+- **Investment memo generation** — thesis, risks, financials, and citations in one structured output.
+- **Reference resolution** — phrases like "the second one" or "both of them" are resolved from session history.
+- **Scoped refusals** — unsupported companies and out-of-scope requests are caught instead of guessed.
+- **Multi-intent handling** — requests like "compare these and draft a memo" are executed as ordered steps.
 
-Guardrails & Responsible AI
-- Deterministic planner + executor separation prevents the LLM from fabricating facts: factual outputs come from tools only.
-- LLM is limited to analytical roles: `memo_synthesizer` and `response_synthesizer` are asked to produce only analysis and short answers; memo factual fields are assembled by the backend.
-- Explicit out-of-scope / unsupported-company routing nodes ensure the agent refuses or safely degrades for unsupported tasks or missing coverage.
-- `role_router` enforces intent sets per user role to reduce accidental privilege escalation (analyst vs manager).
+---
 
-Personas (examples)
-- Analyst: day-to-day user who asks for company analysis, comparisons, and requests memos. Uses `role=analyst` and has access to `analyze_company`, `generate_memo`, `compare_companies`, `metric_lookup`.
-- Manager: reviewer who views pending memos, approves/rejects, or asks follow-ups. Uses `role=manager` and has `review_pending_memo`, `approve_reject`, `ask_followup` intents.
+## Two Personas, One Agent
 
-Frontend (notes)
-- The system exposes a single research API at `/chat/research` (see `backend/app/api/routes_chat.py`). The frontend can render structured responses including `response_type: memo|comparison|metric|text`, render `MemoData`, and show `trace` steps for provenance.
+| Persona | Can do | Role enforcement |
+|---|---|---|
+| Analyst | Analyze a company, compare companies, look up metrics, generate memos | Intent set scoped to `analyst` |
+| Manager | Review the pending-memo queue, ask follow-ups, approve or reject decisions | Intent set scoped to `manager` |
 
-Project structure (backend-relevant summary)
+Role is checked before intent classification runs. A manager-only action is never offered to an analyst session, and vice versa.
+
+---
+
+## Architecture
+
+```mermaid
+flowchart TB
+    subgraph Client[Client Layer]
+        UI[Next.js Chat Interface]
+    end
+
+    subgraph API[API Layer]
+        GATEWAY[FastAPI /chat/research]
+    end
+
+    subgraph Runtime[Agent Runtime]
+        ROLE[Role Router]
+        INTENT[Intent Classifier]
+        ENTITY[Entity Extractor]
+        SCOPE[Scope and Coverage Checks]
+        PLAN[Planner]
+        EXEC[Executor]
+        SYNTH[Response + Memo Synthesizer]
+    end
+
+    subgraph Research[Research Layer]
+        RAG[FAISS Retrieval]
+        MARKET[Market Data Tool]
+        RATIOS[Financial Ratio Tool]
+        COMPARE[Comparison Tool]
+        CASE[Case and Memo Store]
+    end
+
+    subgraph Memory[Memory and Context]
+        HISTORY[Session Memory]
+        TRACE[Execution Trace]
+    end
+
+    subgraph Output[Output Layer]
+        RESP[Structured Output]
+    end
+
+    UI --> GATEWAY
+    GATEWAY --> ROLE
+    ROLE --> INTENT
+    INTENT --> ENTITY
+    ENTITY --> SCOPE
+    SCOPE -->|supported| PLAN
+    SCOPE -->|unsupported| RESP
+
+    PLAN --> EXEC
+    EXEC --> RAG
+    EXEC --> MARKET
+    EXEC --> RATIOS
+    EXEC --> COMPARE
+    EXEC --> CASE
+    HISTORY --> ENTITY
+    HISTORY --> SYNTH
+    TRACE --> SYNTH
+
+    RAG --> SYNTH
+    MARKET --> SYNTH
+    RATIOS --> SYNTH
+    COMPARE --> SYNTH
+    CASE --> SYNTH
+    SYNTH --> RESP
+
+    classDef client fill:#EAF2FF,stroke:#2F5D9F,stroke-width:1.2px,color:#153A63
+    classDef api fill:#EEF9F4,stroke:#28795D,stroke-width:1.2px,color:#174833
+    classDef runtime fill:#FFF4E5,stroke:#B6731D,stroke-width:1.2px,color:#6B430A
+    classDef research fill:#F3ECFF,stroke:#6A4CB6,stroke-width:1.2px,color:#3C2B72
+    classDef memory fill:#FDECEC,stroke:#B14A4A,stroke-width:1.2px,color:#6F2323
+    classDef output fill:#EEF8E6,stroke:#5C8B38,stroke-width:1.2px,color:#274816
+
+    class UI client
+    class GATEWAY api
+    class ROLE,INTENT,ENTITY,SCOPE,PLAN,EXEC,SYNTH runtime
+    class RAG,MARKET,RATIOS,COMPARE,CASE research
+    class HISTORY,TRACE memory
+    class RESP output
 ```
+
+This architecture separates the agent runtime from the evidence layer and the response layer. The language model participates only after the system has gathered grounded facts and a clear execution plan.
+
+---
+
+## Request Lifecycle
+
+1. **Role router** — decides which intents are legal for the current session before any work begins.
+2. **Intent classifier** — returns all distinct tasks in the message, in order, with support for multi-intent queries.
+3. **Entity extractor** — resolves company names, tickers, and conversational references against recent session history.
+4. **Scope check** — unsupported company or clearly out-of-scope requests are blocked without unnecessary tool calls.
+5. **Planner** — builds a deterministic tool plan from the resolved intents and entities.
+6. **Executor** — runs the plan and collects RAG evidence, market data, ratios, comparison data, and execution trace information.
+7. **Synthesizer** — generates either a concise textual response or analytical memo content grounded in the data actually retrieved.
+
+> Memo generation is the one exception worth noting: the LLM only provides the analytical fields such as thesis, confidence, summary, and risk framing. Every number in the memo, including market data and comparison values, is assembled separately from tool output and never passed through the model.
+
+---
+
+## Design Decisions
+
+| Decision | Why |
+|---|---|
+| Separate planner from LLM | The same input always yields the same tool plan, which improves auditability and consistency. |
+| Keep memo numbers outside the model | Hallucinated figures are prevented because the data layer assembles factual values before response generation. |
+| Use chunked document retrieval | Retrieval stays inspectable and grounded in specific sections instead of broad, vague model memory. |
+| Keep mock market data behind a switch | Live providers can be swapped in without changing the calling code. |
+| Enforce role checks before intent classification | Privilege boundaries are applied structurally rather than by prompting alone. |
+
+---
+
+## Guardrails
+
+- Planner never decides what to fetch, only whether a fixed operation applies.
+- Memo factual fields do not pass through the LLM.
+- Role-scoped intents block cross-persona actions before tool execution.
+- Unsupported companies receive a direct coverage response instead of a guessed answer.
+- Out-of-scope and adversarial questions are explicitly refused and contained.
+
+---
+
+## Evaluation
+
+Two complementary passes support evaluation:
+
+| Layer | Checks |
+|---|---|
+| Deterministic / gold dataset | Intent accuracy, ticker resolution, and planner correctness |
+| LLM-as-judge | Relevance, groundedness, and completeness of final responses |
+
+The evaluation set covers `happy_path`, `ambiguous`, `edge_case`, and `adversarial` flows.
+
+---
+
+## Project Structure
+
+```text
 backend/
-├─ app/
-│  ├─ main.py                       # FastAPI entry
-│  ├─ config.py                     # Settings / env mapping
-│  ├─ api/routes_chat.py            # Chat research endpoint
-│  ├─ agents/                       # LangGraph nodes, planner, executor, tools
-│  ├─ rag/                          # RAG ingestion + retriever (FAISS)
-│  ├─ memory/                        # chat memory
-+│  ├─ models/schemas.py             # request/response & memo schemas
-│  └─ agents/tools/                 # market, ratios, comparison, memo, case tools
-├─ mock_data/                        # local market data & cases
-├─ requirements.txt
-└─ Dockerfile
+├── app/
+│   ├── main.py                     # FastAPI entry point
+│   ├── config.py                   # Settings and environment mapping
+│   ├── api/
+│   │   └── routes_chat.py          # /chat/research endpoint
+│   ├── agents/
+│   │   ├── graph.py                # LangGraph workflow wiring
+│   │   ├── state.py                # Shared agent state
+│   │   ├── role_router.py
+│   │   ├── intent_classifier.py
+│   │   ├── entity_extractor.py
+│   │   ├── planner.py
+│   │   ├── executor.py
+│   │   ├── response_synthesizer.py
+│   │   ├── memo_synthesizer.py
+│   │   ├── llm_client.py
+│   │   └── tools/
+│   │       ├── rag_tool.py
+│   │       ├── market_tool.py
+│   │       ├── ratios_tool.py
+│   │       ├── comparison_tool.py
+│   │       ├── memo_tool.py
+│   │       └── case_tool.py
+│   ├── rag/
+│   │   ├── ingest.py               # Rebuilds the FAISS index
+│   │   ├── chunker.py              # Section-aware chunking
+│   │   ├── retriever.py
+│   │   └── documents/              # Source filings by company
+│   ├── memory/
+│   │   └── chat_memory.py          # Session-scoped chat history
+│   ├── core/
+│   │   └── ticker_resolver.py      # Company name to ticker mapping
+│   └── models/
+│       └── schemas.py              # Request and response contracts
+├── mock_data/
+│   ├── market_data.json
+│   └── investment_cases.json
+├── evals/
+│   └── deterministic/
+├── requirements.txt
+└── Dockerfile
+
+frontend/
+└── Next.js app
 ```
 
-Setup & run
+---
 
-Backend
-1. Create and activate a Python virtual environment and install dependencies:
+## Tech Stack
+
+| Layer | Technology |
+|---|---|
+| Frontend | Next.js |
+| API | FastAPI + Uvicorn |
+| Orchestration | LangGraph |
+| Retrieval | FAISS + HuggingFace embeddings (`all-MiniLM-L6-v2`) |
+| Language model | Claude via structured tool-forced calls |
+| Data | Local JSON mocks and optional live providers |
+
+---
+
+## Setup
+
+### Backend
 
 ```powershell
 python -m venv .venv
 .\.venv\Scripts\Activate.ps1
 pip install -r backend/requirements.txt
-```
 
-2. Create the environment file from the example template:
-
-```powershell
 cd backend
 Copy-Item .env.example .env
 ```
 
-3. Edit `.env` and fill in any optional values you want to use. The current project runs with the built-in mock data by default, so no API keys are required for local setup.
-
-4. Run the API from the project root:
+The application runs on mock data by default, so no API keys are required for local setup unless you intentionally switch to live market data.
 
 ```powershell
-cd backend
 uvicorn app.main:app --reload --port 8000
 ```
 
-5. Optional: if you want to use live market data instead of the current mock data, set `USE_MOCK = False` in `backend/app/agents/tools/market_tool.py` and `backend/app/agents/tools/ratios_tool.py`, then add any required API keys such as `FINNHUB_API_KEY` or `FMP_API_KEY` in `.env`.
+To switch to live market data, set `USE_MOCK = False` in `market_tool.py` and `ratios_tool.py`, then update `.env` with the relevant keys.
 
-Frontend
-1. Install frontend dependencies:
+### Frontend
 
 ```powershell
 cd frontend
 npm install
-```
-
-2. Start the Next.js app:
-
-```powershell
 npm run dev
 ```
 
-3. Open the local frontend in your browser at `http://localhost:3000`.
+Open `http://localhost:3000` in your browser.
 
-Examples (user queries → expected behaviors)
-- Comparison & memo: "Compare NVIDIA and AMD and draft an investment memo for NVIDIA." → intents: `compare_companies`, `generate_memo` → planner creates compare + memo operations → executor fetches tools → memo assembled and persisted.
-- Metric lookup: "What's NVDA's P/E?" → `metric_lookup` → executor returns `metric` typed response with formatted value.
-- Contextual follow-up: After a previous conversation about Apple: "Now make a memo for the second one." → `entity_extractor` resolves reference → memo generated for the intended company.
-- Mixed availability: Request includes one supported and one unsupported company → route returns a friendly mixed-company prompt.
-- Out-of-scope: Non-investment question → routed to `out_of_scope` node with safe refusal.
+---
 
-Mermaid agentic diagram (simplified)
+## Example Queries
 
-```mermaid
-flowchart TD
-  A[Client → /chat/research] --> B[Role Router]
-  B --> C[Intent Classifier]
-  C --> D[Entity Extractor]
-  D --> E{Routing Checks}
-  E -- supported --> F[Planner]
-  F --> G[Executor]
-  G --> H[Response Synthesizer]
-  H --> I[Persist / return]
-  G -->|RAG| RAG[FAISS Retriever]
-  G -->|Market| MKT[Market Tool]
-  G -->|Ratios| RAT[Ratio Tool]
-  G -->|Compare| CMP[Comparison Tool]
-  G -->|Memo| MEM[memo_tool + memo_synthesizer]
-```
-
-Tech stack
-| Layer | Technologies |
+| Request | What happens |
 |---|---|
-|Language|Python 3.11+|
-|Web|FastAPI + Uvicorn|
-|Orchestration|LangGraph (node graph pattern)|
-|RAG|FAISS + HuggingFace embeddings (`all-MiniLM-L6-v2`)|
-|LLM|Anthropic / structured LLM calls (via `app.agents.llm_client`) |
-|Data|Local JSON mocks (mock_data) with optional `yfinance` / external APIs|
+| "Compare NVIDIA and AMD and draft a memo for NVIDIA." | Comparison and memo are executed as ordered steps. |
+| "What's NVDA's P/E?" | A single metric lookup is returned in a structured format. |
+| "Now make a memo for the second one." after a prior comparison | The entity resolver uses chat history to resolve the reference. |
+| "How is Tesla doing?" | Unsupported company coverage is returned instead of a fabricated answer. |
+| "What do you think about the chip sector right now?" | The request is refused as out of scope. |
 
-Limitations & future scope
-- Current limitations: small FAISS index with synthetic documents; market data is mocked by default; no authentication or robust DB (uses JSON file persistence for memos).
-- Future work: integrate authenticated storage or DB, add CI/CD and tests for the orchestration graph, replace mocks with live API keys (Finnhub / FMP), expand company coverage and ingestion pipeline, add audit logs and human approval workflows for decisions.
+---
 
+## Current Limitations
+
+- Retrieval corpus is small and synthetic rather than a full live filings repository.
+- Market and ratio data are mocked by default.
+- Persistence uses JSON files rather than a production database or auth layer.
+- Manager approval and revision actions are scaffolded rather than fully wired to the UI.
+
+## Next Steps
+
+- [ ] Add a real database and authentication layer.
+- [ ] Connect manager approval, rejection, and revision flows to the frontend.
+- [ ] Add scheduled ingestion for new filings and documents.
+- [ ] Replace mock market data with a live provider behind the existing switch.
